@@ -1,12 +1,6 @@
 
 <%# 2023/04/17作成 %>
 
-<!DOCTYPE HTML>
-<html lang="ja">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-
   <style>
     .btn:hover {
       background-color: #000000; /* 背景色を白に */
@@ -19,7 +13,7 @@
   }
 
   .commentArea{
-    background: rgb(230, 246, 250);  
+    background: rgb(230, 246, 250);
   }
 
   .attention{
@@ -36,7 +30,7 @@
     font-size:0.8em;
     text-align:end;
   }
-  
+
   /* 応用問題用：思考を促す補助エリア */
   /* シンキングタイム本体 */
   .thinking-area {
@@ -125,11 +119,10 @@
   }
 
   </style>
-</head>
 
           <%# 左カラム %>
-          <div class="col-sm-8 bg-light">
-            <%# <% if @asked_question_count.blank?%> 
+          <div class="col-sm-8 bg-light quiz-main-column">
+            <%# <% if @asked_question_count.blank?%>
               <%# <div class="correct-rate question-nums"><span>最初の問題／選択範囲の問題数<%= @question_nums問</span></div> %>
             <%# <% else%>
               <%# <div class="card borded"> %>
@@ -138,12 +131,12 @@
                   <%# 問／出題数:<%= @asked_question_count %>
                   <%# 問【正答率<%= @correct_rate】</div> %>
                     <%# @question_nums は配列形式で格納されており、eachメソッドを使わないと[]が表示されてしまう %>
-                    <%# <% @question_nums.each do |num| %> 
+                    <%# <% @question_nums.each do |num| %>
                           <%# ／選択範囲の問題数<%= num%>
-                    <%# <% end %> 
+                    <%# <% end %>
                   <%# </div> %>
                 <%# </div> %>
-            <%# <% end%> 
+            <%# <% end%>
             <div class="contents">
               <div class="sentense">
               </div>
@@ -155,7 +148,7 @@
                       <div class="correct-rate question-nums">最初の問題／選択範囲の問題数:<span class="text-primary"><%= @question_nums %>問</span></div>
                     <% else %>
                       <div class="correct-rate card-text">正解数:<span class="text-primary"><%= @correct_counts %></span>問／出題数:<%= @asked_question_count %>問【正答率<span class="text-primary"><%= @correct_rate %>%】</span></div>
-                      <% @question_nums.each do |num| %> 
+                      <% @question_nums.each do |num| %>
                         ／選択範囲の問題数<%= num %>問
                       <% end %>
                     <% end %>
@@ -163,13 +156,23 @@
                   <div class="question_id bg-info text-white">
                     <%= "問題 #{@question.id}" %>
                   </div>
+
                   <div class="question_text card-body">
-                    <p class="card-text"><%= simple_format(@question.text) %></p> <%# 修正点: simple_formatで改行を処理 %>
-                    <%# 修正点: imageカラムの内容を直接使用して画像を表示する %>
-                    <% if @question.image.present? %> <%# imageカラムが空でない場合に表示 %>
-                      <%= image_tag @question.image, alt: "Question Image", class: "img-fluid" %> <%# imageカラムの内容を直接使用して画像を表示 %>
+
+                    <%= render_material_or_legacy(@question.content_blocks) do %>
+
+                      <%= simple_format(@question.text, class: "card-text") %>
+
+                      <% if @question.image.present? %>
+                        <%= image_tag @question.image,
+                              alt: "Question Image",
+                              class: "img-fluid" %>
+                      <% end %>
+
                     <% end %>
+
                   </div>
+
                     <% if @question.level_id == 4 %>
 
                       <div id="thinkingArea" class="thinking-area">
@@ -210,24 +213,35 @@
 
                     <% end %>
                 </div>
-                
+
                 <div class="choices card-body mt-3">
                   <div>
                     <p class="bg-info text-white">選択肢一覧</p>
                   </div>
                   <% @choices.each_with_index do |choice, index| %>
-                    <p>
-                      <button type="button" style="border: 0.5 solid;">
+
+                    <div class="material-choice-row">
+
+                      <span class="material-choice-label">
                         <%= ["ア", "イ", "ウ", "エ"][index] %>
-                      </button> 
-                      <%= simple_format(choice.choice) %> <%# 修正点: simple_formatで改行を処理 %>
-                    </p>
+                      </span>
+
+                      <div class="material-choice-body">
+
+                        <%= render_material_or_legacy(choice.content_blocks) do %>
+                          <%= simple_format(choice.choice) %>
+                        <% end %>
+
+                      </div>
+
+                    </div>
+
                   <% end %>
 
                   <div class="text-center">
                     <p>▼解答を選んでください▼</p>
                   </div>
-                  <div class="button-list my-3 px-5" style="display:flex; justify-content:space-between;" id="button-list">
+                  <div class="button-list my-3 px-0 px-sm-5 quiz-answer-buttons" id="button-list">
                     <% @choices.each_with_index do |choice, index| %>
                       <%= button_to ["  ア  ", "  イ  ", "  ウ  ", "  エ  "][index], "/questions/result", {method: :post, params: {choice_id: choice.id, question_id: @question.id}, class: "btn btn-outline-secondary buttons", data: { "choice-id" => choice.id, "choice-name" => ["ア", "イ", "ウ", "エ"][index], "question-id" => @question.id}, "csrf-token" => form_authenticity_token } %>
                     <% end %>
@@ -247,7 +261,39 @@
                 </p>
               </div>
               <!-- 広告① -->
-              <div class="ad-area">
+              <% if Rails.env.production? %>
+                <div class="ad-area">
+                  <ins class="adsbygoogle"
+                      style="display:block"
+                      data-ad-format="fluid"
+                      data-ad-layout-key="-fb+5w+4e-db+86"
+                      data-ad-client="ca-pub-3940443246012720"
+                      data-ad-slot="5136118169"></ins>
+                  <script>
+                    (adsbygoogle = window.adsbygoogle || []).push({});
+                  </script>
+                </div>
+              <% end %>
+
+              <div class="card rounded mt-3 px-3 pb-3">
+                <div class="card-body" id="resultArea">
+                  <div id="result" class="h4"></div>
+                  <div class="text-center" id="chosenName"></div>
+                </div>
+                <div class="contents"
+                    id="commentaryArea"
+                    style="display: none;">
+
+
+                </div>
+              </div>
+
+            </div>
+            <!-- 広告② -->
+            <% if Rails.env.production? %>
+
+              <div class="ad-area ad-before-next">
+
                 <ins class="adsbygoogle"
                     style="display:block"
                     data-ad-format="fluid"
@@ -258,75 +304,17 @@
                 <script>
                   (adsbygoogle = window.adsbygoogle || []).push({});
                 </script>
+
               </div>
-
-              <div class="card rounded mt-3 px-3 pb-3">
-                <div class="card-body" id="resultArea">
-                  <div id="result" class="h4"></div>
-                  <div class="text-center" id="chosenName"></div>
-                </div>
-                <div class="contents" id="commentaryArea" style="display: none;">
-                  <div class="card rounded commentArea px-2">
-                    <div class="question_id card-body mx-2">
-                      <p class="h5 card-text">◆解説</p>
-                    </div>
-                    <div class="card-body">
-                      <div class="question_id bg-primary text-white">
-                        <span class="card-text mx-2"><%= "問題 #{@question.id}" %></span>
-                      </div>
-                      <div class="question_text card-body">
-                        <p class="card-text"><%= simple_format(@question.text) %></p> <%# 修正点: simple_formatで改行を処理 %>
-                      </div>
-                      <div class="answer card-body ">
-                        <span class="card-text">正解：</span><span class="h5 text-primary font-weight-bold"><%= simple_format(@answer.answer) %></span> <%# 修正点: simple_formatで改行を処理 %>
-                      </div>
-
-                      <div class="choices">
-                        <p class="bg-primary text-white">選択肢の解説</p>
-                          <ul>
-                            <% @choices.each do |choice| %>
-                              <li>
-                                <p class="text-primary"><%= simple_format(choice.choice) %></p> <%# 修正点: simple_formatで改行を処理 %>
-
-                                <%# 画像がある場合は表示 %>
-                                <% if choice.image.present? %>
-                                  <%= image_tag "choices/#{choice.image}", alt: "Choice Image", class: "img-fluid mt-2" %>
-                                <% end %>
-
-                                <p class="small"><%= simple_format(choice.commentary) %></p> <%# 修正点: simple_formatで改行を処理 %>
-                              </li>
-                            <% end %>
-                          </ul>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-            <!-- 広告② -->
-            <div class="ad-area ad-before-next">
-
-              <ins class="adsbygoogle"
-                  style="display:block"
-                  data-ad-format="fluid"
-                  data-ad-layout-key="-fb+5w+4e-db+86"
-                  data-ad-client="ca-pub-3940443246012720"
-                  data-ad-slot="5136118169"></ins>
-
-              <script>
-                (adsbygoogle = window.adsbygoogle || []).push({});
-              </script>
-
-            </div>
+            <% end %>
 
             <div class="text-center mt-5">
                 <%= button_to "次の問題", "/questions/next_question", {method: :post, class: "nextQuestion btn btn-lg btn-secondary" }%>
-                
+
                 <p class="mt-4">------</p>
                 <p><%= link_to '問題選択へ戻る', root_path, method: :get %>
             </div>
-          
+
           </div>
           <% if @question.level_id == 4 && session[:thinking_time_enabled] == true %>
 
@@ -406,7 +394,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
     // カウント中は「もう一度考える」を隠す
     retryThinkingButton.style.display = "none";
-    
+
     const timer = setInterval(function() {
 
       remainingSeconds--;
@@ -423,7 +411,7 @@ document.addEventListener("DOMContentLoaded", function() {
         clearInterval(timer);
 
         timerDisplay.textContent = "0:00";
-        
+
         // ヒントを表示
         if (hintArea) {
           hintArea.style.display = "block";
@@ -464,7 +452,7 @@ document.addEventListener("DOMContentLoaded", function() {
     modal.style.display = "none";
 
   });
-  
+
   retryThinkingButton.addEventListener("click", function() {
 
     startThinkingTimer();

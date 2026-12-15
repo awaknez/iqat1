@@ -1,0 +1,1193 @@
+/*
+ * i-qat Material Renderer
+ * 教材表示用の共通スタイルシート
+ */
+
+
+/* ========================================
+   1. 教材全体
+======================================== */
+
+.material-content {
+  color: #212529;
+  font-size: 16px;
+  line-height: 1.8;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.material-content,
+.material-content * {
+  box-sizing: border-box;
+}
+
+.material-content .material-block {
+  min-width: 0;
+  max-width: 100%;
+  margin-bottom: 16px;
+}
+
+.material-content .material-block:last-child {
+  margin-bottom: 0;
+}
+
+
+/* ========================================
+   2. 文章ブロック
+======================================== */
+
+.material-content .material-text {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.material-content .material-text p {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.material-content .material-text p:last-child {
+  margin-bottom: 0;
+}
+
+
+/* ========================================
+   3. インライン装飾
+======================================== */
+
+.material-content strong {
+  font-weight: 700;
+}
+
+.material-content em {
+  font-style: italic;
+}
+
+.material-content u {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* 上付き文字・下付き文字の共通設定 */
+.material-content sup,
+.material-content sub {
+  position: relative;
+  font-size: 0.75em;
+  line-height: 0;
+  vertical-align: baseline;
+}
+
+/* 上付き文字 */
+.material-content sup {
+  top: -0.45em;
+}
+
+/* 下付き文字 */
+.material-content sub {
+  top: 0.25em;
+}
+
+.material-content code {
+  font-family:
+    Consolas,
+    "JetBrains Mono",
+    "BIZ UDGothic",
+    monospace;
+
+  font-size: 1em;
+  font-weight: 400;
+  font-variant-ligatures: none;
+
+  color: #212529;
+  background-color: #f1f3f5;
+
+  padding: 2px 5px;
+  border-radius: 3px;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   4. 見出しブロック
+======================================== */
+
+.material-content .material-heading {
+  color: #212529;
+  font-weight: 700;
+  line-height: 1.5;
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+/* 大見出し */
+
+.material-content .material-heading-1 {
+  font-size: 24px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #334155;
+}
+
+/* 中見出し */
+
+.material-content .material-heading-2 {
+  font-size: 20px;
+  padding-left: 10px;
+  border-left: 4px solid #334155;
+}
+
+/* 小見出し */
+
+.material-content .material-heading-3 {
+  font-size: 17px;
+}
+
+
+/* ========================================
+   5. エラー表示
+======================================== */
+
+.material-render-error {
+  padding: 12px;
+
+  color: #842029;
+  background-color: #f8d7da;
+
+  border: 1px solid #f5c2c7;
+  border-radius: 4px;
+
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+
+/* ========================================
+   6. スマートフォン対応
+======================================== */
+
+@media screen and (max-width: 575.98px) {
+
+  .material-content {
+    font-size: 16px;
+    line-height: 1.8;
+  }
+
+  .material-content .material-heading-1 {
+    font-size: 22px;
+  }
+
+  .material-content .material-heading-2 {
+    font-size: 19px;
+  }
+
+  .material-content .material-heading-3 {
+    font-size: 17px;
+  }
+
+}
+
+
+/* ========================================
+   7. 印刷時の基本設定
+======================================== */
+
+@media print {
+
+  .material-content {
+    color: #000000;
+    font-size: 11pt;
+    line-height: 1.6;
+  }
+
+  .material-content .material-heading {
+    color: #000000;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .material-content .material-heading-1 {
+    font-size: 16pt;
+    border-color: #000000;
+  }
+
+  .material-content .material-heading-2 {
+    font-size: 14pt;
+    border-color: #000000;
+  }
+
+  .material-content .material-heading-3 {
+    font-size: 12pt;
+  }
+
+  .material-content code {
+    color: #000000;
+    background-color: transparent;
+  }
+}
+
+/* ========================================
+    プログラムコード
+  ======================================== */
+
+.material-content .material-code {
+  --material-code-indent-size: 4;
+  --material-code-number-width: 2;
+
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin: 12px 0;
+
+  color: #212529;
+  font-size: 16px;
+}
+
+/* プログラムの名称 */
+
+.material-content .material-code-caption {
+  margin-bottom: 8px;
+  font-size: 0.95em;
+  font-weight: 700;
+}
+
+/* 横スクロール領域 */
+
+.material-content .material-code-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+
+  background-color: #fafafa;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+}
+
+/* キーボード操作時のフォーカス */
+
+.material-content .material-code-scroll:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* プログラム全行 */
+
+.material-content .material-code-lines {
+  width: max-content;
+  min-width: 100%;
+  padding: 8px 0;
+
+  font-family:
+    Consolas,
+    "JetBrains Mono",
+    "BIZ UDGothic",
+    monospace;
+
+  font-size: 16px;
+  font-weight: 400;
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+
+  line-height: 1.8;
+  letter-spacing: normal;
+}
+
+/* プログラムの1行 */
+
+.material-content .material-code-line {
+  display: flex;
+  align-items: stretch;
+
+  min-height: 1.8em;
+  line-height: 1.8;
+
+  white-space: pre;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+/* 行番号 */
+
+.material-content .material-code-number {
+  display: block;
+  flex-shrink: 0;
+
+  width: calc(var(--material-code-number-width) * 1ch + 20px);
+
+  padding: 0 10px;
+
+  color: #64748b;
+  background-color: #f1f3f5;
+
+  border-right: 1px solid #cbd5e1;
+
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+
+  user-select: none;
+}
+
+/* インデントとコード本文 */
+
+.material-content .material-code-body {
+  display: flex;
+  align-items: stretch;
+
+  flex: 1 0 auto;
+  min-width: 0;
+
+  padding: 0 12px;
+}
+
+/* コード本文 */
+
+.material-content .material-code-text {
+  display: block;
+  flex-shrink: 0;
+
+  white-space: pre;
+  overflow-wrap: normal;
+  word-break: normal;
+
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+/* 空行 */
+
+.material-content .material-code-line--blank {
+  min-height: 1.8em;
+}
+
+/* ========================================
+    インデント・スコープ線
+  ======================================== */
+
+.material-content .material-code-indent {
+  display: flex;
+  flex-shrink: 0;
+
+  align-items: stretch;
+
+  user-select: none;
+}
+
+/* インデント1階層分の領域 */
+
+.material-content .material-code-guide {
+  position: relative;
+
+  display: block;
+  flex-shrink: 0;
+
+  width: calc(var(--material-code-indent-size) * 1ch);
+}
+
+/* 継続するスコープ線 */
+
+.material-content .material-code-guide--vertical::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  bottom: 0;
+  left: 0.5ch;
+
+  border-left: 1.5px solid #334155;
+}
+
+/* 終了するスコープ線：縦線 */
+
+.material-content .material-code-guide--end::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  height: 50%;
+  left: 0.5ch;
+
+  border-left: 1.5px solid #334155;
+}
+
+/* 終了するスコープ線：横線 */
+
+.material-content .material-code-guide--end::after {
+  content: "";
+
+  position: absolute;
+
+  top: 50%;
+  left: 0.5ch;
+  right: 0.5ch;
+
+  border-top: 1.5px solid #334155;
+}
+
+/* 一般的なインデント補助線 */
+
+.material-content .material-code-guide--guide::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  bottom: 0;
+  left: 0.5ch;
+
+  border-left: 1px dashed #94a3b8;
+}
+
+/* ========================================
+    スマートフォン対応
+  ======================================== */
+
+@media screen and (max-width: 575.98px) {
+
+  .material-content .material-code {
+    margin: 10px 0;
+  }
+
+  .material-content .material-code-lines {
+    font-size: 16px;
+  }
+
+  .material-content .material-code-body {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .material-content .material-code-number {
+    width: calc(var(--material-code-number-width) * 1ch + 16px);
+
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+}
+
+/* ========================================
+    プログラムコードの印刷対応
+  ======================================== */
+
+@media print {
+
+  .material-content .material-code {
+    color: #000;
+    margin: 8pt 0;
+  }
+
+  .material-content .material-code-caption {
+    font-size: 10pt;
+    break-after: avoid;
+  }
+
+  .material-content .material-code-scroll {
+    overflow: visible;
+
+    background-color: #fff;
+    border: 1px solid #999;
+    border-radius: 0;
+  }
+
+  .material-content .material-code-lines {
+    font-size: 10pt;
+    line-height: 1.6;
+    padding: 4pt 0;
+  }
+
+  .material-content .material-code-line {
+    min-height: 1.6em;
+    line-height: 1.6;
+
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .material-content .material-code-number {
+    color: #333;
+    background-color: #fff;
+    border-right: 1px solid #999;
+  }
+
+  .material-content .material-code-guide--vertical::before,
+  .material-content .material-code-guide--end::before {
+    border-left-color: #000;
+  }
+
+  .material-content .material-code-guide--end::after {
+    border-top-color: #000;
+  }
+
+  .material-content .material-code-guide--guide::before {
+    border-left-color: #666;
+  }
+
+}
+/* ========================================
+   Material Renderer
+   空欄表示
+======================================== */
+
+/* 空欄の共通設定 */
+
+.material-content .material-blank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 8em;
+  max-width: 100%;
+  min-height: 1.65em;
+
+  padding: 0.05em 0.5em;
+  margin: 0 0.2em;
+
+  border: 1px solid #64748b;
+  border-radius: 2px;
+
+  background-color: #ffffff;
+  color: #212529;
+
+  font-family: inherit;
+  font-size: 1em;
+  font-weight: 400;
+  line-height: 1.4;
+
+  text-align: center;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+
+/* 空欄のサイズ */
+
+.material-content .material-blank--small {
+  min-width: 4em;
+}
+
+.material-content .material-blank--medium {
+  min-width: 8em;
+}
+
+.material-content .material-blank--large {
+  min-width: 13em;
+}
+
+
+/* プログラムコード内の空欄 */
+
+.material-content .material-code .material-blank {
+  margin: 0;
+  min-height: 1.5em;
+
+  font-family: inherit;
+  font-size: inherit;
+  line-height: 1.4;
+
+  vertical-align: baseline;
+}
+
+
+/* スマートフォン表示 */
+
+@media (max-width: 575.98px) {
+
+  .material-content .material-text .material-blank {
+    margin: 0 0.1em;
+  }
+
+  .material-content .material-text .material-blank--large {
+    min-width: 10em;
+  }
+
+}
+
+
+/* 印刷時の表示 */
+
+@media print {
+
+  .material-content .material-blank {
+    color: #000000;
+    background-color: transparent;
+
+    border: 0.75pt solid #000000;
+    border-radius: 0;
+
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+}
+
+/* ========================================
+   表表示
+======================================== */
+
+.material-content .material-table {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin: 12px 0;
+}
+
+.material-content .material-table-scroll {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.material-content .material-table-scroll:focus-visible {
+  outline: 2px solid #64748b;
+  outline-offset: 2px;
+}
+
+.material-content .material-table-grid {
+  width: max-content;
+  max-width: none;
+  border-collapse: collapse;
+  border-spacing: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #212529;
+}
+
+/* キャプション */
+
+.material-content .material-table-caption {
+  caption-side: top;
+  padding: 0 0 8px;
+  color: #212529;
+  font-weight: 700;
+  text-align: left;
+}
+
+/* 基本セル */
+
+.material-content .material-table-cell {
+  min-width: 56px;
+  max-width: 480px;
+  padding: 8px 14px;
+  border: 1px solid #94a3b8;
+  background-color: #ffffff;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+/* 見出し */
+
+.material-content .material-table-header {
+  background-color: #f1f3f5;
+  font-weight: 700;
+}
+
+/* 文字揃え */
+
+.material-content .material-table-align--left {
+  text-align: left;
+}
+
+.material-content .material-table-align--center {
+  text-align: center;
+}
+
+.material-content .material-table-align--right {
+  text-align: right;
+}
+
+/* ========================================
+   配列
+======================================== */
+
+.material-content .material-table--array
+.material-table-cell {
+  min-width: 56px;
+  padding: 8px 12px;
+  white-space: nowrap;
+}
+
+.material-content .material-table-index {
+  padding: 4px 10px;
+  border: none;
+  background-color: transparent;
+  color: #475569;
+  font-family: Consolas, monospace;
+  font-size: 14px;
+  font-weight: 400;
+  text-align: center;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.material-content .material-table-index--corner {
+  min-width: 28px;
+}
+
+.material-content .material-table-index--row {
+  padding-right: 12px;
+}
+
+/* ========================================
+   トレース表
+======================================== */
+
+.material-content .material-table--trace
+.material-table-cell {
+  min-width: 64px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ========================================
+   組み合わせ選択肢
+======================================== */
+
+.material-content .material-table--combination
+.material-table-cell {
+  min-width: 64px;
+  white-space: nowrap;
+}
+
+/* ========================================
+   関係データベース
+======================================== */
+
+.material-content .material-table--relational
+.material-table-header {
+  background-color: #e9ecef;
+}
+
+/* ========================================
+   強調表示
+======================================== */
+
+.material-content .material-table-highlight--focus {
+  background-color: #fef3c7;
+}
+
+.material-content .material-table-highlight--correct {
+  background-color: #dcfce7;
+}
+
+.material-content .material-table-highlight--incorrect {
+  background-color: #fee2e2;
+}
+
+.material-content .material-table-highlight--reference {
+  background-color: #dbeafe;
+}
+
+/* ========================================
+   空欄
+======================================== */
+
+.material-content .material-table-cell--has-blank
+.material-blank {
+  margin: 2px;
+}
+
+/* ========================================
+   スマートフォン対応
+======================================== */
+
+@media (max-width: 575.98px) {
+
+  .material-content .material-table-grid {
+    font-size: 15px;
+  }
+
+  .material-content .material-table-cell {
+    min-width: 48px;
+    max-width: 280px;
+    padding: 6px 10px;
+  }
+
+  .material-content .material-table--array
+  .material-table-cell {
+    min-width: 48px;
+    padding: 6px 10px;
+  }
+
+  .material-content .material-table-index {
+    font-size: 12px;
+    padding: 3px 8px;
+  }
+
+}
+
+/* ========================================
+   印刷対応（暫定）
+======================================== */
+
+@media print {
+
+  .material-content .material-table {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .material-content .material-table-scroll {
+    overflow: visible;
+    padding-bottom: 0;
+  }
+
+  .material-content .material-table-grid {
+    font-size: 10pt;
+    color: #000000;
+  }
+
+  .material-content .material-table-cell {
+    border: 0.75pt solid #000000;
+    padding: 4pt 6pt;
+    background-color: transparent;
+  }
+
+  .material-content .material-table-header {
+    font-weight: 700;
+  }
+
+  .material-content .material-table-index {
+    color: #000000;
+    font-size: 9pt;
+  }
+
+  .material-content .material-table-highlight--focus,
+  .material-content .material-table-highlight--correct,
+  .material-content .material-table-highlight--incorrect,
+  .material-content .material-table-highlight--reference {
+    font-weight: 700;
+    outline: 1pt solid #000000;
+    outline-offset: -2pt;
+  }
+
+}
+
+/* ========================================
+   問題画面：選択肢の教材表示
+======================================== */
+
+.material-choice-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 12px 0;
+}
+
+.material-choice-row + .material-choice-row {
+  border-top: 1px solid #e2e8f0;
+}
+
+.material-choice-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 32px;
+
+  min-height: 32px;
+
+  border: 1px solid #94a3b8;
+  border-radius: 4px;
+
+  background-color: #ffffff;
+  color: #212529;
+
+  font-weight: 700;
+}
+
+.material-choice-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.material-choice-body > p:last-child {
+  margin-bottom: 0;
+}
+
+@media screen and (max-width: 575.98px) {
+
+  .material-choice-row {
+    gap: 8px;
+    padding: 10px 0;
+  }
+
+  .material-choice-label {
+    flex-basis: 28px;
+    min-height: 28px;
+  }
+
+}
+
+/* ========================================
+   選択肢内の教材表示の調整
+======================================== */
+
+.material-choice-body .material-content
+.material-code {
+  margin: 0;
+}
+
+.material-choice-body .material-content
+.material-table {
+  margin: 0;
+}
+
+.material-choice-body .material-content
+.material-code-lines {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.material-choice-body .material-content
+.material-block:last-child {
+  margin-bottom: 0;
+}
+
+/* ==================================================
+   SECTIONブロック
+   SP-06-C
+================================================== */
+
+.material-content .material-section {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0 0 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #1e293b;
+}
+
+
+/* SECTIONのタイトル */
+
+.material-content .material-section-title {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: #1e293b;
+  overflow-wrap: anywhere;
+}
+
+
+/* 常時表示するSECTION */
+
+.material-content .material-section--static
+  > .material-section-title {
+
+  padding: 14px 16px;
+  border-bottom: 1px solid #cbd5e1;
+  border-radius: 7px 7px 0 0;
+  background-color: #eff6ff;
+  color: #1e40af;
+}
+
+.material-content .material-section--static {
+  border-left: 4px solid #2563eb;
+}
+
+
+/* 折りたたみ可能なSECTION */
+
+.material-content .material-section-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  padding: 14px 16px;
+  box-sizing: border-box;
+  border-radius: 7px;
+  background-color: #f8fafc;
+  cursor: pointer;
+  list-style: none;
+}
+
+.material-content .material-section-summary
+  > .material-section-title {
+
+  flex: 1;
+}
+
+.material-content .material-section-summary::marker {
+
+  content: "";
+}
+
+.material-content .material-section-summary::-webkit-details-marker {
+
+  display: none;
+}
+
+.material-content .material-section-summary:hover {
+  background-color: #eff6ff;
+}
+
+.material-content .material-section-summary:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+
+/* 開閉アイコン */
+
+.material-content .material-section-toggle {
+  display: block;
+  flex: 0 0 10px;
+  width: 10px;
+  height: 10px;
+  margin-right: 4px;
+  border-right: 2px solid #475569;
+  border-bottom: 2px solid #475569;
+  transform: rotate(45deg);
+}
+
+.material-content
+  .material-section[open]
+  > .material-section-summary
+  > .material-section-toggle {
+
+  transform: rotate(225deg);
+}
+
+
+/* 開いたSECTION */
+
+.material-content
+  .material-section[open]
+  > .material-section-summary {
+
+  border-bottom: 1px solid #cbd5e1;
+  border-radius: 7px 7px 0 0;
+  background-color: #eff6ff;
+}
+
+
+/* SECTIONの内部 */
+
+.material-content .material-section-body {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: 16px;
+}
+
+.material-content
+  .material-section-body
+  > .material-block:last-child {
+
+  margin-bottom: 0;
+}
+
+
+/* 入れ子になったSECTION */
+
+.material-content
+  .material-section
+  .material-section {
+
+  margin-bottom: 12px;
+  border-radius: 6px;
+}
+
+.material-content
+  .material-section
+  .material-section-title {
+
+  font-size: 16px;
+}
+
+.material-content
+  .material-section
+  .material-section-body {
+
+  padding: 12px;
+}
+
+
+/* スマートフォン */
+
+@media screen and (max-width: 575.98px) {
+
+  .material-content .material-section-title {
+    font-size: 16px;
+  }
+
+  .material-content .material-section-summary {
+    padding: 12px 10px;
+    gap: 8px;
+  }
+
+  .material-content
+    .material-section--static
+    > .material-section-title {
+
+    padding: 12px 10px;
+  }
+
+  .material-content .material-section-body {
+    padding: 10px;
+  }
+
+  .material-content
+    .material-section
+    .material-section-body {
+
+    padding: 8px;
+  }
+
+  .material-content
+    .material-section
+    .material-section-title {
+
+    font-size: 15px;
+  }
+
+}
+
+
+/* 印刷時の基本設定 */
+
+@media print {
+
+  .material-content .material-section {
+    border: 1px solid #999999;
+    border-radius: 0;
+    background-color: #ffffff;
+  }
+
+  .material-content .material-section-summary {
+    min-height: 0;
+    padding: 8px;
+    background-color: #ffffff;
+  }
+
+  .material-content .material-section-title {
+    color: #000000;
+  }
+
+  .material-content .material-section-toggle {
+    display: none;
+  }
+
+  .material-content .material-section-body {
+    padding: 8px;
+  }
+
+}

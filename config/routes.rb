@@ -29,4 +29,9 @@ Rails.application.routes.draw do
   # リンク集ページへのアクセス
   get '/links', to: 'contacts#links'
 
+    # 教材表示の確認用ページ（開発環境限定）
+  if Rails.env.development?
+    get '/material_preview',
+        to: 'material_previews#show'
+  end
 end

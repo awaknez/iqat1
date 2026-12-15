@@ -1,0 +1,96 @@
+<% document = Materials::ExplanationDocument.new(
+     answer.content_blocks
+   ) %>
+
+<div class="card rounded commentArea px-2 quiz-explanation">
+
+  <div class="question_id card-body mx-2">
+    <p class="h5 card-text">◆解説</p>
+  </div>
+
+  <div class="card-body">
+
+    <%# 問題文の再掲 %>
+
+    <div class="question_id bg-primary text-white">
+
+      <span class="card-text mx-2">
+        <%= "問題 #{question.id}" %>
+      </span>
+
+    </div>
+
+    <div class="question_text card-body">
+
+      <%= render_material_or_legacy(question.content_blocks) do %>
+
+        <%= simple_format(question.text, class: "card-text") %>
+
+        <% if question.image.present? %>
+
+          <%= image_tag question.image,
+                alt: "問題の画像",
+                class: "img-fluid" %>
+
+        <% end %>
+
+      <% end %>
+
+    </div>
+
+    <%# 解説データが不正な場合 %>
+
+    <% unless document.valid? %>
+
+      <div class="material-render-error">
+        解説データを表示できませんでした。
+      </div>
+
+    <% else %>
+
+      <%# 4原則方式の解説 %>
+
+      <% if document.structured? %>
+
+        <%= render partial: "questions/structured_explanation",
+                   locals: {
+                     document: document,
+                     choices: choices
+                   } %>
+
+      <% else %>
+
+        <%# 従来方式・通常の新方式 %>
+
+        <div class="answer card-body quiz-explanation-answer">
+
+          <h5 class="text-primary fw-bold">
+            正解・重要ポイント
+          </h5>
+
+          <%= render_material_or_legacy(answer.content_blocks) do %>
+
+            <%= simple_format(answer.answer) %>
+
+          <% end %>
+
+        </div>
+
+        <div class="choices quiz-explanation-choices">
+
+          <p class="bg-primary text-white px-2 py-1">
+            選択肢の解説
+          </p>
+
+          <%= render partial: "questions/choice_explanations",
+                     locals: { choices: choices } %>
+
+        </div>
+
+      <% end %>
+
+    <% end %>
+
+  </div>
+
+</div>

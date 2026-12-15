@@ -8,7 +8,8 @@
     "@rails/ujs": "^6.0.0-alpha",
     "@rails/webpacker": "4.3.0",
     "bootstrap": "^5.2.2",
-    "turbolinks": "^5.2.0"
+    "turbolinks": "^5.2.0",
+    "sass": "1.77.8"
   },
   "version": "0.1.0",
   "devDependencies": {

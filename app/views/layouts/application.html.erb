@@ -34,9 +34,11 @@
       }
     </style>
 
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3940443246012720"
-      crossorigin="anonymous">
-    </script>
+    <% if Rails.env.production? %>
+      <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3940443246012720"
+        crossorigin="anonymous">
+      </script>
+    <% end %>
   </head>
 
   <body>
@@ -113,6 +115,7 @@
                         </a>
                       </div>
                       <!-- 広告ここから -->
+                      <% if Rails.env.production? %>
                       <!-- 縦長ディスプレイ -->
                       <ins class="adsbygoogle"
                           style="display:block"
@@ -123,7 +126,7 @@
                       <script>
                           (adsbygoogle = window.adsbygoogle || []).push({});
                       </script>
-
+                      <% end %>
                       <!-- 広告ここまで -->
                   </div>
                 </div>

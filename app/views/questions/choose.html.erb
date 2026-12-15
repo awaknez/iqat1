@@ -119,17 +119,18 @@
             </div>
 
           <!-- 基本ディスプレイ広告 -->
-          <ins class="adsbygoogle"
-              style="display:block"
-              data-ad-client="ca-pub-3940443246012720"
-              data-ad-slot="3679369792"
-              data-ad-format="auto"
-              data-full-width-responsive="true">
-              </ins>
-          <script>
-              (adsbygoogle = window.adsbygoogle || []).push({});
-          </script>
-          
+          <% if Rails.env.production? %>
+            <ins class="adsbygoogle"
+                style="display:block"
+                data-ad-client="ca-pub-3940443246012720"
+                data-ad-slot="3679369792"
+                data-ad-format="auto"
+                data-full-width-responsive="true">
+                </ins>
+            <script>
+                (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+          <% end %>
             <%# 問題作成エリア %>
             <div class="my-2 mx-auto mt-5">
               <p class="small text-center annotation_1">問題印刷機能を使用する場合は、<br>ウインドウをPCの最大サイズまで大きくしてください</p>
@@ -320,17 +321,19 @@
               <span><%= link_to '◆一問一答トレーニングの利用方法◆', "/howtouse", method: :get %></span>
             </div>
             <!-- 広告ここから -->
-            <!-- 基本ディスプレイ広告 -->
-            <ins class="adsbygoogle"
-              style="display:block"
-              data-ad-client="ca-pub-3940443246012720"
-              data-ad-slot="3679369792"
-              data-ad-format="auto"
-              data-full-width-responsive="true">
-              </ins>
-            <script>
-              (adsbygoogle = window.adsbygoogle || []).push({});
-            </script>
+            <% if Rails.env.production? %>
+              <!-- 基本ディスプレイ広告 -->
+              <ins class="adsbygoogle"
+                style="display:block"
+                data-ad-client="ca-pub-3940443246012720"
+                data-ad-slot="3679369792"
+                data-ad-format="auto"
+                data-full-width-responsive="true">
+                </ins>
+              <script>
+                (adsbygoogle = window.adsbygoogle || []).push({});
+              </script>
+            <% end %>
             <!-- 広告ここまで -->
         </div>
 
@@ -390,17 +393,18 @@
                     </div>
 
                     <!-- 広告ここから -->
-                    <!-- 縦長ディスプレイ -->
-                    <ins class="adsbygoogle"
-                        style="display:block"
-                        data-ad-client="ca-pub-3940443246012720"
-                        data-ad-slot="8724795377"
-                        data-ad-format="auto"
-                        data-full-width-responsive="true"></ins>
-                    <script>
-                        (adsbygoogle = window.adsbygoogle || []).push({});
-                    </script>
-
+                    <% if Rails.env.production? %>
+                      <!-- 縦長ディスプレイ -->
+                      <ins class="adsbygoogle"
+                          style="display:block"
+                          data-ad-client="ca-pub-3940443246012720"
+                          data-ad-slot="8724795377"
+                          data-ad-format="auto"
+                          data-full-width-responsive="true"></ins>
+                      <script>
+                          (adsbygoogle = window.adsbygoogle || []).push({});
+                      </script>
+                    <% end %>
                     <!-- 広告ここまで -->
                   </div>
                 </div>

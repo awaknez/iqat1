@@ -68,5 +68,7 @@ gem 'dotenv-rails'
 # Gemfile
 gem 'nokogiri', '~> 1.18', platforms: [:ruby]
 
-
+# Rails 6.1との互換性を維持するため、
+# Minitestを5系に制限する
+gem 'minitest', '~> 5.0'
 

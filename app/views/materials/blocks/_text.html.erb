@@ -1,0 +1,7 @@
+<div class="material-text">
+  <%= render_material_text(
+    block["content"],
+    format: block.fetch("format", "plain"),
+    blanks: block.fetch("blanks", [])
+  ) %>
+</div>

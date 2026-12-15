@@ -1,0 +1,55 @@
+<% choices.each_with_index do |choice, index| %>
+
+  <% correct = [true, 1, "1"].include?(choice.is_answer) %>
+
+  <div class="quiz-explanation-choice">
+
+    <div class="quiz-explanation-choice-header">
+
+      <span class="material-choice-label">
+        <%= ["ア", "イ", "ウ", "エ"][index] %>
+      </span>
+
+      <% if correct %>
+        <span class="quiz-choice-correct">
+          ○ 正しい選択肢
+        </span>
+      <% else %>
+        <span class="quiz-choice-incorrect">
+          × 誤った選択肢
+        </span>
+      <% end %>
+
+    </div>
+
+    <%# 選択肢本文 %>
+    <div class="quiz-explanation-choice-content">
+
+      <%= render_material_or_legacy(choice.content_blocks) do %>
+
+        <%= simple_format(choice.choice) %>
+
+        <% if choice.image.present? %>
+          <%= image_tag "choices/#{choice.image}",
+                alt: "選択肢の画像",
+                class: "img-fluid mt-2" %>
+        <% end %>
+
+      <% end %>
+
+    </div>
+
+    <%# 選択肢ごとの解説 %>
+    <div class="quiz-explanation-choice-commentary">
+
+      <%= render_material_or_legacy(choice.commentary_blocks) do %>
+
+        <%= simple_format(choice.commentary) %>
+
+      <% end %>
+
+    </div>
+
+  </div>
+
+<% end %>

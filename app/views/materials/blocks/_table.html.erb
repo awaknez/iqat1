@@ -1,0 +1,113 @@
+<% table = format_material_table(block) %>
+
+<% array_metadata = table[:array_metadata] || {} %>
+
+<% show_row_indices = array_metadata[:show_row_indices] %>
+<% show_column_indices = array_metadata[:show_column_indices] %>
+
+<div
+  class="material-table material-table--<%= table[:style] %>"
+>
+  <div
+    class="material-table-scroll"
+    role="region"
+    aria-label="<%= table[:caption].presence || '教材の表' %>"
+    tabindex="0"
+  >
+
+    <table class="material-table-grid">
+
+      <% if table[:caption].present? %>
+
+        <caption class="material-table-caption">
+          <%= table[:caption] %>
+        </caption>
+
+      <% end %>
+
+      <% if table[:has_headers] || show_column_indices %>
+
+        <thead class="material-table-head">
+
+          <tr>
+
+            <% if show_row_indices %>
+
+              <td
+                class="material-table-index material-table-index--corner"
+                aria-hidden="true"
+              ></td>
+
+            <% end %>
+
+            <% if table[:has_headers] %>
+
+              <% table[:headers].each do |cell| %>
+
+                <th
+                  scope="col"
+                  class="material-table-cell material-table-header material-table-align--<%= cell[:alignment] %>"
+                ><%= render_material_table_cell(
+                  cell,
+                  format: table[:format]
+                ) %></th>
+
+              <% end %>
+
+            <% elsif show_column_indices %>
+
+              <% array_metadata[:column_indices].each do |index| %>
+
+                <th
+                  scope="col"
+                  class="material-table-index material-table-index--column"
+                ><%= index %></th>
+
+              <% end %>
+
+            <% end %>
+
+          </tr>
+
+        </thead>
+
+      <% end %>
+
+      <tbody class="material-table-body">
+
+        <% table[:rows].each_with_index do |row, row_index| %>
+
+          <tr class="material-table-row">
+
+            <% if show_row_indices %>
+
+              <th
+                scope="row"
+                class="material-table-index material-table-index--row"
+              ><%= array_metadata[:row_indices][row_index] %></th>
+
+            <% end %>
+
+            <% row.each do |cell| %>
+
+              <td
+                class="material-table-cell material-table-align--<%= cell[:alignment] %><%= " material-table-highlight--#{cell[:highlight]}" if cell[:highlight] %><%= ' material-table-cell--has-blank' if cell[:has_blank] %>"
+                data-row-index="<%= cell[:row_index] %>"
+                data-column-index="<%= cell[:column_index] %>"
+              ><%= render_material_table_cell(
+                cell,
+                format: table[:format]
+              ) %></td>
+
+            <% end %>
+
+          </tr>
+
+        <% end %>
+
+      </tbody>
+
+    </table>
+
+  </div>
+</div>

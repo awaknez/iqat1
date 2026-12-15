@@ -1,0 +1,56 @@
+<% code = format_material_code(block) %>
+
+<div
+  class="material-code material-code--<%= code[:indent_style] %>"
+  data-language="<%= code[:language] %>"
+  style="--material-code-indent-size: <%= code[:indent_size] %>; --material-code-number-width: <%= code[:number_width] %>;"
+>
+  <% if code[:caption].present? %>
+    <div class="material-code-caption">
+      <%= code[:caption] %>
+    </div>
+  <% end %>
+
+  <div
+    class="material-code-scroll"
+    role="region"
+    aria-label="<%= code[:caption].presence || 'プログラムコード' %>"
+    tabindex="0"
+  >
+    <div class="material-code-lines">
+
+      <% code[:lines].each do |line| %>
+
+        <div
+          class="material-code-line<%= ' material-code-line--blank' if line[:blank] %>"
+          data-line-number="<%= line[:number] %>"
+        >
+
+          <% if code[:line_numbers] %>
+            <span class="material-code-number"><%= line[:number_label] %></span>
+          <% end %>
+
+          <div class="material-code-body">
+
+            <% if line[:guides].any? %>
+              <span
+                class="material-code-indent"
+                aria-hidden="true"
+              >
+                <% line[:guides].each do |guide| %>
+                  <span class="material-code-guide material-code-guide--<%= guide %>"></span>
+                <% end %>
+              </span>
+            <% end %>
+
+            <span class="material-code-text"><%= render_material_with_blanks(line[:text], blanks: block.fetch("blanks", [])) %></span>
+
+          </div>
+
+        </div>
+
+      <% end %>
+
+    </div>
+  </div>
+</div>

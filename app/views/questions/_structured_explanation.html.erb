@@ -1,0 +1,83 @@
+<div class="quiz-structured-explanation">
+
+  <%# SECTION1：正解・重要ポイント %>
+
+  <div class="quiz-structured-section1">
+
+    <%= render_material(
+          document.section_document("section1")
+        ) %>
+
+  </div>
+
+  <%# SECTION1直後の次の問題ボタン %>
+
+  <div class="quiz-structured-next">
+
+    <%= button_to "次の問題へ",
+          next_question_questions_path,
+          method: :post,
+          class: "nextQuestion btn btn-primary btn-lg",
+          form: {
+            class: "quiz-next-form"
+          } %>
+
+  </div>
+
+  <p class="quiz-structured-guide">
+    さらに理解を深めたい場合は、
+    以下の解説を開いて確認しましょう。
+  </p>
+
+  <%# SECTION2：4原則に基づく解説 %>
+
+  <div class="quiz-structured-section2">
+
+    <%= render_material(
+          document.section_document("section2")
+        ) %>
+
+  </div>
+
+  <%# SECTION3：選択肢ごとの解説 %>
+
+  <div class="quiz-structured-section3 material-content">
+
+    <details class="material-section material-section--collapsible">
+
+      <summary class="material-section-summary">
+
+        <span class="material-section-title">
+
+          <%= Materials::ExplanationDocument::
+                SECTION_TITLES.fetch("section3") %>
+
+        </span>
+
+        <span class="material-section-toggle"
+              aria-hidden="true"></span>
+
+      </summary>
+
+      <div class="material-section-body">
+
+        <%= render partial: "questions/choice_explanations",
+                   locals: { choices: choices } %>
+
+      </div>
+
+    </details>
+
+  </div>
+
+  <%# SECTION4：この問題から学べること %>
+
+  <div class="quiz-structured-section4">
+
+    <%= render_material(
+          document.section_document("section4")
+        ) %>
+
+  </div>
+
+</div>

@@ -1,0 +1,56 @@
+<% collapsible = block.fetch("collapsible", false) %>
+<% initially_open = block.fetch("initially_open", false) %>
+
+<% if collapsible %>
+
+  <details class="material-section material-section--collapsible"
+           <% if initially_open %>open<% end %>>
+
+    <summary class="material-section-summary">
+
+      <span class="material-section-title">
+        <%= block["title"] %>
+      </span>
+
+      <span class="material-section-toggle"
+            aria-hidden="true"></span>
+
+    </summary>
+
+    <div class="material-section-body">
+
+      <% block["blocks"].each do |child| %>
+
+        <div class="material-block">
+          <%= render_material_block(child) %>
+        </div>
+
+      <% end %>
+
+    </div>
+
+  </details>
+
+<% else %>
+
+  <section class="material-section material-section--static">
+
+    <h3 class="material-section-title">
+      <%= block["title"] %>
+    </h3>
+
+    <div class="material-section-body">
+
+      <% block["blocks"].each do |child| %>
+
+        <div class="material-block">
+          <%= render_material_block(child) %>
+        </div>
+
+      <% end %>
+
+    </div>
+
+  </section>
+
+<% end %>

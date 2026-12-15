@@ -1,0 +1,18 @@
+<%
+  level = block["level"]
+
+  heading_tag = {
+    1 => :h2,
+    2 => :h3,
+    3 => :h4
+  }.fetch(level)
+%>
+
+<%= content_tag(
+      heading_tag,
+      render_material_inline(
+        block["content"],
+        format: block.fetch("format", "plain")
+      ),
+      class: "material-heading material-heading-#{level}"
+    ) %>

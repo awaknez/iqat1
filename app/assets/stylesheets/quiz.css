@@ -1,0 +1,278 @@
+/* ========================================
+   i-qat 問題演習画面
+   quiz.css
+======================================== */
+
+/* 問題画面の基本レイアウト */
+
+.quiz-main-column {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.quiz-main-column .contents,
+.quiz-main-column .card,
+.quiz-main-column .card-body,
+.quiz-main-column .question_text,
+.quiz-main-column .choices {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* 画像のはみ出し防止 */
+
+.quiz-main-column img {
+  max-width: 100%;
+}
+
+/* 解答ボタン */
+
+.quiz-answer-buttons {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.quiz-answer-buttons form {
+  min-width: 0;
+}
+
+/* ========================================
+   スマートフォン対応
+======================================== */
+
+@media screen and (max-width: 575.98px) {
+
+  /* 問題画面を全幅で表示 */
+
+  .quiz-main-column {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  /* カード内部の余白 */
+
+  .quiz-main-column .card-body {
+    padding: 12px;
+  }
+
+  /* 問題文の二重の余白を削減 */
+
+  .quiz-main-column .question_text.card-body {
+    padding: 12px 0;
+  }
+
+  /* 解答ボタンを均等に配置 */
+
+  .quiz-answer-buttons form {
+    flex: 1 1 0;
+  }
+
+  .quiz-answer-buttons .btn {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 4px;
+    white-space: nowrap;
+  }
+
+  /* 広告領域の幅を制限 */
+
+  .quiz-main-column .ad-area {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+}
+
+/* ========================================
+   解説画面
+======================================== */
+
+.quiz-explanation,
+.quiz-explanation .card-body,
+.quiz-explanation-answer,
+.quiz-explanation-choices {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.quiz-explanation-answer {
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-left: 4px solid #2563eb;
+  border-radius: 6px;
+  margin: 16px 0 24px;
+  padding: 16px;
+}
+
+.quiz-explanation-choice {
+  min-width: 0;
+  max-width: 100%;
+  background-color: #ffffff;
+  border: 1px solid #dbe3ea;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  padding: 16px;
+}
+
+.quiz-explanation-choice-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.quiz-choice-correct {
+  color: #15803d;
+  font-weight: bold;
+}
+
+.quiz-choice-incorrect {
+  color: #b91c1c;
+  font-weight: bold;
+}
+
+.quiz-explanation-choice-content {
+  min-width: 0;
+  margin-bottom: 12px;
+}
+
+.quiz-explanation-choice-commentary {
+  min-width: 0;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 12px;
+  overflow-wrap: anywhere;
+}
+
+.quiz-explanation-choice-commentary p:last-child {
+  margin-bottom: 0;
+}
+
+/* スマートフォン表示 */
+
+@media (max-width: 575.98px) {
+
+  .quiz-explanation > .card-body {
+    padding: 8px;
+  }
+
+  .quiz-explanation-answer,
+  .quiz-explanation-choice {
+    padding: 12px;
+  }
+
+  .quiz-explanation .question_text {
+    padding: 8px;
+  }
+
+}
+
+/* ========================================
+   4原則に基づく解説画面
+======================================== */
+
+.quiz-structured-explanation {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.quiz-structured-section1,
+.quiz-structured-section2,
+.quiz-structured-section3,
+.quiz-structured-section4 {
+  min-width: 0;
+  max-width: 100%;
+  margin-bottom: 16px;
+}
+
+/* SECTION1を目立たせる */
+
+.quiz-structured-section1 {
+  margin-top: 16px;
+}
+
+.quiz-structured-section1 .material-section--static {
+  background-color: #ffffff;
+  border: 1px solid #93c5fd;
+  border-left: 4px solid #2563eb;
+  border-radius: 8px;
+}
+
+/* 次の問題へ */
+
+.quiz-structured-next {
+  margin: 24px 0;
+  text-align: center;
+}
+
+.quiz-next-form {
+  width: 100%;
+}
+
+.quiz-structured-next .nextQuestion {
+  width: 100%;
+  max-width: 320px;
+  min-height: 48px;
+  font-weight: bold;
+}
+
+/* 詳細解説への案内 */
+
+.quiz-structured-guide {
+  margin: 24px 0 16px;
+  color: #475569;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+/* SECTION3 */
+
+.quiz-structured-section3
+.quiz-explanation-choice:last-child {
+  margin-bottom: 0;
+}
+
+/* スマートフォン対応 */
+
+@media screen and (max-width: 575.98px) {
+
+  .quiz-explanation {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .quiz-explanation > .card-body {
+    padding: 6px;
+  }
+
+  .quiz-structured-explanation
+  .material-section-body {
+    padding: 10px;
+  }
+
+  .quiz-structured-explanation
+  .material-section-body
+  .material-section-body {
+    padding: 8px;
+  }
+
+  .quiz-structured-explanation
+  .quiz-explanation-choice {
+    padding: 10px;
+  }
+
+  .quiz-structured-next .nextQuestion {
+    max-width: none;
+  }
+
+  .quiz-structured-guide {
+    font-size: 0.85rem;
+  }
+
+}
