@@ -35,6 +35,97 @@
     height:3rem;
     object-fit: contain;
   }
+
+  /* 共通テスト直前対策・公開予告 ここから */
+  .pre-exam-announcement {
+    margin: 0.5rem;
+    padding: 0.85rem;
+    border: 1px solid #93c5fd;
+    border-radius: 6px;
+    background-color: #eff6ff;
+    color: #172554;
+    text-align: center;
+  }
+
+  .pre-exam-announcement .announcement-header {
+    font-size: 0.75rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .pre-exam-announcement .announcement-badge {
+    display: inline-block;
+    padding: 0.2rem 0.5rem;
+    margin-right: 0.3rem;
+    border-radius: 3px;
+    background-color: #dc2626;
+    color: #ffffff;
+    font-weight: bold;
+  }
+
+  .pre-exam-announcement .announcement-title {
+    font-size: 1.25rem;
+    font-weight: bold;
+    line-height: 1.4;
+    margin: 0.3rem 0;
+  }
+
+  .pre-exam-announcement .announcement-date {
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: #1d4ed8;
+    margin-bottom: 0.6rem;
+  }
+
+  .pre-exam-announcement .announcement-copy {
+    font-size: 0.9rem;
+    font-weight: bold;
+    border-top: 1px solid #bfdbfe;
+    padding-top: 0.6rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .pre-exam-announcement .announcement-features {
+    display: inline-block;
+    text-align: left;
+    font-size: 0.85rem;
+    line-height: 1.7;
+    margin: 0 auto 0.5rem;
+    padding-left: 1.2rem;
+  }
+
+  .pre-exam-announcement .announcement-footer {
+    font-size: 0.8rem;
+    font-weight: bold;
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 575.98px) {
+    .pre-exam-announcement {
+      padding: 0.65rem 0.5rem;
+    }
+
+    .pre-exam-announcement .announcement-title {
+      font-size: 1.1rem;
+    }
+
+    .pre-exam-announcement .announcement-date {
+      font-size: 1rem;
+    }
+
+    .pre-exam-announcement .announcement-copy {
+      font-size: 0.8rem;
+    }
+
+    .pre-exam-announcement .announcement-features {
+      font-size: 0.78rem;
+    }
+
+    .pre-exam-announcement .announcement-footer {
+      font-size: 0.75rem;
+    }
+  }
+  /* 共通テスト直前対策・公開予告 ここまで */
+
   
   </style>
 </head>
@@ -101,6 +192,44 @@
                 <%# <img src = "assets/qandatraining230504.png" alt="logo"> %>
               
             </div>
+
+            <%# 共通テスト直前対策・公開予告 ここから %>
+            <section class="pre-exam-announcement"
+                     aria-labelledby="pre-exam-announcement-title">
+
+              <div class="announcement-header">
+                <span class="announcement-badge">公開予告</span>
+                <span>2027年 共通テスト「情報Ⅰ」</span>
+              </div>
+
+              <h2 class="announcement-title"
+                  id="pre-exam-announcement-title">
+                共通テスト直前対策<br>
+                プログラミング強化特集
+              </h2>
+
+              <p class="announcement-date">
+                12月下旬 公開予定！
+              </p>
+
+              <p class="announcement-copy">
+                「答えが分かる」から「解き方が分かる」へ。
+              </p>
+
+              <ul class="announcement-features">
+                <li>文章とプログラムコードを結び付けた解説</li>
+                <li>図やトレース表を使った分かりやすい解説</li>
+                <li>操作しながら理解を深める新しい教材</li>
+              </ul>
+
+              <p class="announcement-footer">
+                年末年始の総仕上げに、ぜひご活用ください！
+              </p>
+
+            </section>
+            <%# 共通テスト直前対策・公開予告 ここまで %>
+
+
             <div class="applicationOutline my-3">
               <div class="whatsApp mb-3 d-flex justify-content-center" id="whatsApp" style="text-align: start;">
                 <button class="btn  btn-light">▼一問一答トレーニングGYMとは▼</button>
