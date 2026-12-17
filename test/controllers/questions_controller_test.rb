@@ -786,7 +786,247 @@ class QuestionsControllerTest < ActionDispatch::IntegrationTest
 
   end
 
+    # ==========================================
+  # 20 文章・コード連動型教材
+  # ==========================================
+
+  test "20 PB07 SIM07A material is valid" do
+
+    data = JSON.parse(
+      File.read(
+        Rails.root.join(
+          "test",
+          "fixtures",
+          "materials",
+          "PB07_SIM07A.json"
+        ),
+        encoding: "UTF-8"
+      )
+    )
+
+    validator = Materials::Validator.new(data)
+
+    assert validator.valid?,
+           validator.errors.inspect
+
+    block = data.fetch("blocks").find do |item|
+      item["type"] == "code_link"
+    end
+
+    assert block
+
+    assert_equal 6,
+                 block.fetch("items").length
+
+    assert_equal 11,
+                 block.fetch("code").fetch("lines").length
+
+    assert_equal "save_temp",
+                 block.fetch("initial_item")
+
+  end
+
+
+  test "20 code link is not leaked before answering" do
+
+    answer = Answer.find_by!(
+      question_id: @modern_question.id
+    )
+
+    answer.update!(
+      content_blocks: code_link_answer_blocks
+    )
+
+    start_question(@modern_question)
+
+    assert_empty_commentary_area
+
+    assert_select "[data-material-code-link]",
+                  count: 0
+
+    assert_not_includes response.body,
+                        "上書きされる前の値を一時的に保存する"
+
+  end
+
+
+  test "20 correct answer returns code link material" do
+
+    answer = Answer.find_by!(
+      question_id: @modern_question.id
+    )
+
+    answer.update!(
+      content_blocks: code_link_answer_blocks
+    )
+
+    start_question(@modern_question)
+
+    submit_answer(
+      @modern_question,
+      correct_choice(@modern_question).id
+    )
+
+    assert_response :success
+
+    assert_equal "correct",
+                 response_data["status"]
+
+    assert_code_link_response
+
+  end
+
+
+  test "20 incorrect answer returns code link material" do
+
+    answer = Answer.find_by!(
+      question_id: @modern_question.id
+    )
+
+    answer.update!(
+      content_blocks: code_link_answer_blocks
+    )
+
+    start_question(@modern_question)
+
+    submit_answer(
+      @modern_question,
+      incorrect_choice(@modern_question).id
+    )
+
+    assert_response :success
+
+    assert_equal "incorrect",
+                 response_data["status"]
+
+    assert_code_link_response
+
+  end
+
+
+  test "20 revealed answer returns code link material" do
+
+    answer = Answer.find_by!(
+      question_id: @modern_question.id
+    )
+
+    answer.update!(
+      content_blocks: code_link_answer_blocks
+    )
+
+    start_question(@modern_question)
+
+    submit_answer(@modern_question, 0)
+
+    assert_response :success
+
+    assert_equal "revealed",
+                 response_data["status"]
+
+    assert_code_link_response
+
+  end
+
+
+  test "20 invalid code link is safely handled" do
+
+    data = code_link_answer_blocks
+
+    data.fetch("blocks").last
+        .fetch("items").first["targets"] = [
+          { "line" => 999 }
+        ]
+
+    answer = Answer.find_by!(
+      question_id: @modern_question.id
+    )
+
+    answer.update!(
+      content_blocks: data
+    )
+
+    start_question(@modern_question)
+
+    submit_answer(@modern_question, 0)
+
+    assert_response :success
+
+    document = explanation_document
+
+    assert_equal 0,
+                 document.css(
+                   "[data-material-code-link]"
+                 ).length
+
+    assert_operator document.css(
+      ".material-render-error"
+    ).length, :>=, 1
+
+  end
+
   private
+
+
+  # ==========================================
+  # SP-07-G 操作教材テスト用共通処理
+  # ==========================================
+
+  def code_link_answer_blocks
+
+    JSON.parse(
+      File.read(
+        Rails.root.join(
+          "test",
+          "fixtures",
+          "materials",
+          "PB07_SIM07A.json"
+        ),
+        encoding: "UTF-8"
+      )
+    )
+
+  end
+
+
+  def assert_code_link_response
+
+    document = explanation_document
+
+    roots = document.css(
+      "[data-material-code-link]"
+    )
+
+    assert_equal 1, roots.length
+
+    root = roots.first
+
+    assert_equal "save_temp",
+                 root["data-initial-item"]
+
+    assert_equal 6,
+                 root.css(
+                   "[data-code-link-item]"
+                 ).length
+
+    assert_equal 6,
+                 root.css(
+                   "[data-code-link-explanation]"
+                 ).length
+
+    assert_equal 11,
+                 root.css(
+                   ".material-code-line"
+                 ).length
+
+    assert_includes root.text,
+                    "2つの変数の値を入れ替える"
+
+    assert_equal 0,
+                 document.css(
+                   ".material-render-error"
+                 ).length
+
+  end
 
   # ==========================================
   # 共通処理：テスト用教材の作成

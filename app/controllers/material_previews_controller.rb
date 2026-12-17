@@ -8,9 +8,86 @@ class MaterialPreviewsController < ApplicationController
 
   def show
 
-    @material = {
+     @material = {
       "version" => 1,
       "blocks" => [
+
+        {
+          "type" => "heading",
+          "level" => 1,
+          "content" => "SP-07 文章・コード連動型教材"
+        },
+
+        {
+          "type" => "code_link",
+          "title" => "配列の合計を求める処理",
+          "code" => {
+            "type" => "code",
+            "language" => "pseudocode",
+            "lines" => [
+              "Data = [10, 20, 30, 40]",
+              "Sum = 0",
+              "i を 0 から 3 まで 1 ずつ増やしながら繰り返す:",
+              "    Sum = Sum + Data[i]",
+              "表示する(Sum)"
+            ]
+          },
+          "items" => [
+            {
+              "id" => "prepare",
+              "label" => "配列にデータを用意する",
+              "targets" => [
+                { "line" => 1 }
+              ],
+              "explanation" =>
+                "配列Dataに、合計を求める対象となる4つの値を格納しています。"
+            },
+            {
+              "id" => "initialize",
+              "label" => "合計を記録する変数を用意する",
+              "targets" => [
+                { "line" => 2 }
+              ],
+              "explanation" =>
+                "合計を記録する変数Sumを0で初期化しています。"
+            },
+            {
+              "id" => "loop",
+              "label" => "配列の要素を順番に取り出す",
+              "targets" => [
+                { "line" => 3 },
+                {
+                  "line" => 4,
+                  "text" => "Data[i]"
+                }
+              ],
+              "explanation" =>
+                "変数iを0から3まで変化させることで、配列の各要素を順番に取り出します。"
+            },
+            {
+              "id" => "calculate",
+              "label" => "取り出した値を合計に加える",
+              "targets" => [
+                {
+                  "line" => 4,
+                  "text" => "Sum + Data[i]"
+                }
+              ],
+              "explanation" =>
+                "それまでの合計に、今回取り出した配列の要素を加えます。\n\n計算結果は再びSumに代入されます。"
+            },
+            {
+              "id" => "output",
+              "label" => "合計を表示する",
+              "targets" => [
+                { "line" => 5 }
+              ],
+              "explanation" =>
+                "繰り返し処理が終了した後、Sumに格納されている合計100を表示します。"
+            }
+          ],
+          "initial_item" => "prepare"
+        },
 
         {
           "type" => "heading",
@@ -1265,6 +1342,202 @@ class MaterialPreviewsController < ApplicationController
       }
 
     ])
+
+    @material["blocks"] << {
+      "type" => "heading",
+      "level" => 2,
+      "content" => "SP-07-D 部分ハイライト確認"
+    }
+
+    @material["blocks"] << {
+      "type" => "code_link",
+      "title" => "配列の合計を求める処理",
+      "code" => {
+        "type" => "code",
+        "language" => "pseudocode",
+        "lines" => [
+          "Data = [10, 20, 30, 40]",
+          "Sum = 0",
+          "i を 0 から 3 まで 1 ずつ増やしながら繰り返す:",
+          "    Sum = Sum + Data[i]",
+          "表示する(Sum)"
+        ]
+      },
+      "items" => [
+        {
+          "id" => "prepare",
+          "label" => "配列と変数を用意する",
+          "targets" => [
+            { "line" => 1 },
+            { "line" => 2 }
+          ],
+          "explanation" => "配列Dataを用意し、合計を記録する変数Sumを0にする。"
+        },
+        {
+          "id" => "loop",
+          "label" => "配列の要素を順番に取り出す",
+          "targets" => [
+            { "line" => 3 },
+            {
+              "line" => 4,
+              "text" => "Data[i]"
+            }
+          ],
+          "explanation" => "iを変化させ、Data[i]で配列の要素を順番に取り出す。"
+        },
+        {
+          "id" => "calculate",
+          "label" => "取り出した値を合計に加える",
+          "targets" => [
+            {
+              "line" => 4,
+              "text" => "Sum + Data[i]"
+            }
+          ],
+          "explanation" => "それまでの合計に、今回取り出した値を加える。"
+        },
+        {
+          "id" => "assign",
+          "label" => "計算結果を変数に代入する",
+          "targets" => [
+            {
+              "line" => 4,
+              "text" => "Sum ="
+            }
+          ],
+          "explanation" => "右辺の計算結果を左辺の変数Sumに代入する。"
+        },
+        {
+          "id" => "previous_sum",
+          "label" => "それまでの合計を参照する",
+          "targets" => [
+            {
+              "line" => 4,
+              "text" => "Sum",
+              "occurrence" => 2
+            }
+          ],
+          "explanation" => "右辺のSumは、計算前の合計を表している。"
+        },
+        {
+          "id" => "compare",
+          "label" => "代入先と参照元を確認する",
+          "targets" => [
+            {
+              "line" => 4,
+              "text" => "Sum",
+              "occurrence" => 1
+            },
+            {
+              "line" => 4,
+              "text" => "Sum",
+              "occurrence" => 2
+            }
+          ],
+          "explanation" => "同じ変数名でも、左辺と右辺では役割が異なる。"
+        },
+        {
+          "id" => "display",
+          "label" => "合計を表示する",
+          "targets" => [
+            { "line" => 5 }
+          ],
+          "explanation" => "繰り返しが終了した後、合計を表示する。"
+        }
+      ],
+      "initial_item" => "loop"
+    }
+
+    @material["blocks"] << {
+      "type" => "code_link",
+      "title" => "空欄を含むコードの部分強調",
+      "code" => {
+        "type" => "code",
+        "language" => "pseudocode",
+        "start_line" => 10,
+        "lines" => [
+          "もし Score[i] > Max ならば:",
+          "    Max = {{blank:A}}",
+          "    Count = Count + 1"
+        ],
+        "blanks" => [
+          {
+            "id" => "A",
+            "label" => "ア",
+            "size" => "medium"
+          }
+        ]
+      },
+      "items" => [
+        {
+          "id" => "condition",
+          "label" => "条件式を確認する",
+          "targets" => [
+            {
+              "line" => 10,
+              "text" => "Score[i] > Max"
+            }
+          ],
+          "explanation" => "現在の得点と最大値を比較する。"
+        },
+        {
+          "id" => "assign",
+          "label" => "空欄の代入先を確認する",
+          "targets" => [
+            {
+              "line" => 11,
+              "text" => "Max"
+            }
+          ],
+          "explanation" => "空欄に入る式の計算結果をMaxに代入する。"
+        },
+        {
+          "id" => "count",
+          "label" => "カウントを増やす",
+          "targets" => [
+            {
+              "line" => 12,
+              "text" => "Count",
+              "occurrence" => 1
+            },
+            {
+              "line" => 12,
+              "text" => "1"
+            }
+          ],
+          "explanation" => "変数Countの値を1増やす。"
+        },
+        {
+          "id" => "branch",
+          "label" => "条件成立時の処理を確認する",
+          "targets" => [
+            { "line" => 11 },
+            { "line" => 12 }
+          ],
+          "explanation" => "条件が成立した場合に実行される処理を確認する。"
+        }
+      ]
+    }
+
+    # ========================================
+    # SP-07-G 実教材による総合テスト
+    # PB07 / SIM07A
+    # ========================================
+
+    pb07_path = Rails.root.join(
+      "test",
+      "fixtures",
+      "materials",
+      "PB07_SIM07A.json"
+    )
+
+    pb07_material = JSON.parse(
+      File.read(pb07_path, encoding: "UTF-8")
+    )
+
+    @material["blocks"].concat(
+      pb07_material.fetch("blocks")
+    )
 
   end
 

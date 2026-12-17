@@ -1,0 +1,153 @@
+<%
+  items = block.fetch("items")
+
+  initial_item_id = block.fetch(
+    "initial_item",
+    items.first.fetch("id")
+  )
+
+  initial_item = items.find do |item|
+    item["id"] == initial_item_id
+  end
+%>
+
+<div class="material-code-link"
+     data-material-code-link
+     data-initial-item="<%= initial_item_id %>">
+
+  <% if block["title"].present? %>
+
+    <h4 class="material-code-link-title">
+      <%= block["title"] %>
+    </h4>
+
+  <% end %>
+
+  <p class="material-code-link-guide">
+    文章とプログラムコードを対応させて、
+    処理の内容を確認しよう。
+  </p>
+
+  <div class="material-code-link-items"
+       role="group"
+       aria-label="処理の一覧">
+
+    <% items.each_with_index do |item, index| %>
+
+      <% selected = item["id"] == initial_item_id %>
+
+      <button
+        type="button"
+        class="material-code-link-item<%= selected ? ' is-active' : '' %>"
+        data-code-link-item="<%= item["id"] %>"
+        data-code-link-targets="<%= item["targets"].to_json %>"
+        aria-pressed="<%= selected %>"
+        disabled>
+
+        <span class="material-code-link-item-number">
+          <%= index + 1 %>
+        </span>
+
+        <span class="material-code-link-item-label">
+          <%= item["label"] %>
+        </span>
+
+        <span class="material-code-link-item-arrow"
+              aria-hidden="true">
+          ›
+        </span>
+
+      </button>
+
+    <% end %>
+
+  </div>
+
+  <div class="material-code-link-code">
+
+    <%= render(
+      partial: "materials/blocks/code",
+      locals: {
+        block: block.fetch("code"),
+        code_link_segments: format_material_code_link(block)
+      }
+    ) %>
+
+  </div>
+
+  <div class="material-code-link-explanation"
+       aria-live="polite"
+       aria-atomic="true">
+
+    <p class="material-code-link-explanation-heading">
+      処理の解説
+    </p>
+
+    <% items.each do |item| %>
+
+      <div
+        class="material-code-link-explanation-item"
+        data-code-link-explanation="<%= item["id"] %>"
+        <% unless item["id"] == initial_item_id %>hidden<% end %>>
+
+        <%= render_material_text(
+          item["explanation"],
+          format: "plain"
+        ) %>
+
+      </div>
+
+    <% end %>
+
+  </div>
+
+  <details class="material-code-link-reference">
+
+    <summary>すべての処理とコードの対応を確認する</summary>
+
+    <ol class="material-code-link-reference-list">
+
+      <% items.each do |item| %>
+
+        <li>
+
+          <strong><%= item["label"] %></strong>
+
+        <p class="material-code-link-reference-targets">
+        対応箇所：
+
+        <%
+            target_labels = item["targets"].map do |target|
+
+            label = "#{target['line']}行目"
+
+            if target.key?("text")
+                label += "「#{target['text']}」"
+            end
+
+            if target.key?("occurrence")
+                label += "（#{target['occurrence']}回目）"
+            end
+
+            label
+
+            end
+        %>
+
+        <%= target_labels.join("、") %>
+        </p>
+
+          <%= render_material_text(
+            item["explanation"],
+            format: "plain"
+          ) %>
+
+        </li>
+
+      <% end %>
+
+    </ol>
+
+  </details>
+
+</div>

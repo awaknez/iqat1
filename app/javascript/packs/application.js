@@ -10,6 +10,7 @@ require("channels")
 require("../check_answer")
 require("../choose_top")
 require("../count_down")
+require("../materials/code_link")
 
 
 import "bootstrap"

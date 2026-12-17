@@ -1,5 +1,8 @@
 require_relative "table_validator"
 require_relative "section_validator"
+require_relative "code_link_validator"
+
+
 
 module Materials
   class Validator
@@ -15,6 +18,7 @@ module Materials
       code
       table
       section
+      code_link
     ].freeze
 
     SUPPORTED_TEXT_FORMATS = %w[
@@ -197,6 +201,11 @@ module Materials
             return
 
           end
+
+          when "code_link"
+            validate_code_link_block(block, path)
+          return
+
           when "section"
           validate_section_block(
             block,
@@ -306,6 +315,34 @@ module Materials
 
       end
 
+    end
+
+    def validate_code_link_block(block, path)
+      code = block["code"]
+
+      unless code.is_a?(Hash) && code["type"] == "code"
+        add_error(
+          "#{path}.code",
+          "codeブロックを指定してください。"
+        )
+        return
+      end
+
+      error_count = @errors.length
+
+      validate_code_block(code, "#{path}.code")
+      validate_block_blanks(code, "#{path}.code")
+
+      return if @errors.length > error_count
+
+      validator = Materials::CodeLinkValidator.new(
+        block,
+        path
+      )
+
+      unless validator.valid?
+        @errors.concat(validator.errors)
+      end
     end
 
     def validate_code_block(block, path)

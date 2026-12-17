@@ -221,6 +221,108 @@ principle1 = section_block(
 # 原則②
 # ========================================
 
+code_link_material = {
+
+  "type" => "code_link",
+
+  "title" => "配列の合計を求める処理",
+
+  "code" => completed_code,
+
+  "items" => [
+
+    {
+      "id" => "prepare_data",
+      "label" => "配列にデータを用意する",
+      "targets" => [
+        { "line" => 1 }
+      ],
+      "explanation" =>
+        "配列Dataに、合計を求める対象となる4つの値を保存する。"
+    },
+
+    {
+      "id" => "initialize_sum",
+      "label" => "合計を記録する変数を用意する",
+      "targets" => [
+        { "line" => 2 }
+      ],
+      "explanation" =>
+        "合計を記録する変数Sumを用意し、初期値として0を代入する。"
+    },
+
+    {
+      "id" => "loop",
+      "label" => "配列の要素を順番に取り出す",
+      "targets" => [
+        { "line" => 3 },
+        {
+          "line" => 4,
+          "text" => "Data[i]"
+        }
+      ],
+      "explanation" =>
+        "変数iを0から3まで変化させ、Data[i]によって配列の要素を順番に取り出す。"
+    },
+
+    {
+      "id" => "calculate",
+      "label" => "それまでの合計に今回の値を加える",
+      "targets" => [
+        {
+          "line" => 4,
+          "text" => "Sum + Data[i]"
+        }
+      ],
+      "explanation" =>
+        "変数Sumに保存されているそれまでの合計と、今回取り出した配列の要素を加える。"
+    },
+
+    {
+      "id" => "assign",
+      "label" => "計算結果を変数Sumに保存する",
+      "targets" => [
+        {
+          "line" => 4,
+          "text" => "Sum",
+          "occurrence" => 1
+        }
+      ],
+      "explanation" =>
+        "右辺で求めた新しい合計を、左辺の変数Sumに代入する。"
+    },
+
+    {
+      "id" => "previous_sum",
+      "label" => "計算前の合計を参照する",
+      "targets" => [
+        {
+          "line" => 4,
+          "text" => "Sum",
+          "occurrence" => 2
+        }
+      ],
+      "explanation" =>
+        "右辺のSumは、今回の加算を行う前に保存されていた合計を表す。"
+    },
+
+    {
+      "id" => "display",
+      "label" => "最終的な合計を表示する",
+      "targets" => [
+        { "line" => 5 }
+      ],
+      "explanation" =>
+        "繰り返し処理が終了した後、変数Sumに保存されている合計を表示する。"
+    }
+
+  ],
+
+  "initial_item" => "prepare_data"
+
+}
+
+
 principle2 = section_block(
 
   principle_titles.fetch("principle2"),
@@ -235,7 +337,7 @@ principle2 = section_block(
       "合計を求めるためには、それまでの合計を残しながら、次の値を加えていく必要がある。"
     ),
 
-    completed_code,
+    code_link_material,
 
     text_block(
       "4行目の処理では、変数Sumに保存されている値とData[i]を加え、その結果を再びSumに代入する。"

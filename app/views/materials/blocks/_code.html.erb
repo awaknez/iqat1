@@ -1,4 +1,6 @@
-<% code = format_material_code(block) %>
+<% code = format_material_code(block)
+    code_link_segments =
+    local_assigns.fetch(:code_link_segments, {})  %>
 
 <div
   class="material-code material-code--<%= code[:indent_style] %>"
@@ -43,8 +45,7 @@
               </span>
             <% end %>
 
-            <span class="material-code-text"><%= render_material_with_blanks(line[:text], blanks: block.fetch("blanks", [])) %></span>
-
+            <span class="material-code-text"><% if code_link_segments.key?(line[:number]) %><%= render_material_code_link_segments(code_link_segments.fetch(line[:number]), blanks: block.fetch("blanks", [])) %><% else %><%= render_material_with_blanks(line[:text], blanks: block.fetch("blanks", [])) %><% end %></span>
           </div>
 
         </div>

@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "PB07｜変数に代入された値の入れ替え"
+    },
+    {
+      "type": "text",
+      "content": "原則②：「やろうとしていること」をコードから見つけよう"
+    },
+    {
+      "type": "code_link",
+      "title": "会話文とコードの対応",
+      "code": {
+        "type": "code",
+        "language": "pseudocode",
+        "start_line": 1,
+        "line_numbers": true,
+        "indent_style": "scope",
+        "indent_size": 4,
+        "lines": [
+          "# 外部から2つの数値を入力する",
+          "num1 = 【外部からの入力】",
+          "num2 = 【外部からの入力】",
+          "# 一時保存用の変数",
+          "x = 0",
+          "表示する(\"***【大小比較プログラム】***\")",
+          "もし num1 < num2 ならば:",
+          "    x = num1",
+          "    num1 = num2",
+          "    num2 = x",
+          "表示する(\"大きい順に\", num1, \", \", num2, \"です。\")"
+        ]
+      },
+      "items": [
+        {
+          "id": "input",
+          "label": "2つの数値を入力する",
+          "targets": [
+            { "line": 2 },
+            { "line": 3 }
+          ],
+          "explanation": "入力された数値をnum1、num2に代入する。"
+        },
+        {
+          "id": "prepare_temp",
+          "label": "一時的に保存するための変数を用意する",
+          "targets": [
+            { "line": 5 }
+          ],
+          "explanation": "一時保存用の変数xを用意する。"
+        },
+        {
+          "id": "condition",
+          "label": "最初に入力された数値の方が小さい場合",
+          "targets": [
+            { "line": 7 }
+          ],
+          "explanation": "num1 < num2 の場合だけ入れ替えを行う。"
+        },
+        {
+          "id": "save_temp",
+          "label": "上書きされる前の値を一時的に保存する",
+          "targets": [
+            { "line": 8 }
+          ],
+          "explanation": "num1の値が失われる前にxへ保存する。"
+        },
+        {
+          "id": "swap",
+          "label": "2つの変数の値を入れ替える",
+          "targets": [
+            { "line": 9 },
+            { "line": 10 }
+          ],
+          "explanation": "num2の値をnum1に代入し、保存しておいた値をnum2に代入する。"
+        },
+        {
+          "id": "display",
+          "label": "条件分岐が終了した後に結果を表示する",
+          "targets": [
+            { "line": 11 }
+          ],
+          "explanation": "条件分岐の外側でnum1、num2の順に表示する。"
+        }
+      ],
+      "initial_item": "save_temp"
+    }
+  ]
+}

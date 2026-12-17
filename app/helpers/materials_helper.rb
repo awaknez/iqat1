@@ -7,7 +7,9 @@ module MaterialsHelper
     "heading" => "materials/blocks/heading",
     "code" => "materials/blocks/code",
     "table" => "materials/blocks/table",
-    "section" => "materials/blocks/section"
+    "section" => "materials/blocks/section",
+    "code_link" => "materials/blocks/code_link"
+
   }.freeze
 
     # 新方式と従来方式の教材表示を切り替える
@@ -112,6 +114,50 @@ module MaterialsHelper
   # プログラムコードの描画用データを生成する
   def format_material_code(block)
     Materials::CodeFormatter.new(block).format
+  end
+
+  # 文章・コード連動教材の部分強調データを生成する
+  def format_material_code_link(block)
+
+    Materials::CodeLinkFormatter.new(block).format
+
+  end
+
+  # 部分強調に対応したコード本文を表示する
+  def render_material_code_link_segments(
+    segments,
+    blanks: []
+  )
+
+    rendered_segments = segments.map do |segment|
+
+      if segment[:item_ids].empty?
+
+        render_material_with_blanks(
+          segment[:text],
+          blanks: blanks
+        )
+
+      else
+
+        content_tag(
+          :span,
+          render_material_inline(
+            segment[:text],
+            format: "plain"
+          ),
+          class: "material-code-link-segment",
+          data: {
+            code_link_segment: segment[:item_ids].join(" ")
+          }
+        )
+
+      end
+
+    end
+
+    safe_join(rendered_segments)
+
   end
 
   # 表の描画用データを生成する

@@ -1191,3 +1191,491 @@
   }
 
 }
+
+/* ==================================================
+   文章・コード連動型教材
+   SP-07
+================================================== */
+
+.material-content .material-code-link {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: #ffffff;
+}
+
+
+/* タイトル・操作案内 */
+
+.material-content .material-code-link-title {
+  margin: 0 0 10px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #1e3a5f;
+}
+
+.material-content .material-code-link-guide {
+  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #475569;
+}
+
+
+/* 処理選択ボタンの一覧 */
+
+.material-content .material-code-link-items {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.material-content .material-code-link-item {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: #334155;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.6;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.material-content
+  .material-code-link-item:not(:disabled):hover {
+
+  border-color: #60a5fa;
+  background-color: #eff6ff;
+}
+
+.material-content
+  .material-code-link-item:focus-visible {
+
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.material-content .material-code-link-item:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+
+/* 選択中の処理 */
+
+.material-content .material-code-link-item.is-active {
+  border-color: #2563eb;
+  background-color: #eff6ff;
+  color: #1e3a8a;
+  font-weight: 600;
+}
+
+
+/* 処理番号 */
+
+.material-content .material-code-link-item-number {
+  display: inline-flex;
+  flex: 0 0 28px;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: #e2e8f0;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.material-content
+  .material-code-link-item.is-active
+  .material-code-link-item-number {
+
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+
+/* 処理の文章 */
+
+.material-content .material-code-link-item-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.material-content .material-code-link-item-arrow {
+  flex: 0 0 auto;
+  font-size: 22px;
+  line-height: 1;
+  color: #64748b;
+}
+
+
+/* プログラムコード */
+
+.material-content .material-code-link-code {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin-bottom: 16px;
+}
+
+
+/* 処理の解説 */
+
+.material-content .material-code-link-explanation {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 14px;
+  border-left: 4px solid #2563eb;
+  border-radius: 4px;
+  background-color: #f8fafc;
+  color: #1e293b;
+}
+
+.material-content
+  .material-code-link-explanation-heading {
+
+  margin: 0 0 8px;
+  color: #1e40af;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.material-content
+  .material-code-link-explanation-item {
+
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.material-content
+  .material-code-link-explanation-item[hidden] {
+
+  display: none;
+}
+
+.material-content
+  .material-code-link-explanation-item
+  p:last-child {
+
+  margin-bottom: 0;
+}
+
+
+/* 操作できない環境での補助教材 */
+
+.material-content .material-code-link-reference {
+  margin-top: 14px;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 12px;
+  font-size: 14px;
+}
+
+.material-content .material-code-link-reference summary {
+  color: #1e40af;
+  cursor: pointer;
+}
+
+.material-content .material-code-link-reference-list {
+  margin: 12px 0 0;
+  padding-left: 24px;
+}
+
+.material-content
+  .material-code-link-reference-list > li {
+
+  margin-bottom: 12px;
+}
+
+.material-content .material-code-link-reference-targets {
+  margin: 4px 0;
+  color: #475569;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+
+/* スマートフォン */
+
+@media screen and (max-width: 575.98px) {
+
+  .material-content .material-code-link {
+    padding: 10px;
+  }
+
+  .material-content .material-code-link-title {
+    font-size: 16px;
+  }
+
+  .material-content .material-code-link-guide {
+    font-size: 13px;
+  }
+
+  .material-content .material-code-link-items {
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .material-content .material-code-link-item {
+    min-height: 44px;
+    padding: 8px;
+    gap: 8px;
+    font-size: 14px;
+  }
+
+  .material-content .material-code-link-item-number {
+    flex-basis: 24px;
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+  }
+
+  .material-content .material-code-link-explanation {
+    padding: 10px;
+  }
+
+  .material-content
+    .material-code-link-explanation-item {
+
+    font-size: 14px;
+  }
+
+}
+
+
+/* 印刷時の基本設定 */
+
+@media print {
+
+  .material-content .material-code-link {
+    padding: 8px;
+    border-color: #999999;
+    border-radius: 0;
+  }
+
+  .material-content .material-code-link-item {
+    min-height: 0;
+    padding: 5px 8px;
+    background-color: #ffffff;
+    color: #000000;
+  }
+
+  .material-content .material-code-link-item.is-active {
+    border: 2px solid #333333;
+    background-color: #ffffff;
+    color: #000000;
+  }
+
+  .material-content .material-code-link-item-number {
+    background-color: #ffffff;
+    color: #000000;
+  }
+
+  .material-content .material-code-link-item-arrow {
+    display: none;
+  }
+
+  .material-content .material-code-link-explanation {
+    background-color: #ffffff;
+    border-left-color: #333333;
+  }
+
+  .material-content
+    .material-code-link-explanation-heading {
+
+    color: #000000;
+  }
+
+  .material-content
+    .material-code-link-explanation-item[hidden] {
+
+    display: block !important;
+    margin-top: 8px;
+  }
+
+}
+
+/* ==================================================
+   文章・コード連動型教材
+   行単位のハイライト
+   SP-07-C
+================================================== */
+
+.material-content
+  .material-code-link
+  .material-code-line {
+
+  transition: background-color 0.15s ease;
+}
+
+
+/* 強調対象のコード行 */
+
+.material-content
+  .material-code-link
+  .material-code-line.material-code-link-line-highlight {
+
+  background-color: #fef3c7;
+}
+
+
+/* 強調対象の行番号 */
+
+.material-content
+  .material-code-link
+  .material-code-link-line-highlight
+  .material-code-number {
+
+  background-color: #fde68a;
+  color: #92400e;
+  font-weight: 700;
+}
+
+
+/* 強調対象のコード本文 */
+
+.material-content
+  .material-code-link
+  .material-code-link-line-highlight
+  .material-code-body {
+
+  background-color: #fef3c7;
+}
+
+
+/* アニメーションを抑える設定への対応 */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .material-content
+    .material-code-link
+    .material-code-line {
+
+    transition: none;
+  }
+
+}
+
+
+/* 印刷時の基本設定 */
+
+@media print {
+
+  .material-content
+    .material-code-link
+    .material-code-line.material-code-link-line-highlight {
+
+    background-color: #ffffff;
+    outline: 1px solid #666666;
+    outline-offset: -1px;
+  }
+
+  .material-content
+    .material-code-link
+    .material-code-link-line-highlight
+    .material-code-number {
+
+    background-color: #ffffff;
+    color: #000000;
+    font-weight: 700;
+  }
+
+  .material-content
+    .material-code-link
+    .material-code-link-line-highlight
+    .material-code-body {
+
+    background-color: #ffffff;
+  }
+
+}
+
+/* ==================================================
+   SP-07-D
+   文章・コード連動教材：部分ハイライト
+================================================== */
+
+
+/* 部分強調に対応する文字列 */
+
+.material-content
+  .material-code-link
+  .material-code-link-segment {
+
+  display: inline;
+}
+
+
+/* 選択された式・条件・変数 */
+
+.material-content
+  .material-code-link
+  .material-code-link-segment-highlight {
+
+  background-color: #fde047;
+  color: #172033;
+
+  border-radius: 2px;
+
+  box-shadow: inset 0 -2px 0 #ca8a04;
+}
+
+
+/* 部分強調されている行の行番号 */
+
+.material-content
+  .material-code-link
+  .material-code-link-partial-line
+  .material-code-number {
+
+  background-color: #fde68a;
+  color: #92400e;
+}
+
+
+/* 印刷時の部分強調 */
+
+@media print {
+
+  .material-content
+    .material-code-link
+    .material-code-link-segment-highlight {
+
+    background-color: transparent;
+    color: #000000;
+
+    box-shadow: none;
+
+    text-decoration: underline;
+  }
+
+  .material-content
+    .material-code-link
+    .material-code-link-partial-line
+    .material-code-number {
+
+    background-color: #ffffff;
+    color: #000000;
+  }
+
+}
