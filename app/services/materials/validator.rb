@@ -1,6 +1,7 @@
 require_relative "table_validator"
 require_relative "section_validator"
 require_relative "code_link_validator"
+require_relative "step_trace_validator"
 
 
 
@@ -19,6 +20,7 @@ module Materials
       table
       section
       code_link
+      step_trace
     ].freeze
 
     SUPPORTED_TEXT_FORMATS = %w[
@@ -149,7 +151,6 @@ module Materials
     def validate_block(block, index, parent_path: "blocks", section_depth: 0)
 
       path = "#{parent_path}[#{index}]"
-
       @total_blocks += 1
 
       if @total_blocks > MAX_TOTAL_BLOCKS
@@ -159,7 +160,6 @@ module Materials
             "教材全体のブロック数が上限を超えています。"
           )
         end
-
         return
       end
 
@@ -171,49 +171,49 @@ module Materials
       type = block["type"]
 
       unless SUPPORTED_BLOCK_TYPES.include?(type)
-
         add_error(
           "#{path}.type",
           "未対応のブロック形式です。"
         )
-
         return
-
       end
 
       case type
-        when "text"
-          validate_text_block(block, path)
-        when "heading"
-          validate_heading_block(block, path)
-        when "code"
-          validate_code_block(block, path)
-        when "table"
-          table_validator = Materials::TableValidator.new(
-            block,
-            path
-          )
+      when "text"
+        validate_text_block(block, path)
 
-          unless table_validator.valid?
+      when "heading"
+        validate_heading_block(block, path)
 
-            @errors.concat(table_validator.errors)
+      when "code"
+        validate_code_block(block, path)
 
-            return
+      when "table"
+        table_validator = Materials::TableValidator.new(
+          block,
+          path
+        )
 
-          end
-
-          when "code_link"
-            validate_code_link_block(block, path)
+        unless table_validator.valid?
+          @errors.concat(table_validator.errors)
           return
+        end
 
-          when "section"
-          validate_section_block(
-            block,
-            path,
-            section_depth
-          )
+      when "code_link"
+        validate_code_link_block(block, path)
+        return
 
-          return
+      when "step_trace"
+        validate_step_trace_block(block, path)
+        return
+
+      when "section"
+        validate_section_block(
+          block,
+          path,
+          section_depth
+        )
+        return
       end
 
       validate_block_blanks(block, path)
@@ -336,6 +336,34 @@ module Materials
       return if @errors.length > error_count
 
       validator = Materials::CodeLinkValidator.new(
+        block,
+        path
+      )
+
+      unless validator.valid?
+        @errors.concat(validator.errors)
+      end
+    end
+
+    def validate_step_trace_block(block, path)
+      code = block["code"]
+
+      unless code.is_a?(Hash) && code["type"] == "code"
+        add_error(
+          "#{path}.code",
+          "codeブロックを指定してください。"
+        )
+        return
+      end
+
+      error_count = @errors.length
+
+      validate_code_block(code, "#{path}.code")
+      validate_block_blanks(code, "#{path}.code")
+
+      return if @errors.length > error_count
+
+      validator = Materials::StepTraceValidator.new(
         block,
         path
       )

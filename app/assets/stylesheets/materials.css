@@ -1679,3 +1679,491 @@
   }
 
 }
+
+/* ==========================================
+   SP-08 ステップ実行型教材
+   ========================================== */
+
+.material-step-trace {
+  min-width: 0;
+  max-width: 100%;
+  margin: 1rem 0;
+  padding: 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1e293b;
+}
+
+.material-step-trace-title {
+  margin: 0 0 16px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.material-step-trace-code {
+  min-width: 0;
+  margin-bottom: 16px;
+}
+
+.material-step-trace-states {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.material-step-trace-state {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #dbe2ea;
+  border-radius: 6px;
+  background: #f8fafc;
+}
+
+.material-step-trace-state-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+}
+
+.material-step-trace-counter {
+  font-family: Consolas, monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+.material-step-trace-diagram-scroll {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 4px 0;
+  overscroll-behavior-x: contain;
+}
+
+.material-step-trace-diagram {
+  display: block;
+  max-width: none;
+  flex-shrink: 0;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.material-step-trace-variable-label {
+  font-family: Consolas, "BIZ UDGothic", monospace;
+  font-size: 14px;
+  font-weight: 700;
+  fill: #334155;
+}
+
+.material-step-trace-variable-box {
+  fill: #ffffff;
+  stroke: #94a3b8;
+  stroke-width: 1.5;
+}
+
+.material-step-trace-variable-value {
+  font-family: Consolas, "BIZ UDGothic", monospace;
+  font-size: 24px;
+  font-weight: 700;
+  fill: #1e293b;
+}
+
+.material-step-trace-variable--written
+.material-step-trace-variable-box {
+  fill: #fef3c7;
+  stroke: #d97706;
+  stroke-width: 2.5;
+}
+
+.material-step-trace-variable--written
+.material-step-trace-variable-value {
+  fill: #92400e;
+}
+
+.material-step-trace-variable[data-value-type="unassigned"]
+.material-step-trace-variable-value {
+  fill: #64748b;
+}
+
+.material-step-trace-arrow-line {
+  fill: none;
+  stroke: #2563eb;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.material-step-trace-arrow-head {
+  fill: #2563eb;
+}
+
+.material-step-trace-arrow-caption {
+  margin: 4px 0 12px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #1d4ed8;
+}
+
+.material-step-trace-explanation {
+  padding: 10px 12px;
+  border-left: 3px solid #94a3b8;
+  background: #ffffff;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.material-step-trace-explanation p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 575.98px) {
+
+  .material-step-trace {
+    padding: 10px;
+  }
+
+  .material-step-trace-state {
+    padding: 10px;
+  }
+
+  .material-step-trace-title {
+    font-size: 1rem;
+  }
+
+}
+
+@media print {
+
+  .material-step-trace {
+    border-color: #999;
+    padding: 8px;
+  }
+
+  .material-step-trace-state {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    background: #ffffff;
+  }
+
+  .material-step-trace-variable--written
+  .material-step-trace-variable-box {
+    fill: #ffffff;
+    stroke: #000000;
+    stroke-width: 3;
+  }
+
+  .material-step-trace-arrow-line {
+    stroke: #000000;
+  }
+
+  .material-step-trace-arrow-head {
+    fill: #000000;
+  }
+
+  .material-step-trace-arrow-caption {
+    color: #000000;
+  }
+
+}
+
+/* ==========================================
+   SP-08-C ステップ実行操作パネル
+   ========================================== */
+
+.material-step-trace [hidden] {
+  display: none !important;
+}
+
+.material-step-trace-progress {
+  margin: 0 0 16px;
+}
+
+.material-step-trace-progress-label {
+  margin-bottom: 6px;
+  font-family: Consolas, monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+.material-step-trace-progress-bar {
+  display: block;
+  width: 100%;
+  height: 8px;
+  border: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  appearance: none;
+  background: #e2e8f0;
+  accent-color: #2563eb;
+}
+
+.material-step-trace-progress-bar::-webkit-progress-bar {
+  background: #e2e8f0;
+  border-radius: 4px;
+}
+
+.material-step-trace-progress-bar::-webkit-progress-value {
+  background: #2563eb;
+  border-radius: 4px;
+}
+
+.material-step-trace-progress-bar::-moz-progress-bar {
+  background: #2563eb;
+  border-radius: 4px;
+}
+
+.material-step-trace-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.material-step-trace-button {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #94a3b8;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #334155;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.material-step-trace-button:not(:disabled):hover {
+  background: #f1f5f9;
+}
+
+.material-step-trace-button--primary {
+  border-color: #2563eb;
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.material-step-trace-button--primary:not(:disabled):hover {
+  background: #1d4ed8;
+}
+
+.material-step-trace-button:disabled {
+  border-color: #cbd5e1;
+  background: #e2e8f0;
+  color: #64748b;
+  cursor: default;
+}
+
+.material-step-trace-button:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+@media (max-width: 575.98px) {
+
+  .material-step-trace-controls {
+    gap: 8px;
+  }
+
+  .material-step-trace-button {
+    padding: 10px 6px;
+    font-size: 0.85rem;
+  }
+
+}
+
+@media print {
+
+  .material-step-trace-controls,
+  .material-step-trace-progress {
+    display: none !important;
+  }
+
+  .material-step-trace
+  .material-step-trace-state[hidden] {
+    display: block !important;
+  }
+
+}
+
+/* ==========================================
+   SP-08-D
+   ステップ実行型教材：コード行の強調
+   ========================================== */
+
+.material-step-trace
+.material-code-line--blank.material-step-trace-line--active,
+.material-step-trace
+.material-step-trace-line--active {
+  background-color: #fef3c7;
+}
+
+.material-step-trace
+.material-step-trace-line--active
+.material-code-number {
+  background-color: #fde68a;
+  color: #92400e;
+  font-weight: 700;
+}
+
+@media print {
+
+  .material-step-trace
+  .material-step-trace-line--active {
+    background-color: transparent;
+    outline: 1px solid #555;
+  }
+
+}
+
+/* ==========================================
+   SP-08-D③
+   ステップ実行型教材：コードの部分強調
+   ========================================== */
+
+.material-step-trace
+.material-code-link-segment {
+  display: inline;
+}
+
+.material-step-trace
+.material-step-trace-segment--active {
+  background-color: #fde047;
+  color: #172033;
+  border-radius: 2px;
+  box-shadow: inset 0 -2px 0 #ca8a04;
+}
+
+.material-step-trace
+.material-step-trace-line--partial
+.material-code-number {
+  background-color: #fde68a;
+  color: #92400e;
+  font-weight: 700;
+}
+
+@media print {
+
+  .material-step-trace
+  .material-step-trace-segment--active {
+    background-color: transparent;
+    color: #000000;
+    box-shadow: none;
+    text-decoration: underline;
+  }
+
+  .material-step-trace
+  .material-step-trace-line--partial
+  .material-code-number {
+    background-color: #ffffff;
+    color: #000000;
+  }
+
+}
+
+/* ==========================================
+   SP-08-D⑤
+   ステップ実行型教材：トレース表との連動
+   ========================================== */
+
+.material-step-trace-table {
+  margin-top: 20px;
+}
+
+/* 未実行の行を非表示にする */
+.material-step-trace-table
+.material-table-row[hidden] {
+  display: none !important;
+}
+
+/* 現在のSTEPの上下を青色で強調する */
+.material-step-trace-table
+.material-step-trace-row--current > td {
+  box-shadow:
+    inset 0 2px 0 #2563eb,
+    inset 0 -2px 0 #2563eb;
+}
+
+/* 現在のSTEP番号を強調する */
+.material-step-trace-table
+.material-step-trace-row--current > td:first-child {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+  font-weight: 700;
+}
+
+/* トレース表の補足説明 */
+.material-step-trace-table-note {
+  margin-top: 12px;
+  margin-bottom: 0;
+  font-size: 0.9em;
+  line-height: 1.7;
+  color: #475569;
+}
+
+/* 印刷時はすべての行を表示する */
+@media print {
+
+  .material-step-trace
+  .material-step-trace-table
+  .material-table-row[hidden] {
+    display: table-row !important;
+  }
+
+  .material-step-trace-table
+  .material-step-trace-row--current > td {
+    box-shadow: none;
+  }
+
+  .material-step-trace-table
+  .material-step-trace-row--current > td:first-child {
+    background-color: transparent;
+    color: #000000;
+    font-weight: normal;
+  }
+
+}
+
+/* ==========================================
+   SP-08-D⑥
+   トレース表の補足説明の表示切り替え
+   ========================================== */
+
+/* 操作時・印刷時専用の説明は初期状態では非表示 */
+.material-step-trace-note--interactive,
+.material-step-trace-note--print {
+  display: none;
+}
+
+/* JavaScriptによる初期化が完了した場合のみ表示 */
+.material-step-trace[data-step-trace-initialized="true"]
+.material-step-trace-note--interactive {
+  display: inline;
+}
+
+/* 印刷時の説明文 */
+@media print {
+
+  .material-step-trace-note--screen,
+  .material-step-trace-note--interactive {
+    display: none !important;
+  }
+
+  .material-step-trace-note--print {
+    display: inline;
+  }
+
+  .material-step-trace-table-note {
+    color: #000000;
+  }
+
+}

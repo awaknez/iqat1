@@ -964,8 +964,320 @@ class QuestionsControllerTest < ActionDispatch::IntegrationTest
 
   end
 
+    # ==========================================
+  # 21 SP-08 ステップ実行型教材
+  # ==========================================
+
+  test "21 PB07 SIM07B material is valid" do
+
+    data = step_trace_answer_blocks
+
+    validator = Materials::Validator.new(data)
+
+    assert validator.valid?,
+           validator.errors.inspect
+
+    block = data.fetch("blocks").find do |item|
+      item["type"] == "step_trace"
+    end
+
+    assert block
+
+    assert_equal 3,
+                 block.fetch("variables").length
+
+    assert_equal 4,
+                 block.fetch("steps").length
+
+    assert_equal 3,
+                 block.fetch("code").fetch("lines").length
+
+  end
+
+
+  test "21 step trace is not leaked before answering" do
+
+    set_step_trace_answer
+
+    start_question(@modern_question)
+
+    assert_empty_commentary_area
+
+    assert_select "[data-material-step-trace]",
+                  count: 0
+
+    assert_not_includes response.body,
+                        "2つの変数の値を入れ替えよう"
+
+    assert_not_includes response.body,
+                        "一時保存用の変数x"
+
+  end
+
+
+  test "21 correct answer returns step trace material" do
+
+    set_step_trace_answer
+
+    start_question(@modern_question)
+
+    submit_answer(
+      @modern_question,
+      correct_choice(@modern_question).id
+    )
+
+    assert_response :success
+
+    assert_equal "correct",
+                 response_data["status"]
+
+    assert_step_trace_response
+
+  end
+
+
+  test "21 incorrect answer returns step trace material" do
+
+    set_step_trace_answer
+
+    start_question(@modern_question)
+
+    submit_answer(
+      @modern_question,
+      incorrect_choice(@modern_question).id
+    )
+
+    assert_response :success
+
+    assert_equal "incorrect",
+                 response_data["status"]
+
+    assert_step_trace_response
+
+  end
+
+
+  test "21 revealed answer returns step trace material" do
+
+    set_step_trace_answer
+
+    start_question(@modern_question)
+
+    submit_answer(@modern_question, 0)
+
+    assert_response :success
+
+    assert_equal "revealed",
+                 response_data["status"]
+
+    assert_step_trace_response
+
+  end
+
+
+  test "21 invalid step trace is safely handled" do
+
+    data = step_trace_answer_blocks
+
+    block = data.fetch("blocks").find do |item|
+      item["type"] == "step_trace"
+    end
+
+    block.fetch("steps")[1]["targets"] = [
+      {"line" => 999}
+    ]
+
+    set_step_trace_answer(data)
+
+    start_question(@modern_question)
+
+    submit_answer(@modern_question, 0)
+
+    assert_response :success
+
+    document = explanation_document
+
+    assert_empty document.css(
+      "[data-material-step-trace]"
+    )
+
+    assert_operator document.css(
+      ".material-render-error"
+    ).length, :>=, 1
+
+  end
+
+
+  test "21 structured explanation combines code link and step trace" do
+
+    data = structured_answer_blocks
+
+    principles = data.fetch("blocks")[1].fetch("blocks")
+
+    code_link = code_link_answer_blocks.fetch("blocks").find do |item|
+      item["type"] == "code_link"
+    end
+
+    step_trace = step_trace_answer_blocks.fetch("blocks").find do |item|
+      item["type"] == "step_trace"
+    end
+
+    # 原則②：文章・コード連動型教材
+    principles[1].fetch("blocks") << code_link
+
+    # 原則③：ステップ実行型教材
+    principles[2].fetch("blocks") << step_trace
+
+    set_step_trace_answer(data)
+
+    start_question(@modern_question)
+
+    assert_empty_commentary_area
+
+    assert_select "[data-material-code-link]",
+                  count: 0
+
+    assert_select "[data-material-step-trace]",
+                  count: 0
+
+    submit_answer(
+      @modern_question,
+      correct_choice(@modern_question).id
+    )
+
+    assert_response :success
+
+    assert_equal "correct",
+                 response_data["status"]
+
+    document = explanation_document
+
+    (1..4).each do |number|
+
+      assert_equal 1,
+        document.css(
+          ".quiz-structured-section#{number}"
+        ).length
+
+    end
+
+    section = document.at_css(
+      ".quiz-structured-section2"
+    )
+
+    assert section
+
+    assert_equal 1,
+      section.css("[data-material-code-link]").length
+
+    assert_equal 1,
+      section.css("[data-material-step-trace]").length
+
+    assert_step_trace_response
+
+  end
+
   private
 
+
+  # ==========================================
+  # SP-08 ステップ実行型教材テスト用共通処理
+  # ==========================================
+
+  def step_trace_answer_blocks
+
+    JSON.parse(
+      File.read(
+        Rails.root.join(
+          "test",
+          "fixtures",
+          "materials",
+          "PB07_SIM07B.json"
+        ),
+        encoding: "UTF-8"
+      )
+    )
+
+  end
+
+
+  def set_step_trace_answer(data = step_trace_answer_blocks)
+
+    answer = Answer.find_by!(
+      question_id: @modern_question.id
+    )
+
+    answer.update!(
+      content_blocks: data
+    )
+
+  end
+
+
+  def assert_step_trace_response
+
+    document = explanation_document
+
+    roots = document.css(
+      "[data-material-step-trace]"
+    )
+
+    assert_equal 1, roots.length
+
+    root = roots.first
+
+    assert_includes root.text,
+                    "2つの変数の値を入れ替えよう"
+
+    assert_equal 4,
+      root.css(
+        ".material-step-trace-state"
+      ).length
+
+    assert_equal 12,
+      root.css(
+        ".material-step-trace-variable"
+      ).length
+
+    assert_equal 3,
+      root.css(
+        ".material-step-trace-arrow"
+      ).length
+
+    assert_equal 4,
+      root.css(
+        "[data-step-trace-action]"
+      ).length
+
+    assert_equal 3,
+      root.css(
+        ".material-code-line"
+      ).length
+
+    assert_equal 1,
+      root.css(
+        "[data-step-trace-table]"
+      ).length
+
+    assert_equal 4,
+      root.css(
+        "[data-step-trace-table] tbody tr"
+      ).length
+
+    assert_equal 3,
+      root.css(
+        ".material-table-highlight--focus"
+      ).length
+
+    assert root.at_css(
+      "[data-step-trace-controls][hidden]"
+    )
+
+    assert_empty document.css(
+      ".material-render-error"
+    )
+
+  end
 
   # ==========================================
   # SP-07-G 操作教材テスト用共通処理

@@ -1,0 +1,264 @@
+<% trace = Materials::StepTraceFormatter.new(block).format %>
+
+<%
+  code_link_data = {
+    "code" => trace[:code],
+    "items" => trace[:steps].map do |step|
+      {
+        "id" => "step#{step[:index]}",
+        "targets" => step[:targets]
+      }
+    end
+  }
+
+  code_link_segments =
+    Materials::CodeLinkFormatter.new(code_link_data).format
+%>
+<section class="material-step-trace"
+         data-material-step-trace>
+
+  <h4 class="material-step-trace-title">
+    <%= trace[:title] %>
+  </h4>
+
+  <div class="material-step-trace-code">
+    <%= render(
+      partial: "materials/blocks/code",
+      locals: {
+        block: trace[:code],
+        code_link_segments: code_link_segments
+      }
+    ) %>
+  </div>
+
+  <div class="material-step-trace-progress"
+       data-step-trace-progress
+       hidden>
+
+    <div class="material-step-trace-progress-label"
+         data-step-trace-position
+         role="status"
+         aria-live="polite">
+      STEP 0 / <%= trace[:step_count] - 1 %>
+    </div>
+
+    <progress
+      class="material-step-trace-progress-bar"
+      data-step-trace-progress-bar
+      value="0"
+      max="<%= [trace[:step_count] - 1, 1].max %>"
+      aria-label="処理の進捗"
+    ></progress>
+
+  </div>
+
+  <div class="material-step-trace-states">
+
+    <% trace[:steps].each do |step| %>
+
+      <section
+        class="material-step-trace-state"
+        data-step-index="<%= step[:index] %>"
+        data-step-trace-targets="<%= step[:targets].to_json %>"
+      >
+
+        <div class="material-step-trace-state-heading">
+
+          <span class="material-step-trace-counter">
+            STEP <%= step[:index] %> /
+            <%= trace[:step_count] - 1 %>
+          </span>
+
+          <strong>
+            <%= step[:label] %>
+          </strong>
+
+        </div>
+
+        <% if trace[:show_variables] %>
+
+          <div
+            class="material-step-trace-diagram-scroll"
+            role="region"
+            aria-label="変数の状態"
+            tabindex="0"
+          >
+
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="material-step-trace-diagram"
+              width="<%= trace[:width] %>"
+              height="<%= step[:height] %>"
+              viewBox="0 0 <%= trace[:width] %> <%= step[:height] %>"
+              role="img"
+              aria-label="<%= step[:label] %>の変数の状態"
+            >
+
+              <% step[:boxes].each do |box| %>
+
+                <g
+                  class="material-step-trace-variable<%= ' material-step-trace-variable--written' if box[:written] %>"
+                  data-variable-id="<%= box[:id] %>"
+                  data-value-type="<%= box[:value_type] %>"
+                >
+
+                  <title>
+                    <%= box[:label] %>：
+                    <%= box[:display_value] %>
+                    <%= '（代入先）' if box[:written] %>
+                  </title>
+
+                  <text
+                    class="material-step-trace-variable-label"
+                    x="<%= box[:center_x] %>"
+                    y="15"
+                    text-anchor="middle"
+                    dominant-baseline="middle"
+                    >
+                        <%= box[:label] %>
+                    </text>
+
+                  <rect
+                    class="material-step-trace-variable-box"
+                    x="<%= box[:x] %>"
+                    y="<%= box[:y] %>"
+                    width="<%= box[:width] %>"
+                    height="<%= box[:height] %>"
+                    rx="6"
+                  />
+
+                  <text
+                    class="material-step-trace-variable-value"
+                    x="<%= box[:center_x] %>"
+                    y="<%= box[:y] + box[:height] / 2 %>"
+                    text-anchor="middle"
+                    dominant-baseline="middle"
+                    ><%= box[:display_value] %></text>
+
+                </g>
+
+              <% end %>
+
+              <% step[:arrows].each do |arrow| %>
+
+                <g
+                  class="material-step-trace-arrow"
+                  data-arrow-from="<%= arrow[:from] %>"
+                  data-arrow-to="<%= arrow[:to] %>"
+                >
+
+                  <title>
+                    <%= arrow[:from_label] %>から
+                    <%= arrow[:to_label] %>へ値をコピー
+                  </title>
+
+                  <path
+                    d="<%= arrow[:path] %>"
+                    class="material-step-trace-arrow-line"
+                  />
+
+                  <polygon
+                    points="<%= arrow[:head] %>"
+                    class="material-step-trace-arrow-head"
+                  />
+
+                </g>
+
+              <% end %>
+
+            </svg>
+
+          </div>
+
+          <% if step[:arrows].any? %>
+
+            <div class="material-step-trace-arrow-caption">
+
+              <% step[:arrows].each do |arrow| %>
+                <div>
+                  <%= arrow[:from_label] %>
+                  →
+                  <%= arrow[:to_label] %>
+                  に値をコピー
+                </div>
+              <% end %>
+
+            </div>
+
+          <% end %>
+
+        <% end %>
+
+        <div class="material-step-trace-explanation">
+          <%= render_material_text(step[:explanation]) %>
+        </div>
+
+      </section>
+
+    <% end %>
+
+  </div>
+
+  <div class="material-step-trace-controls"
+       data-step-trace-controls
+       hidden>
+
+    <button
+      type="button"
+      class="material-step-trace-button"
+      data-step-trace-action="previous"
+      disabled>
+      ← 前の処理
+    </button>
+
+    <button
+      type="button"
+      class="material-step-trace-button
+             material-step-trace-button--primary"
+      data-step-trace-action="next"
+      disabled>
+      次の処理 →
+    </button>
+
+    <button
+      type="button"
+      class="material-step-trace-button"
+      data-step-trace-action="reset"
+      disabled>
+      リセット
+    </button>
+
+    <button
+      type="button"
+      class="material-step-trace-button"
+      data-step-trace-action="last"
+      disabled>
+      最後まで進む
+    </button>
+
+  </div>
+  <% if trace[:trace_table] %>
+
+    <div class="material-step-trace-table"
+         data-step-trace-table>
+
+      <%= render_material_block(trace[:trace_table]) %>
+
+      <p class="material-step-trace-table-note">
+        <span class="material-step-trace-note--screen">
+          黄色のセルは、そのステップで代入が行われた変数を表しています。
+        </span>
+
+        <span class="material-step-trace-note--interactive">
+          青色の枠は、現在表示しているSTEPを表しています。
+        </span>
+
+        <span class="material-step-trace-note--print">
+          枠線で強調されたセルは、そのステップで代入が行われた変数を表しています。
+        </span>
+      </p>
+
+    </div>
+
+  <% end %>
+</section>

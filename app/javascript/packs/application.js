@@ -11,7 +11,7 @@ require("../check_answer")
 require("../choose_top")
 require("../count_down")
 require("../materials/code_link")
-
+require("../materials/step_trace")
 
 import "bootstrap"
 import "../stylesheets/application"

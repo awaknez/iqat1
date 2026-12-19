@@ -8,7 +8,8 @@ module MaterialsHelper
     "code" => "materials/blocks/code",
     "table" => "materials/blocks/table",
     "section" => "materials/blocks/section",
-    "code_link" => "materials/blocks/code_link"
+    "code_link" => "materials/blocks/code_link",
+    "step_trace" => "materials/blocks/step_trace"
 
   }.freeze
 

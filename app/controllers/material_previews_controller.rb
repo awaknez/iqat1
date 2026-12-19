@@ -1535,8 +1535,31 @@ class MaterialPreviewsController < ApplicationController
       File.read(pb07_path, encoding: "UTF-8")
     )
 
+
+    @material["blocks"].concat(pb07_material.fetch("blocks"))
+
+    # SP-08 PB07 SIM07B ステップ実行型教材
+    pb07_trace_path = Rails.root.join(
+      "test",
+      "fixtures",
+      "materials",
+      "PB07_SIM07B.json"
+    )
+
+    pb07_trace_material = JSON.parse(
+      File.read(
+        pb07_trace_path,
+        encoding: "UTF-8"
+      )
+    )
+
     @material["blocks"].concat(
-      pb07_material.fetch("blocks")
+      pb07_trace_material.fetch("blocks")
+    )
+
+    # SP-08-C 複数教材の独立動作確認用
+    @material["blocks"].concat(
+      pb07_trace_material.fetch("blocks").deep_dup
     )
 
   end

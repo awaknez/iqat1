@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "PB07｜SIM07B ステップ実行型教材"
+    },
+    {
+      "type": "step_trace",
+      "title": "2つの変数の値を入れ替えよう",
+      "code": {
+        "type": "code",
+        "language": "pseudocode",
+        "start_line": 8,
+        "line_numbers": true,
+        "lines": [
+          "x = num1",
+          "num1 = num2",
+          "num2 = x"
+        ]
+      },
+      "variables": [
+        {
+          "id": "num1",
+          "label": "num1"
+        },
+        {
+          "id": "num2",
+          "label": "num2"
+        },
+        {
+          "id": "x",
+          "label": "x"
+        }
+      ],
+      "steps": [
+        {
+          "label": "実行前",
+          "targets": [],
+          "values": {
+            "num1": 17,
+            "num2": 32,
+            "x": 0
+          },
+          "explanation": "入れ替え処理を実行する前の状態です。num1には17、num2には32が代入されています。一時保存用の変数xには0が代入されています。"
+        },
+        {
+          "label": "一時保存",
+          "targets": [
+            {
+              "line": 8,
+              "text": "num1"
+            }
+          ],
+          "values": {
+            "num1": 17,
+            "num2": 32,
+            "x": 17
+          },
+          "writes": [
+            "x"
+          ],
+          "arrows": [
+            {
+              "from": "num1",
+              "to": "x"
+            }
+          ],
+          "explanation": "num1の値17をxに一時保存します。num1の値はまだ変化していません。"
+        },
+        {
+          "label": "上書き",
+          "targets": [
+            {
+              "line": 9,
+              "text": "num1"
+            }
+          ],
+          "values": {
+            "num1": 32,
+            "num2": 32,
+            "x": 17
+          },
+          "writes": [
+            "num1"
+          ],
+          "arrows": [
+            {
+              "from": "num2",
+              "to": "num1"
+            }
+          ],
+          "explanation": "num2の値32をnum1に代入します。num1の元の値17はxに保存されているため、失われていません。"
+        },
+        {
+          "label": "入れ替え完了",
+          "targets": [
+            {
+              "line": 10
+            }
+          ],
+          "values": {
+            "num1": 32,
+            "num2": 17,
+            "x": 17
+          },
+          "writes": [
+            "num2"
+          ],
+          "arrows": [
+            {
+              "from": "x",
+              "to": "num2"
+            }
+          ],
+          "explanation": "xに一時保存していた17をnum2に代入します。これでnum1とnum2の値が入れ替わりました。"
+        }
+      ],
+      "display": {
+        "variables": true,
+        "arrows": true,
+        "trace_table": true
+      }
+    }
+  ]
+}
