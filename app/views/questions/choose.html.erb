@@ -239,13 +239,19 @@
                 <p class="small">高等学校・学習塾など教育機関にてご利用いただく場合には、ご利用料金を頂戴することはございませんが、教育機関名・ご利用の旨をお問合せよりご一報いただけますと幸いです。</p>
               </div>
             </div>
-            <div class="sampleQuestion card borderd mx-2">
-              <div class="card-body">
-                <p class="card-text">◆今日の語句◆</p>
-                <p class="card-text h5"><b><%= @answer.answer%></b><p> <%# 2個目のanswerはカラム名%>
-                <p class="card-text small"><%= @question.text%></p>
+            <% if @question.present? && @answer.present? %>
+              <div class="sampleQuestion card borderd mx-2">
+                <div class="card-body">
+                  <p class="card-text">◆今日の語句◆</p>
+                  <p class="card-text h5">
+                    <b><%= @answer.answer %></b>
+                  </p>
+                  <p class="card-text small">
+                    <%= @question.text %>
+                  </p>
+                </div>
               </div>
-            </div>
+            <% end %>
 
           <!-- 基本ディスプレイ広告 -->
           <% if Rails.env.production? %>

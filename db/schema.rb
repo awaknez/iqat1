@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2026_12_13_100038) do
+ActiveRecord::Schema.define(version: 2026_12_20_101247) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -21,6 +21,7 @@ ActiveRecord::Schema.define(version: 2026_12_13_100038) do
     t.datetime "updated_at", precision: 6, null: false
     t.integer "question_id"
     t.jsonb "content_blocks"
+    t.jsonb "correct_responses"
   end
 
   create_table "choices", force: :cascade do |t|
@@ -33,6 +34,9 @@ ActiveRecord::Schema.define(version: 2026_12_13_100038) do
     t.string "commentary"
     t.jsonb "content_blocks"
     t.jsonb "commentary_blocks"
+    t.string "answer_group_key"
+    t.string "option_key"
+    t.index ["question_id", "answer_group_key", "option_key"], name: "idx_choices_question_group_option", unique: true, where: "((answer_group_key IS NOT NULL) AND (option_key IS NOT NULL))"
   end
 
   create_table "contacts", force: :cascade do |t|
@@ -66,6 +70,13 @@ ActiveRecord::Schema.define(version: 2026_12_13_100038) do
     t.integer "level_id"
     t.text "hint"
     t.jsonb "content_blocks"
+    t.string "material_code"
+    t.string "material_series"
+    t.string "material_title"
+    t.integer "material_difficulty"
+    t.datetime "published_at"
+    t.jsonb "response_spec"
+    t.index ["material_series", "material_code"], name: "idx_questions_material_series_code", unique: true, where: "((material_series IS NOT NULL) AND (material_code IS NOT NULL))"
   end
 
   create_table "visits", force: :cascade do |t|

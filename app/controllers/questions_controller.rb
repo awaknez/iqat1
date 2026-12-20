@@ -10,16 +10,21 @@ class QuestionsController < ApplicationController
     @genres = Genre.all
     @levels = Level.all
     # MySQLなら以下
-    # @question = Question.where(level_id: 1).order("RAND()").first
+    # @question = Question.legacy_materials.where(level_id: 1).order("RAND()").first
     # PostageSQLなら以下
-    @question = Question.where(level_id: 1).order("RANDOM()").first
-    @answer = Answer.find(@question.id)
+    @question = Question.legacy_materials
+                    .joins(:answer)
+                    .where(level_id: 1)
+                    .order("RANDOM()")
+                    .first
+
+    @answer = @question&.answer
 
     # 基礎問題の問題数を取得（すでに実装済み）
     @question_count_array = Question.calcQuestionsCounts
 
     # 実践問題の問題数（level_id == 4）を取得
-    @practice_question_count_array = Question.where(level_id: 4).group(:genre_id).count
+    @practice_question_count_array = Question.legacy_materials.where(level_id: 4).group(:genre_id).count
 
   # その後、ビューに@question_count_arrayと@practice_question_count_arrayを渡す
   end
@@ -61,7 +66,7 @@ class QuestionsController < ApplicationController
           genre_ids = Genre.select_genre(session, params)
 
           @practice_question_count =
-            Question.where(
+            Question.legacy_materials.where(
               genre_id: genre_ids,
               level_id: 4
             ).count
@@ -82,23 +87,23 @@ class QuestionsController < ApplicationController
         session[:selected_genre_ids] = genre_ids
         session[:selected_level_ids] = [4]  # 実践問題なのでlevel_idは4
         # 実践問題のみを出題（出題数を格納）
-        @question_nums = Question.where(genre_id: genre_ids, level_id: 4).count
+        @question_nums = Question.legacy_materials.where(genre_id: genre_ids, level_id: 4).count
         session[:question_nums] << @question_nums
         # MySQLの場合
-        # @question = Question.where(genre_id: genre_ids, level_id: 4).order("RAND()").first
+        # @question = Question.legacy_materials.where(genre_id: genre_ids, level_id: 4).order("RAND()").first
         # PostageSQLなら以下
-        @question = Question.where(genre_id: genre_ids, level_id: 4).order("RANDOM()").first
+        @question = Question.legacy_materials.where(genre_id: genre_ids, level_id: 4).order("RANDOM()").first
       else
         # 基礎問題の場合は選択されたlevel_idsをセッションに保存
         session[:selected_genre_ids] = genre_ids
         session[:selected_level_ids] = level_ids  # 選択されたlevel_idsを保存
         # 基礎問題の処理（出題数を格納）
-        @question_nums = Question.where(genre_id: genre_ids, level_id: level_ids).count
+        @question_nums = Question.legacy_materials.where(genre_id: genre_ids, level_id: level_ids).count
         session[:question_nums] << @question_nums
         # MySQLの場合
-        # @question = Question.where(genre_id: genre_ids, level_id: level_ids).order("RAND()").first
+        # @question = Question.legacy_materials.where(genre_id: genre_ids, level_id: level_ids).order("RAND()").first
         # PostageSQLなら以下
-        @question = Question.where(genre_id: genre_ids, level_id: level_ids).order("RANDOM()").first
+        @question = Question.legacy_materials.where(genre_id: genre_ids, level_id: level_ids).order("RANDOM()").first
       end
 
       if @question.present?
@@ -182,7 +187,7 @@ class QuestionsController < ApplicationController
     end
 
     # 現在の問題を取得
-    question = Question.find_by(
+    question = Question.legacy_materials.find_by(
       id: session[:current_question_id]
     )
 
@@ -348,8 +353,8 @@ class QuestionsController < ApplicationController
       @question_nums = incorrect_question_ids.length
       session[:question_nums] << @question_nums
       # 不正解問題のidでレコードを取得する
-      # @question = Question.where(id: incorrect_question_ids).order("RAND()").first
-      @question = Question.where(id: incorrect_question_ids).order("RANDOM()").first
+      # @question = Question.legacy_materials.where(id: incorrect_question_ids).order("RAND()").first
+      @question = Question.legacy_materials.where(id: incorrect_question_ids).order("RANDOM()").first
       if @question.present?
           # 不正解問題のidを出題済みセッションに格納する
           session[:asked_question_ids] << @question.id
