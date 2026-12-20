@@ -4,7 +4,7 @@ module Materials
   class StepTraceValidator
 
     SUPPORTED_KEYS = %w[
-      type title code variables steps display
+      type title code variables steps display array
     ].freeze
 
     SUPPORTED_VARIABLE_KEYS = %w[
@@ -13,6 +13,7 @@ module Materials
 
     SUPPORTED_STEP_KEYS = %w[
       label targets values writes arrows explanation
+      array_focus array_visited
     ].freeze
 
     SUPPORTED_ARROW_KEYS = %w[
@@ -20,8 +21,16 @@ module Materials
     ].freeze
 
     SUPPORTED_DISPLAY_KEYS = %w[
-      variables arrows trace_table
+      variables arrows trace_table compact trace_initial
     ].freeze
+
+        SUPPORTED_ARRAY_KEYS = %w[
+      label values rows
+    ].freeze
+
+    MAX_ARRAY_ROWS = 30
+    MAX_ARRAY_COLUMNS = 30
+    MAX_ARRAY_CELLS = 300
 
     ID_PATTERN = /\A[A-Za-z][A-Za-z0-9_]*\z/.freeze
 
@@ -46,6 +55,7 @@ module Materials
     def valid?
       @errors.clear
       @variable_ids = []
+      @array_rows = nil
 
       unless @block.is_a?(Hash)
         add_error(@path, "Hash形式で指定してください。")
@@ -75,6 +85,7 @@ module Materials
       validate_code
       validate_variables
       validate_display
+      validate_array
       validate_steps
 
       @errors.empty?
@@ -201,6 +212,296 @@ module Materials
       end
     end
 
+    # ========================================
+    # SP-09 配列情報の検証
+    # ========================================
+
+    def validate_array
+
+      return unless @block.key?("array")
+
+      data = @block["array"]
+      path = "#{@path}.array"
+
+      unless data.is_a?(Hash)
+        add_error(path, "Hash形式で指定してください。")
+        return
+      end
+
+      validate_keys(
+        data,
+        SUPPORTED_ARRAY_KEYS,
+        path
+      )
+
+      validate_string(
+        data["label"],
+        "#{path}.label",
+        MAX_VARIABLE_LABEL_LENGTH,
+        single_line: true
+      )
+
+      # 一次元配列と二次元配列は
+      # いずれか一方を指定する
+      if data.key?("values") == data.key?("rows")
+        add_error(
+          path,
+          "valuesまたはrowsの一方を指定してください。"
+        )
+        return
+      end
+
+      if data.key?("values")
+
+        values = data["values"]
+
+        unless values.is_a?(Array) &&
+               values.length.between?(1, MAX_ARRAY_COLUMNS)
+
+          add_error(
+            "#{path}.values",
+            "一次元配列の要素数が不正です。"
+          )
+          return
+        end
+
+        rows = [values]
+
+      else
+
+        rows = data["rows"]
+
+        unless rows.is_a?(Array) &&
+               rows.length.between?(1, MAX_ARRAY_ROWS)
+
+          add_error(
+            "#{path}.rows",
+            "二次元配列の行数が不正です。"
+          )
+          return
+        end
+
+      end
+
+      first_row = rows.first
+
+      unless first_row.is_a?(Array) &&
+             first_row.length.between?(1, MAX_ARRAY_COLUMNS)
+
+        add_error(
+          "#{path}.rows[0]",
+          "配列の列数が不正です。"
+        )
+        return
+      end
+
+      column_count = first_row.length
+      structure_valid = true
+
+      # すべての行の列数が一致することを確認
+      rows.each_with_index do |row, row_index|
+
+        unless row.is_a?(Array) &&
+               row.length == column_count
+
+          add_error(
+            "#{path}.rows[#{row_index}]",
+            "配列の列数が一致していません。"
+          )
+
+          structure_valid = false
+
+        end
+
+      end
+
+      return unless structure_valid
+
+      if rows.length * column_count > MAX_ARRAY_CELLS
+
+        add_error(
+          path,
+          "配列のセル総数が上限を超えています。"
+        )
+        return
+
+      end
+
+      # SP-08の変数値検証を再利用する
+      rows.each_with_index do |row, row_index|
+
+        row.each_with_index do |value, column_index|
+
+          next if valid_value?(value)
+
+          value_path =
+            if data.key?("values")
+              "#{path}.values[#{column_index}]"
+            else
+              "#{path}.rows[#{row_index}][#{column_index}]"
+            end
+
+          add_error(
+            value_path,
+            "対応していない配列要素です。"
+          )
+
+        end
+
+      end
+
+      @array_rows = rows
+
+    end
+
+
+    # ========================================
+    # 各ステップの配列情報を検証する
+    # ========================================
+
+    def validate_step_array(step, path, index)
+
+      keys = %w[array_focus array_visited].select do |key|
+        step.key?(key)
+      end
+
+      return if keys.empty?
+
+      unless @block.key?("array")
+
+        keys.each do |key|
+          add_error(
+            "#{path}.#{key}",
+            "配列情報が定義されていません。"
+          )
+        end
+
+        return
+
+      end
+
+      return unless @array_rows
+
+      focus = step["array_focus"]
+      visited = step.fetch("array_visited", [])
+
+      # STEP 0には処理対象を指定しない
+      if index.zero? && !focus.nil?
+
+        add_error(
+          "#{path}.array_focus",
+          "実行前には処理対象を指定できません。"
+        )
+
+      end
+
+      # 現在の処理対象セル
+      unless focus.nil?
+
+        focus_path = "#{path}.array_focus"
+
+        unless focus.is_a?(Hash) &&
+               focus.keys.length == 2 &&
+               focus.key?("row") &&
+               focus.key?("column")
+
+          add_error(
+            focus_path,
+            "rowとcolumnを指定してください。"
+          )
+
+        else
+
+          validate_array_position(
+            focus["row"],
+            focus["column"],
+            focus_path
+          )
+
+        end
+
+      end
+
+      # 処理済みセル
+      visited_path = "#{path}.array_visited"
+
+      unless visited.is_a?(Array) &&
+             visited.length <= MAX_ARRAY_CELLS
+
+        add_error(
+          visited_path,
+          "処理済みセルを配列で指定してください。"
+        )
+        return
+
+      end
+
+      if index.zero? && !visited.empty?
+
+        add_error(
+          visited_path,
+          "実行前には処理済みセルを指定できません。"
+        )
+
+      end
+
+      seen = []
+
+      visited.each_with_index do |position, position_index|
+
+        position_path =
+          "#{visited_path}[#{position_index}]"
+
+        unless position.is_a?(Array) &&
+               position.length == 2
+
+          add_error(
+            position_path,
+            "行番号と列番号を指定してください。"
+          )
+          next
+
+        end
+
+        validate_array_position(
+          position[0],
+          position[1],
+          position_path
+        )
+
+        if seen.include?(position)
+
+          add_error(
+            position_path,
+            "処理済みセルが重複しています。"
+          )
+
+        end
+
+        seen << position
+
+      end
+
+    end
+
+
+    # 配列のインデックスが有効な範囲か確認
+    def validate_array_position(row, column, path)
+
+      unless row.is_a?(Integer) &&
+             column.is_a?(Integer) &&
+             row.between?(0, @array_rows.length - 1) &&
+             column.between?(0, @array_rows.first.length - 1)
+
+        add_error(
+          path,
+          "配列のインデックスが範囲外です。"
+        )
+
+      end
+
+    end
+
     # ステップ全体を検証する
     def validate_steps
       steps = @block["steps"]
@@ -261,6 +562,8 @@ module Materials
           step["targets"],
           "#{path}.targets"
         )
+
+        validate_step_array(step, path, index)
 
         if index.zero?
           validate_initial_step(step, path)

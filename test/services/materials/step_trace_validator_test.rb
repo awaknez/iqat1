@@ -361,7 +361,284 @@ class StepTraceValidatorTest < Minitest::Test
     assert_empty validator.errors
   end
 
+  # ========================================
+  # SP-09 配列・二重ループ教材
+  # ========================================
+
+  # 01. 一次元配列
+  def test_one_dimensional_array
+    @block["array"] = {
+      "label" => "Data",
+      "values" => [10, 20, 30]
+    }
+
+    @block["steps"][1]["array_focus"] = {
+      "row" => 0,
+      "column" => 1
+    }
+
+    @block["steps"][1]["array_visited"] = [
+      [0, 0],
+      [0, 1]
+    ]
+
+    assert_valid
+  end
+
+  # 02. 二次元配列
+  def test_two_dimensional_array
+    @block["array"] = sample_array
+
+    @block["steps"][1]["array_focus"] = {
+      "row" => 1,
+      "column" => 0
+    }
+
+    @block["steps"][1]["array_visited"] = [
+      [0, 0],
+      [0, 1],
+      [0, 2],
+      [1, 0]
+    ]
+
+    assert_valid
+  end
+
+  # 03. 強調表示を省略する
+  def test_array_without_highlights
+    @block["array"] = sample_array
+
+    assert_valid
+  end
+
+  # 04. 配列要素のデータ型
+  def test_array_value_types
+    @block["array"] = {
+      "label" => "Data",
+      "values" => [
+        10,
+        3.14,
+        "文字列",
+        nil,
+        true,
+        false
+      ]
+    }
+
+    assert_valid
+  end
+
+  # 05. valuesとrowsを同時に指定
+  def test_conflicting_array_dimensions
+    @block["array"] = sample_array
+    @block["array"]["values"] = [1, 2, 3]
+
+    assert_invalid("blocks[0].array")
+  end
+
+  # 06. 配列の定義がない
+  def test_array_focus_without_array
+    @block["steps"][1]["array_focus"] = {
+      "row" => 0,
+      "column" => 0
+    }
+
+    assert_invalid(
+      "blocks[0].steps[1].array_focus"
+    )
+  end
+
+  # 07. 空の一次元配列
+  def test_empty_array
+    @block["array"] = {
+      "label" => "Data",
+      "values" => []
+    }
+
+    assert_invalid("blocks[0].array.values")
+  end
+
+  # 08. 列数が一致しない二次元配列
+  def test_irregular_array_rows
+    @block["array"] = {
+      "label" => "Data",
+      "rows" => [
+        [1, 2, 3],
+        [4, 5]
+      ]
+    }
+
+    assert_invalid("blocks[0].array.rows[1]")
+  end
+
+  # 09. 不正な配列要素
+  def test_invalid_array_cell
+    @block["array"] = {
+      "label" => "Data",
+      "values" => [
+        {"invalid" => 1}
+      ]
+    }
+
+    assert_invalid("blocks[0].array.values[0]")
+  end
+
+  # 10. 強調対象が範囲外
+  def test_array_focus_out_of_range
+    @block["array"] = sample_array
+
+    @block["steps"][1]["array_focus"] = {
+      "row" => 2,
+      "column" => 0
+    }
+
+    assert_invalid(
+      "blocks[0].steps[1].array_focus"
+    )
+  end
+
+  # 11. 負のインデックス
+  def test_negative_array_index
+    @block["array"] = sample_array
+
+    @block["steps"][1]["array_focus"] = {
+      "row" => 0,
+      "column" => -1
+    }
+
+    assert_invalid(
+      "blocks[0].steps[1].array_focus"
+    )
+  end
+
+  # 12. 処理済みセルが範囲外
+  def test_visited_cell_out_of_range
+    @block["array"] = sample_array
+
+    @block["steps"][1]["array_visited"] = [
+      [0, 3]
+    ]
+
+    assert_invalid(
+      "blocks[0].steps[1].array_visited[0]"
+    )
+  end
+
+  # 13. 処理済みセルが重複
+  def test_duplicate_visited_cells
+    @block["array"] = sample_array
+
+    @block["steps"][1]["array_visited"] = [
+      [0, 0],
+      [0, 0]
+    ]
+
+    assert_invalid(
+      "blocks[0].steps[1].array_visited[1]"
+    )
+  end
+
+  # 14. 実行前の処理対象
+  def test_array_focus_in_initial_step
+    @block["array"] = sample_array
+
+    @block["steps"][0]["array_focus"] = {
+      "row" => 0,
+      "column" => 0
+    }
+
+    assert_invalid(
+      "blocks[0].steps[0].array_focus"
+    )
+  end
+
+  # 15. 実行前の処理済みセル
+  def test_visited_cells_in_initial_step
+    @block["array"] = sample_array
+
+    @block["steps"][0]["array_visited"] = [
+      [0, 0]
+    ]
+
+    assert_invalid(
+      "blocks[0].steps[0].array_visited"
+    )
+  end
+
+  # 16. コンパクト表示・STEP 0の省略
+  def test_extended_display_settings
+    @block["display"]["compact"] = true
+    @block["display"]["trace_initial"] = false
+
+    assert_valid
+  end
+
+  # 17. 不正な表示設定
+  def test_invalid_compact_setting
+    @block["display"]["compact"] = "true"
+
+    assert_invalid(
+      "blocks[0].display.compact"
+    )
+  end
+
+  # 18. 配列のセル数上限
+  def test_array_cell_limit
+    @block["array"] = {
+      "label" => "Data",
+      "rows" => Array.new(20) {
+        Array.new(20, 0)
+      }
+    }
+
+    assert_invalid("blocks[0].array")
+  end
+
+  # 19. 未対応の配列キー
+  def test_unknown_array_key
+    @block["array"] = sample_array
+    @block["array"]["unknown"] = true
+
+    assert_invalid(
+      "blocks[0].array.unknown"
+    )
+  end
+
+  # 20. Validatorの再実行
+  def test_array_validation_repeatability
+    @block["array"] = sample_array
+
+    validator = build_validator
+
+    assert validator.valid?,
+           validator.errors.inspect
+
+    @block.delete("array")
+
+    @block["steps"][1]["array_focus"] = {
+      "row" => 0,
+      "column" => 0
+    }
+
+    refute validator.valid?
+
+    @block["steps"][1].delete("array_focus")
+
+    assert validator.valid?,
+           validator.errors.inspect
+  end
+
   private
+
+  def sample_array
+    {
+      "label" => "Data",
+      "rows" => [
+        [3, 5, 2],
+        [4, 1, 6]
+      ]
+    }
+  end
 
   def build_validator
     Materials::Validator.new(

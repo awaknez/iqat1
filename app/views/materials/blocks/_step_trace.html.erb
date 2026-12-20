@@ -15,14 +15,17 @@
     Materials::CodeLinkFormatter.new(code_link_data).format
 %>
 <section class="material-step-trace"
-         data-material-step-trace>
+         data-material-step-trace
+         data-step-trace-row-offset="<%= trace[:trace_row_offset] %>"
+         data-step-trace-compact="<%= trace[:compact] %>">
 
   <h4 class="material-step-trace-title">
     <%= trace[:title] %>
   </h4>
 
-  <div class="material-step-trace-code">
-    <%= render(
+  <div class="material-step-trace-code"
+     data-step-trace-detail-panel="code">
+     <%= render(
       partial: "materials/blocks/code",
       locals: {
         block: trace[:code],
@@ -75,7 +78,48 @@
 
         </div>
 
-        <% if trace[:show_variables] %>
+        <% if trace[:compact] && step[:targets].any? %>
+
+          <% start_line = trace[:code].fetch("start_line", 1) %>
+
+          <div class="material-step-trace-current-code">
+
+            <% step[:targets].map { |target| target.fetch("line") }.uniq.each do |line_number| %>
+
+              <div class="material-step-trace-current-code-line">
+                <span><%= line_number.to_s.rjust(2, "0") %></span>
+                <code><%= trace[:code].fetch("lines")[line_number - start_line] %></code>
+              </div>
+
+            <% end %>
+
+          </div>
+
+        <% end %>
+
+        <% if trace[:show_variables] && trace[:compact] && !trace[:show_arrows] %>
+
+          <div class="material-step-trace-compact-variables">
+
+            <% step[:boxes].each do |box| %>
+
+              <div class="material-step-trace-compact-variable<%= ' material-step-trace-compact-variable--written' if box[:written] %>">
+
+                <span class="material-step-trace-compact-variable-label">
+                  <%= box[:label] %>
+                </span>
+
+                <strong class="material-step-trace-compact-variable-value">
+                  <%= box[:display_value] %>
+                </strong>
+
+              </div>
+
+            <% end %>
+
+          </div>
+
+        <% elsif trace[:show_variables] %>
 
           <div
             class="material-step-trace-diagram-scroll"
@@ -189,6 +233,18 @@
 
         <% end %>
 
+        <% if trace[:array] && step[:array_rows] %>
+
+          <%= render(
+            partial: "materials/blocks/step_trace_array",
+            locals: {
+              array: trace[:array],
+              rows: step[:array_rows]
+            }
+          ) %>
+
+        <% end %>
+
         <div class="material-step-trace-explanation">
           <%= render_material_text(step[:explanation]) %>
         </div>
@@ -236,11 +292,38 @@
       最後まで進む
     </button>
 
+    <% if trace[:compact] %>
+
+      <button
+        type="button"
+        class="material-step-trace-button material-step-trace-detail-button"
+        data-step-trace-detail="code"
+        aria-expanded="false"
+        disabled>
+        コード全体
+      </button>
+
+      <% if trace[:trace_table] %>
+
+        <button
+          type="button"
+          class="material-step-trace-button material-step-trace-detail-button"
+          data-step-trace-detail="trace"
+          aria-expanded="false"
+          disabled>
+          トレース表
+        </button>
+
+      <% end %>
+
+    <% end %>
   </div>
+
   <% if trace[:trace_table] %>
 
-    <div class="material-step-trace-table"
-         data-step-trace-table>
+  <div class="material-step-trace-table"
+      data-step-trace-table
+      data-step-trace-detail-panel="trace">
 
       <%= render_material_block(trace[:trace_table]) %>
 

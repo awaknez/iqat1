@@ -1,0 +1,130 @@
+<div class="material-step-trace-array">
+
+  <div
+    class="material-step-trace-array-scroll"
+    role="region"
+    aria-label="<%= array[:label] %>の配列"
+    tabindex="0"
+  >
+
+    <table class="material-step-trace-array-grid">
+
+      <caption class="material-step-trace-array-caption">
+        <%= array[:label] %>
+      </caption>
+
+      <thead>
+        <tr>
+
+          <% if array[:dimensions] == 2 %>
+
+            <th
+              class="material-step-trace-array-index"
+              scope="col"
+            >行＼列</th>
+
+          <% end %>
+
+          <% array[:column_count].times do |column| %>
+
+            <th
+              class="material-step-trace-array-index"
+              scope="col"
+            >
+              <%= column %>
+            </th>
+
+          <% end %>
+
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <% rows.each_with_index do |row, row_index| %>
+
+          <tr>
+
+            <% if array[:dimensions] == 2 %>
+
+              <th
+                class="material-step-trace-array-index"
+                scope="row"
+              >
+                <%= row_index %>
+              </th>
+
+            <% end %>
+
+            <% row.each do |cell| %>
+
+              <%
+                classes = [
+                  "material-step-trace-array-cell"
+                ]
+
+                if cell[:visited]
+                  classes <<
+                    "material-step-trace-array-cell--visited"
+                end
+
+                if cell[:focused]
+                  classes <<
+                    "material-step-trace-array-cell--focus"
+                end
+
+                address =
+                  if array[:dimensions] == 1
+                    "#{array[:label]}[#{cell[:column]}]"
+                  else
+                    "#{array[:label]}[#{cell[:row]}][#{cell[:column]}]"
+                  end
+
+                description = [
+                  address,
+                  cell[:display_value]
+                ]
+
+                description << "処理済み" if cell[:visited]
+                description << "今回の処理対象" if cell[:focused]
+              %>
+
+              <td
+                class="<%= classes.join(" ") %>"
+                data-array-row="<%= cell[:row] %>"
+                data-array-column="<%= cell[:column] %>"
+                aria-label="<%= description.join("、") %>"
+              >
+
+                <span class="material-step-trace-array-value">
+                  <%= cell[:display_value] %>
+                </span>
+
+                <% if cell[:visited] %>
+
+                  <span
+                    class="material-step-trace-array-check"
+                    aria-hidden="true"
+                  >✓</span>
+
+                <% end %>
+
+              </td>
+
+            <% end %>
+
+          </tr>
+
+        <% end %>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+  <p class="material-step-trace-array-note">
+    太枠は今回の処理対象、✓は処理済みの要素を表しています。
+  </p>
+
+</div>

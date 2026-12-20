@@ -2167,3 +2167,342 @@
   }
 
 }
+
+/* ==========================================
+   SP-09-B
+   ステップ実行型教材：配列表示
+   ========================================== */
+
+.material-step-trace-array {
+  margin-top: 12px;
+  margin-bottom: 12px;
+  min-width: 0;
+}
+
+.material-step-trace-array-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.material-step-trace-array-grid {
+  width: auto;
+  border-collapse: collapse;
+  margin: 0;
+}
+
+.material-step-trace-array-caption {
+  caption-side: top;
+  color: inherit;
+  text-align: left;
+  font-weight: 700;
+  padding: 0 0 8px;
+}
+
+.material-step-trace-array-index {
+  min-width: 40px;
+  padding: 6px 8px;
+  border: 1px solid #94a3b8;
+  background-color: #f1f5f9;
+  color: #475569;
+  text-align: center;
+  font-size: 0.85em;
+}
+
+.material-step-trace-array-cell {
+  min-width: 52px;
+  max-width: 180px;
+  height: 44px;
+  padding: 6px 10px;
+  border: 1px solid #94a3b8;
+  background-color: #ffffff;
+  color: #1f2937;
+  text-align: center;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+.material-step-trace-array-value {
+  font-family: Consolas, monospace;
+  font-weight: 600;
+}
+
+.material-step-trace-array-cell--visited {
+  background-color: #ecfdf5;
+}
+
+.material-step-trace-array-check {
+  margin-left: 4px;
+  color: #15803d;
+  font-size: 0.85em;
+  font-weight: 700;
+}
+
+.material-step-trace-array-cell--focus {
+  background-color: #fef3c7;
+  outline: 2px solid #d97706;
+  outline-offset: -3px;
+}
+
+.material-step-trace-array-note {
+  margin-top: 6px;
+  margin-bottom: 0;
+  color: #475569;
+  font-size: 0.85em;
+}
+
+/* スマートフォン表示 */
+@media (max-width: 576px) {
+
+  .material-step-trace-array-cell {
+    min-width: 44px;
+    height: 38px;
+    padding: 4px 6px;
+  }
+
+  .material-step-trace-array-index {
+    min-width: 32px;
+    padding: 4px;
+  }
+
+}
+
+/* 白黒印刷対応 */
+@media print {
+
+  .material-step-trace-array-scroll {
+    overflow: visible;
+  }
+
+  .material-step-trace-array-cell--focus {
+    outline: 2px solid #000000;
+    outline-offset: -3px;
+  }
+
+  .material-step-trace-array-check {
+    color: #000000;
+  }
+
+}
+
+/* ==========================================
+   SP-09 コンパクト表示
+   ========================================== */
+
+/* 現在の実行行 */
+
+.material-step-trace-current-code {
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  border: 1px solid #f59e0b;
+  border-radius: 5px;
+  background: #fef3c7;
+  color: #78350f;
+}
+
+.material-step-trace-current-code-line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: Consolas, monospace;
+  font-size: 0.9rem;
+}
+
+.material-step-trace-current-code-line code {
+  min-width: 0;
+  color: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+
+/* コンパクトな変数表示 */
+
+.material-step-trace-compact-variables {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(64px, 1fr));
+  gap: 8px;
+  margin: 8px 0 12px;
+}
+
+.material-step-trace-compact-variable {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px;
+  border: 1px solid #94a3b8;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.material-step-trace-compact-variable-label {
+  font-family: Consolas, monospace;
+  font-size: 0.85rem;
+  color: #475569;
+}
+
+.material-step-trace-compact-variable-value {
+  font-family: Consolas, monospace;
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.material-step-trace-compact-variable--written {
+  border-color: #d97706;
+  background: #fef3c7;
+  color: #92400e;
+}
+
+
+/* JavaScriptによる操作時のみ適用 */
+
+@media screen {
+
+  .material-step-trace
+  .material-step-trace-detail--collapsed {
+    display: none !important;
+  }
+
+  .material-step-trace[data-step-trace-compact="true"][data-step-trace-initialized="true"] {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* 表示順序 */
+
+  .material-step-trace[data-step-trace-compact="true"][data-step-trace-initialized="true"]
+  > .material-step-trace-title {
+    order: 0;
+    margin-bottom: 0;
+  }
+
+  .material-step-trace[data-step-trace-compact="true"][data-step-trace-initialized="true"]
+  > .material-step-trace-progress {
+    order: 1;
+    margin-bottom: 0;
+  }
+
+  .material-step-trace[data-step-trace-compact="true"][data-step-trace-initialized="true"]
+  > .material-step-trace-controls {
+    order: 2;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+
+    display: grid;
+    grid-template-columns:
+      repeat(4, minmax(0, 1fr));
+
+    gap: 6px;
+    margin: 0;
+    padding: 8px 0;
+
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .material-step-trace[data-step-trace-compact="true"][data-step-trace-initialized="true"]
+  > .material-step-trace-states {
+    order: 3;
+  }
+
+  .material-step-trace[data-step-trace-compact="true"][data-step-trace-initialized="true"]
+  > .material-step-trace-code {
+    order: 4;
+    margin-bottom: 0;
+  }
+
+  .material-step-trace[data-step-trace-compact="true"][data-step-trace-initialized="true"]
+  > .material-step-trace-table {
+    order: 5;
+    margin-top: 8px;
+  }
+
+
+  /* 前へ・次へボタンを大きくする */
+
+  .material-step-trace[data-step-trace-compact="true"]
+  [data-step-trace-action="previous"],
+
+  .material-step-trace[data-step-trace-compact="true"]
+  [data-step-trace-action="next"] {
+    grid-column: span 2;
+  }
+
+  .material-step-trace[data-step-trace-compact="true"]
+  .material-step-trace-button {
+    min-height: 44px;
+    padding: 6px 4px;
+    font-size: 0.85rem;
+  }
+
+  .material-step-trace-detail-button[aria-expanded="true"] {
+    border-color: #2563eb;
+    background: #dbeafe;
+    color: #1d4ed8;
+  }
+
+  .material-step-trace[data-step-trace-compact="true"]
+  .material-step-trace-state {
+    padding: 10px;
+  }
+
+  .material-step-trace[data-step-trace-compact="true"]
+  .material-step-trace-state-heading {
+    margin-bottom: 8px;
+  }
+
+  .material-step-trace[data-step-trace-compact="true"]
+  .material-step-trace-explanation {
+    padding: 6px 8px;
+    line-height: 1.6;
+  }
+
+}
+
+
+/* スマートフォン */
+
+@media screen and (max-width: 575.98px) {
+
+  .material-step-trace[data-step-trace-compact="true"] {
+    padding: 8px;
+  }
+
+  .material-step-trace-current-code-line {
+    font-size: 0.8rem;
+  }
+
+  .material-step-trace-compact-variable-value {
+    font-size: 1.1rem;
+  }
+
+  .material-step-trace[data-step-trace-compact="true"]
+  .material-step-trace-button {
+    font-size: 0.75rem;
+  }
+
+}
+
+
+/* 印刷時は詳細をすべて表示 */
+
+@media print {
+
+  .material-step-trace-current-code {
+    display: none !important;
+  }
+
+  .material-step-trace
+  .material-step-trace-detail--collapsed {
+    display: block !important;
+  }
+
+  .material-step-trace-compact-variable--written {
+    border: 2px solid #000000;
+    background: #ffffff;
+    color: #000000;
+  }
+
+}

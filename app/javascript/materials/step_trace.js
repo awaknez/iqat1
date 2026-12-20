@@ -5,6 +5,70 @@ const controllers = new WeakMap();
 let observer = null;
 let started = false;
 
+// ==========================================
+// SP-09 コンパクト表示の初期化
+// ==========================================
+
+function initializeCompactDetails(root) {
+
+  if (root.dataset.stepTraceCompact !== "true") {
+    return;
+  }
+
+  root.querySelectorAll(
+    "[data-step-trace-detail-panel]"
+  ).forEach(function(panel) {
+
+    panel.classList.add(
+      "material-step-trace-detail--collapsed"
+    );
+
+  });
+
+  root.querySelectorAll(
+    "[data-step-trace-detail]"
+  ).forEach(function(button) {
+
+    button.disabled = false;
+
+    button.setAttribute(
+      "aria-expanded", "false"
+    );
+
+  });
+
+}
+
+
+// ==========================================
+// SP-09 コンパクト表示の解除
+// ==========================================
+
+function restoreCompactDetails(root) {
+
+  root.querySelectorAll(
+    "[data-step-trace-detail-panel]"
+  ).forEach(function(panel) {
+
+    panel.classList.remove(
+      "material-step-trace-detail--collapsed"
+    );
+
+  });
+
+  root.querySelectorAll(
+    "[data-step-trace-detail]"
+  ).forEach(function(button) {
+
+    button.disabled = true;
+
+    button.setAttribute(
+      "aria-expanded", "false"
+    );
+
+  });
+
+}
 
 // ==========================================
 // ステップ実行型教材の初期化
@@ -86,6 +150,8 @@ function initializeStepTrace(root) {
   try {
 
     renderStep(controller, 0);
+
+    initializeCompactDetails(root);
 
     controls.hidden = false;
     progress.hidden = false;
@@ -253,12 +319,18 @@ function updateTraceTable(controller) {
 
   const currentIndex = controller.currentIndex;
 
+  const rowOffset = Number(
+    controller.root.dataset.stepTraceRowOffset || "0"
+  );
+
   controller.traceRows.forEach(function(row, index) {
 
-    const isCurrent = index === currentIndex;
+    const stepIndex = index + rowOffset;
+
+    const isCurrent = stepIndex === currentIndex;
 
     // 現在のSTEPまでの行を表示する
-    row.hidden = index > currentIndex;
+    row.hidden = stepIndex > currentIndex;
 
     // 現在のSTEPを強調する
     row.classList.toggle(
@@ -379,6 +451,51 @@ function handleClick(event) {
     return;
   }
 
+  const detailButton = event.target.closest(
+    "[data-step-trace-detail]"
+  );
+
+  if (detailButton) {
+
+    const root = detailButton.closest(ROOT_SELECTOR);
+
+    if (
+      !root ||
+      !controllers.has(root) ||
+      detailButton.disabled ||
+      root.dataset.stepTraceCompact !== "true"
+    ) {
+      return;
+    }
+
+    const name = detailButton.dataset.stepTraceDetail;
+
+    const panel = root.querySelector(
+      '[data-step-trace-detail-panel="' + name + '"]'
+    );
+
+    if (!panel) {
+      return;
+    }
+
+    event.preventDefault();
+
+    const expanded =
+      detailButton.getAttribute("aria-expanded") === "true";
+
+    panel.classList.toggle(
+      "material-step-trace-detail--collapsed",
+      expanded
+    );
+
+    detailButton.setAttribute(
+      "aria-expanded",
+      String(!expanded)
+    );
+
+    return;
+
+  }
   const button = event.target.closest(
     "[data-step-trace-action]"
   );
@@ -489,6 +606,8 @@ function restoreStaticDisplay(root) {
     row.removeAttribute("aria-current");
 
   });
+
+  restoreCompactDetails(root);
 
   delete root.dataset.stepTraceInitialized;
   delete root.dataset.currentStep;

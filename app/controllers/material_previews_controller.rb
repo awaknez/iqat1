@@ -1562,6 +1562,26 @@ class MaterialPreviewsController < ApplicationController
       pb07_trace_material.fetch("blocks").deep_dup
     )
 
+        # SP-09 二重ループ確認用教材
+
+    sp09_path = Rails.root.join(
+      "test",
+      "fixtures",
+      "materials",
+      "SP09_DOUBLE_LOOP_DEMO.json"
+    )
+
+    sp09_material = JSON.parse(
+      File.read(
+        sp09_path,
+        encoding: "UTF-8"
+      )
+    )
+
+    @material["blocks"].concat(
+      sp09_material.fetch("blocks")
+    )
+
   end
 
   private

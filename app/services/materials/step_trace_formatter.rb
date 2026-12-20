@@ -13,6 +13,17 @@ module Materials
       @variables = block.fetch("variables")
       @steps = block.fetch("steps")
       @display = block.fetch("display", {})
+
+      @array = block["array"]
+
+      @array_rows =
+        if @array.nil?
+          nil
+        elsif @array.key?("values")
+          [@array.fetch("values")]
+        else
+          @array.fetch("rows")
+        end
     end
 
     def format
@@ -26,6 +37,17 @@ module Materials
           @display.fetch("arrows", true),
         show_trace_table:
           @display.fetch("trace_table", true),
+
+        compact:
+          @display.fetch("compact", false),
+
+        trace_initial:
+          @display.fetch("trace_initial", true),
+
+        trace_row_offset: trace_row_offset,
+
+        array: build_array_metadata,
+
         width: diagram_width,
         step_count: @steps.length,
         steps: build_steps,
@@ -35,6 +57,92 @@ module Materials
 
     private
 
+    # ========================================
+    # SP-09 配列の基本情報
+    # ========================================
+
+    def build_array_metadata
+
+      return nil unless @array_rows
+
+      {
+        label: @array.fetch("label"),
+
+        dimensions:
+          @array.key?("values") ? 1 : 2,
+
+        row_count: @array_rows.length,
+
+        column_count: @array_rows.first.length
+      }
+
+    end
+
+
+    # ========================================
+    # 各ステップの配列表示データ
+    # ========================================
+
+    def build_array_rows(step)
+
+      return nil unless @array_rows
+
+      focus = step["array_focus"]
+
+      visited = step.fetch(
+        "array_visited", []
+      ).each_with_object({}) do |position, result|
+
+        result[position] = true
+
+      end
+
+      @array_rows.each_with_index.map do |row, row_index|
+
+        row.each_with_index.map do |value, column_index|
+
+          position = [
+            row_index,
+            column_index
+          ]
+
+          focused =
+            !focus.nil? &&
+            focus["row"] == row_index &&
+            focus["column"] == column_index
+
+          {
+            row: row_index,
+
+            column: column_index,
+
+            value: value,
+
+            display_value: format_value(value),
+
+            value_type: value_type(value),
+
+            focused: focused,
+
+            visited: visited.key?(position)
+          }
+
+        end
+
+      end
+
+    end
+
+
+    # ========================================
+    # トレース表の開始STEP
+    # ========================================
+
+    def trace_row_offset
+
+      @display.fetch("trace_initial", true) ? 0 : 1
+
+    end
     # ステップ実行データからトレース表を自動生成する
     def build_trace_table
       return nil unless @display.fetch("trace_table", true)
@@ -45,12 +153,17 @@ module Materials
       rows = []
       highlights = []
 
-      @steps.each_with_index do |step, row_index|
+      @steps.each_with_index do |step, step_index|
+
+        next if step_index < trace_row_offset
+
+        row_index = rows.length
+
         values = step.fetch("values")
         writes = step.fetch("writes", [])
 
         row = [
-          row_index,
+          step_index,
           format_trace_line_numbers(step)
         ]
 
@@ -116,6 +229,7 @@ module Materials
           targets: step.fetch("targets"),
           boxes: boxes,
           arrows: arrows,
+          array_rows: build_array_rows(step),
           height: diagram_height(arrows)
         }
 

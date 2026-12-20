@@ -1,0 +1,206 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "content": "SP-09 二重ループ確認用教材"
+    },
+    {
+      "type": "step_trace",
+      "title": "二次元配列のすべての要素を合計しよう",
+      "code": {
+        "type": "code",
+        "language": "pseudocode",
+        "line_numbers": true,
+        "lines": [
+          "Data = [[3, 5, 2], [4, 1, 6]]",
+          "Sum = 0",
+          "i を 0 から 1 まで 1 ずつ増やしながら繰り返す:",
+          "    j を 0 から 2 まで 1 ずつ増やしながら繰り返す:",
+          "        Sum = Sum + Data[i][j]",
+          "表示する(Sum)"
+        ]
+      },
+      "variables": [
+        {
+          "id": "i",
+          "label": "i"
+        },
+        {
+          "id": "j",
+          "label": "j"
+        },
+        {
+          "id": "Sum",
+          "label": "Sum"
+        }
+      ],
+      "array": {
+        "label": "Data",
+        "rows": [
+          [3, 5, 2],
+          [4, 1, 6]
+        ]
+      },
+      "display": {
+        "variables": true,
+        "arrows": false,
+        "trace_table": true,
+        "compact": true,
+        "trace_initial": false
+      },
+      "steps": [
+        {
+          "label": "二重ループ実行前",
+          "targets": [],
+          "values": {
+            "i": null,
+            "j": null,
+            "Sum": 0
+          },
+          "explanation": "初期化は完了しています。ここから二重ループの処理を確認します。"
+        },
+        {
+          "label": "1行目・1列目",
+          "targets": [
+            {"line": 3},
+            {"line": 4},
+            {"line": 5}
+          ],
+          "values": {
+            "i": 0,
+            "j": 0,
+            "Sum": 3
+          },
+          "writes": ["i", "j", "Sum"],
+          "array_focus": {
+            "row": 0,
+            "column": 0
+          },
+          "array_visited": [
+            [0, 0]
+          ],
+          "explanation": "i = 0、j = 0となり、Data[0][0]の値3を加算します。Sum = 0 + 3 = 3"
+        },
+        {
+          "label": "1行目・2列目",
+          "targets": [
+            {"line": 5}
+          ],
+          "values": {
+            "i": 0,
+            "j": 1,
+            "Sum": 8
+          },
+          "writes": ["j", "Sum"],
+          "array_focus": {
+            "row": 0,
+            "column": 1
+          },
+          "array_visited": [
+            [0, 0],
+            [0, 1]
+          ],
+          "explanation": "iは0のまま、jが1になります。Sum = 3 + 5 = 8"
+        },
+        {
+          "label": "1行目・3列目",
+          "targets": [
+            {"line": 5}
+          ],
+          "values": {
+            "i": 0,
+            "j": 2,
+            "Sum": 10
+          },
+          "writes": ["j", "Sum"],
+          "array_focus": {
+            "row": 0,
+            "column": 2
+          },
+          "array_visited": [
+            [0, 0],
+            [0, 1],
+            [0, 2]
+          ],
+          "explanation": "Sum = 8 + 2 = 10。1行目の処理が終了し、次は2行目に進みます。"
+        },
+        {
+          "label": "2行目の処理開始",
+          "targets": [
+            {"line": 3},
+            {"line": 4},
+            {"line": 5}
+          ],
+          "values": {
+            "i": 1,
+            "j": 0,
+            "Sum": 14
+          },
+          "writes": ["i", "j", "Sum"],
+          "array_focus": {
+            "row": 1,
+            "column": 0
+          },
+          "array_visited": [
+            [0, 0],
+            [0, 1],
+            [0, 2],
+            [1, 0]
+          ],
+          "explanation": "iが0から1になり、jが2から0に戻ります。Sum = 10 + 4 = 14"
+        },
+        {
+          "label": "2行目・2列目",
+          "targets": [
+            {"line": 5}
+          ],
+          "values": {
+            "i": 1,
+            "j": 1,
+            "Sum": 15
+          },
+          "writes": ["j", "Sum"],
+          "array_focus": {
+            "row": 1,
+            "column": 1
+          },
+          "array_visited": [
+            [0, 0],
+            [0, 1],
+            [0, 2],
+            [1, 0],
+            [1, 1]
+          ],
+          "explanation": "iは1のまま、jが1になります。Sum = 14 + 1 = 15"
+        },
+        {
+          "label": "二重ループ完了",
+          "targets": [
+            {"line": 5}
+          ],
+          "values": {
+            "i": 1,
+            "j": 2,
+            "Sum": 21
+          },
+          "writes": ["j", "Sum"],
+          "array_focus": {
+            "row": 1,
+            "column": 2
+          },
+          "array_visited": [
+            [0, 0],
+            [0, 1],
+            [0, 2],
+            [1, 0],
+            [1, 1],
+            [1, 2]
+          ],
+          "explanation": "Sum = 15 + 6 = 21。すべての要素の加算が終了しました。最終的に21が表示されます。"
+        }
+      ]
+    }
+  ]
+}
