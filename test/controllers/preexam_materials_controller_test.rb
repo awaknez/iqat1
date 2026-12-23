@@ -1,0 +1,246 @@
+require "test_helper"
+
+class PreexamMaterialsControllerTest <
+  ActionDispatch::IntegrationTest
+
+  setup do
+
+    @genre = Genre.create!(name: "直前対策画面テスト")
+    @level = Level.create!(name: "直前対策画面テスト")
+
+    @published = create_material("TESTPUB", 1.day.ago)
+    @draft = create_material("TESTDRAFT", nil)
+    @future = create_material("TESTFUTURE", 1.day.from_now)
+
+    @legacy = Question.create!(
+      genre_id: @genre.id,
+      level_id: @level.id,
+      text: "従来教材"
+    )
+
+  end
+
+  test "index only lists published materials" do
+
+    get preexam_materials_path
+
+    assert_response :success
+
+    assert_includes response.body, "TESTPUB"
+    assert_not_includes response.body, "TESTDRAFT"
+    assert_not_includes response.body, "TESTFUTURE"
+
+  end
+
+  test "show displays blanks and choices without answers" do
+
+    get preexam_material_path(@published)
+
+    assert_response :success
+
+    assert_select '[data-blank-id="A"]', count: 2
+    assert_select '[data-preexam-blank]', count: 3
+
+    assert_select 'input[name="responses[A]"]' do |inputs|
+      assert_equal %w[0 1 2],
+                   inputs.map { |input| input["value"] }
+    end
+
+    assert_not_includes response.body, "SECRET_ANSWER"
+    assert_not_includes response.body, "SECRET_COMMENTARY"
+
+  end
+
+  test "unpublished and legacy materials cannot be accessed" do
+
+    [@draft, @future, @legacy].each do |material|
+
+      get preexam_material_path(material)
+      assert_response :not_found
+
+      post grade_preexam_material_path(material),
+           params: {
+             responses: {
+               "A" => "1",
+               "B" => "0",
+               "C" => "3"
+             }
+           }
+
+      assert_response :not_found
+
+    end
+
+  end
+
+  test "all correct answers return full score" do
+
+    post grade_preexam_material_path(@published),
+         params: {
+           responses: {
+             "A" => "1",
+             "B" => "0",
+             "C" => "3"
+           }
+         }
+
+    assert_response :success
+
+    assert_select "#preexam-result", text: /100.0%/
+
+  end
+
+  test "partial answers return partial score" do
+
+    post grade_preexam_material_path(@published),
+         params: {
+           responses: {
+             "A" => "1",
+             "B" => "0",
+             "C" => "1"
+           }
+         }
+
+    assert_response :success
+
+    assert_select "#preexam-result", text: /66.7%/
+
+  end
+
+  test "missing responses are rejected" do
+
+    post grade_preexam_material_path(@published),
+         params: {
+           responses: { "A" => "1" }
+         }
+
+    assert_response :unprocessable_entity
+
+    assert_select "#preexam-result", count: 0
+
+    assert_not_includes response.body, "SECRET_ANSWER"
+
+  end
+
+  test "invalid options are rejected" do
+
+    post grade_preexam_material_path(@published),
+         params: {
+           responses: {
+             "A" => "1",
+             "B" => "0",
+             "C" => "2"
+           }
+         }
+
+    assert_response :unprocessable_entity
+
+    assert_select "#preexam-result", count: 0
+
+  end
+
+  test "broken material data is safely rejected" do
+
+    @published.update!(response_spec: nil)
+
+    get preexam_material_path(@published)
+
+    assert_response :unprocessable_entity
+
+    assert_not_includes response.body, "SECRET_ANSWER"
+
+  end
+
+  private
+
+  def create_material(code, published_at)
+
+    question = Question.create!(
+      genre_id: @genre.id,
+      level_id: @level.id,
+      text: "テスト教材",
+      material_code: code,
+      material_title: code,
+      material_series: "preexam_2027_basic",
+      material_difficulty: 2,
+      published_at: published_at,
+
+      response_spec: {
+        "version" => 1,
+        "blanks" => [
+          {
+            "id" => "A",
+            "label" => "ア",
+            "answer_group_key" => "G01"
+          },
+          {
+            "id" => "B",
+            "label" => "イ",
+            "answer_group_key" => "G01"
+          },
+          {
+            "id" => "C",
+            "label" => "ウ",
+            "answer_group_key" => "G02"
+          }
+        ]
+      },
+
+      content_blocks: {
+        "version" => 1,
+        "blocks" => [
+          {
+            "type" => "code",
+            "language" => "pseudocode",
+            "lines" => [
+              "X = {{blank:A}}",
+              "Y = {{blank:B}}",
+              "Z = {{blank:C}}",
+              "W = {{blank:A}}"
+            ],
+            "blanks" => [
+              { "id" => "A", "label" => "ア" },
+              { "id" => "B", "label" => "イ" },
+              { "id" => "C", "label" => "ウ" }
+            ]
+          }
+        ]
+      }
+
+    )
+
+    {
+      "G01" => %w[2 0 1],
+      "G02" => %w[3 0 1]
+    }.each do |group, options|
+
+      options.each do |option|
+
+        Choice.create!(
+          question_id: question.id,
+          choice: "選択肢#{option}",
+          answer_group_key: group,
+          option_key: option,
+          commentary: "SECRET_COMMENTARY",
+          is_answer: false
+        )
+
+      end
+
+    end
+
+    Answer.create!(
+      question_id: question.id,
+      answer: "SECRET_ANSWER",
+      correct_responses: {
+        "A" => "1",
+        "B" => "0",
+        "C" => "3"
+      }
+    )
+
+    question
+
+  end
+
+end

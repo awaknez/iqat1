@@ -1,0 +1,106 @@
+<div class="preexam-meta">
+  <%= @question.material_code %>
+</div>
+
+<h1 class="preexam-heading">
+  <%= @question.material_title.presence ||
+      @question.material_code %>
+</h1>
+
+<section id="preexam-result" class="preexam-panel">
+
+  <h2 class="preexam-subheading">
+    採点結果
+  </h2>
+
+  <p>
+
+    大問の完答判定：
+
+    <% if @result[:fully_correct] %>
+
+      <strong class="preexam-correct">
+        正解
+      </strong>
+
+    <% else %>
+
+      <strong class="preexam-incorrect">
+        不正解
+      </strong>
+
+    <% end %>
+
+  </p>
+
+  <p>
+    空欄別正答率：
+    <strong><%= @result[:correct_rate] %>%</strong>
+  </p>
+
+  <p>
+    <%= @result[:total_count] %>空欄中
+    <%= @result[:correct_count] %>空欄正解
+  </p>
+
+  <table class="preexam-result-table">
+
+    <thead>
+      <tr>
+        <th>空欄</th>
+        <th>回答</th>
+        <th>正解</th>
+        <th>判定</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <% @result[:blank_results].each do |result| %>
+
+        <tr>
+
+          <td><%= result[:label] %></td>
+
+          <td>
+            <%= preexam_option_label(
+                  result[:selected_option_key]
+                ) %>
+          </td>
+
+          <td>
+            <%= preexam_option_label(
+                  result[:correct_option_key]
+                ) %>
+          </td>
+
+          <td class="<%= result[:correct] ?
+                         'preexam-correct' :
+                         'preexam-incorrect' %>">
+
+            <%= result[:correct] ? "○" : "×" %>
+
+          </td>
+
+        </tr>
+
+      <% end %>
+
+    </tbody>
+
+  </table>
+
+</section>
+
+<section class="preexam-panel">
+
+  <%= link_to "もう一度解く",
+              preexam_material_path(@question),
+              class: "preexam-button" %>
+
+  <p>
+    <%= link_to "教材一覧に戻る",
+                preexam_materials_path %>
+  </p>
+
+</section>

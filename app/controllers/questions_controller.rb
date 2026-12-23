@@ -9,6 +9,9 @@ class QuestionsController < ApplicationController
     reset_session
     @genres = Genre.all
     @levels = Level.all
+    @preexam_available = Question
+      .published_preexam_materials
+      .exists?
     # MySQLなら以下
     # @question = Question.legacy_materials.where(level_id: 1).order("RAND()").first
     # PostageSQLなら以下

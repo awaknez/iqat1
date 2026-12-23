@@ -17,6 +17,12 @@ Rails.application.routes.draw do
       post 'retry'
     end
   end
+
+    # 共通テスト直前対策
+  resources :preexam_materials, only: [:index, :show] do
+    post :grade, on: :member
+  end
+
   # お問い合わせページへのアクセス
   get '/contacts', to: 'contacts#new'
   # お問い合わせ内容の送信

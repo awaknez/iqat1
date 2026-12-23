@@ -1,0 +1,55 @@
+<h1 class="preexam-heading">
+  共通テスト直前対策<br>
+  プログラミング強化特集
+</h1>
+
+<% series_names = {
+     "preexam_2027_basic" => "基礎力養成編",
+     "preexam_2027_practice" => "実践力養成編"
+   } %>
+
+<% series_names.each do |series, name| %>
+
+  <% materials = @materials.fetch(series, []) %>
+
+  <section class="preexam-panel">
+
+    <h2 class="preexam-subheading">
+      <%= name %>（<%= materials.length %>題）
+    </h2>
+
+    <% if materials.empty? %>
+
+      <p>公開準備中です。</p>
+
+    <% else %>
+
+      <% materials.each do |material| %>
+
+        <%= link_to preexam_material_path(material),
+                    class: "preexam-list-item" do %>
+
+          <div class="preexam-meta">
+
+            <%= material.material_code %>
+
+            <% if material.material_difficulty.present? %>
+              ｜難易度 <%= material.material_difficulty %>
+            <% end %>
+
+          </div>
+
+          <strong>
+            <%= material.material_title.presence ||
+                material.material_code %>
+          </strong>
+
+        <% end %>
+
+      <% end %>
+
+    <% end %>
+
+  </section>
+
+<% end %>

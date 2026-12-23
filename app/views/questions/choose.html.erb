@@ -198,7 +198,9 @@
                      aria-labelledby="pre-exam-announcement-title">
 
               <div class="announcement-header">
-                <span class="announcement-badge">公開予告</span>
+                <span class="announcement-badge">
+                  <%= @preexam_available ? "公開中" : "公開予告" %>
+                </span>
                 <span>2027年 共通テスト「情報Ⅰ」</span>
               </div>
 
@@ -208,9 +210,24 @@
                 プログラミング強化特集
               </h2>
 
-              <p class="announcement-date">
-                12月下旬 公開予定！
-              </p>
+              <% if @preexam_available %>
+
+                <p class="announcement-date">
+
+                  <%= link_to "直前対策教材に取り組む",
+                              preexam_materials_path,
+                              class: "btn btn-primary",
+                              data: { turbolinks: false } %>
+
+                </p>
+
+              <% else %>
+
+                <p class="announcement-date">
+                  12月下旬 公開予定！
+                </p>
+
+              <% end %>
 
               <p class="announcement-copy">
                 「答えが分かる」から「解き方が分かる」へ。

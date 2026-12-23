@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+
+  <title>共通テスト直前対策 | i-qat</title>
+
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+
+  <%= stylesheet_link_tag "application", media: "all" %>
+  <%= javascript_pack_tag "preexam", defer: true %>
+
+  <style>
+
+    .preexam-page {
+      margin: 0;
+      background: #f1f5f9;
+      color: #1e293b;
+      font-family: sans-serif;
+      line-height: 1.7;
+    }
+
+    .preexam-container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+      box-sizing: border-box;
+    }
+
+    .preexam-nav {
+      margin: 0 0 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 14px;
+    }
+
+    .preexam-panel {
+      background: #fff;
+      border: 1px solid #dbe2ea;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 16px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .preexam-heading {
+      font-size: 24px;
+      line-height: 1.4;
+      margin: 0 0 16px;
+    }
+
+    .preexam-subheading {
+      font-size: 19px;
+      margin: 0 0 14px;
+    }
+
+    .preexam-meta {
+      color: #64748b;
+      font-size: 13px;
+    }
+
+    .preexam-list-item {
+      display: block;
+      padding: 13px 0;
+      border-bottom: 1px solid #e2e8f0;
+      color: #1e3a8a;
+      text-decoration: none;
+    }
+
+    .preexam-list-item:hover {
+      background: #eff6ff;
+    }
+
+    .preexam-list-item:last-child {
+      border-bottom: 0;
+    }
+
+    .preexam-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 8px 0;
+    }
+
+    .preexam-option-number {
+      flex-shrink: 0;
+      font-weight: bold;
+      font-size: 20px;
+    }
+
+    .preexam-option-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .preexam-answer-row {
+      border: 0;
+      padding: 12px 0;
+      margin: 0;
+      min-width: 0;
+    }
+
+    .preexam-answer-row legend {
+      font-weight: bold;
+    }
+
+    .preexam-radio-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .preexam-radio-choice {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 10px;
+      cursor: pointer;
+    }
+
+    .preexam-radio-choice input {
+      margin: 0;
+      accent-color: #2563eb;
+    }
+
+    .preexam-button {
+      display: inline-block;
+      padding: 12px 24px;
+      background: #1d4ed8;
+      color: #fff;
+      border: 0;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .preexam-button:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    .preexam-error {
+      background: #fef2f2;
+      color: #b91c1c;
+      padding: 12px;
+      border-radius: 6px;
+    }
+
+    .preexam-result-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .preexam-result-table th,
+    .preexam-result-table td {
+      padding: 8px;
+      text-align: center;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .preexam-correct {
+      color: #15803d;
+      font-weight: bold;
+    }
+
+    .preexam-incorrect {
+      color: #b91c1c;
+      font-weight: bold;
+    }
+
+    @media (max-width: 600px) {
+
+      .preexam-container {
+        padding: 10px;
+      }
+
+      .preexam-panel {
+        padding: 14px;
+      }
+
+      .preexam-heading {
+        font-size: 21px;
+      }
+
+      .preexam-button {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body class="preexam-page">
+
+  <main class="preexam-container">
+
+    <nav class="preexam-nav">
+      <%= link_to "i-qat トップ", root_path %>
+      <%= link_to "直前対策教材一覧", preexam_materials_path %>
+    </nav>
+
+    <%= yield %>
+
+  </main>
+
+</body>
+
+</html>

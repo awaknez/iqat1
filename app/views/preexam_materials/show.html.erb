@@ -1,0 +1,124 @@
+<div class="preexam-meta">
+  <%= @question.material_code %>
+</div>
+
+<h1 class="preexam-heading">
+  <%= @question.material_title.presence ||
+      @question.material_code %>
+</h1>
+
+<section class="preexam-panel">
+
+  <h2 class="preexam-subheading">問題</h2>
+
+  <%= render_material_or_legacy(
+        @question.content_blocks
+      ) do %>
+
+    <%= simple_format(@question.text) %>
+
+  <% end %>
+
+</section>
+
+<% @groups.each do |group, blanks| %>
+
+  <section class="preexam-panel">
+
+    <h2 class="preexam-subheading">
+      空欄<%= blanks.map { |b| b["label"] }.join("・") %>
+      の解答群
+    </h2>
+
+    <% @choices_by_group.fetch(group).each do |choice| %>
+
+      <div class="preexam-option">
+
+        <span class="preexam-option-number">
+          <%= preexam_option_label(choice.option_key) %>
+        </span>
+
+        <div class="preexam-option-content">
+
+          <%= render_material_or_legacy(
+                choice.content_blocks
+              ) do %>
+
+            <%= simple_format(choice.choice) %>
+
+          <% end %>
+
+        </div>
+
+      </div>
+
+    <% end %>
+
+  </section>
+
+<% end %>
+
+<section class="preexam-panel">
+
+  <h2 class="preexam-subheading">回答</h2>
+
+  <p>各空欄に入る選択肢の番号を選んでください。</p>
+
+  <% if @error.present? %>
+
+    <p class="preexam-error" role="alert">
+      <%= @error %>
+    </p>
+
+  <% end %>
+
+  <%= form_with url: grade_preexam_material_path(@question),
+                method: :post,
+                local: true,
+                id: "preexam-answer-form" do %>
+
+    <% @blanks.each do |blank| %>
+
+      <fieldset class="preexam-answer-row"
+                data-preexam-blank>
+
+        <legend>空欄 <%= blank["label"] %></legend>
+
+        <div class="preexam-radio-list">
+
+          <% @choices_by_group
+                .fetch(blank["answer_group_key"])
+                .each do |choice| %>
+
+            <label class="preexam-radio-choice">
+
+              <%= radio_button_tag(
+                    "responses[#{blank["id"]}]",
+                    choice.option_key,
+                    @responses[blank["id"]] == choice.option_key,
+                    required: true
+                  ) %>
+
+              <%= preexam_option_label(choice.option_key) %>
+
+            </label>
+
+          <% end %>
+
+        </div>
+
+      </fieldset>
+
+    <% end %>
+
+    <p id="preexam-progress" aria-live="polite">
+      全空欄に回答してください。
+    </p>
+
+    <%= submit_tag "回答する",
+          class: "preexam-button",
+          id: "preexam-submit" %>
+
+  <% end %>
+
+</section>
