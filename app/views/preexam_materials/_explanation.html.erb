@@ -1,0 +1,46 @@
+<section id="preexam-explanation"
+         class="preexam-panel">
+
+  <h2 class="preexam-subheading">
+    解説
+  </h2>
+
+  <% if !@explanation_valid %>
+
+    <p class="preexam-error">
+      解説データを表示できませんでした。
+    </p>
+
+    <%= render "choice_explanations" %>
+
+  <% elsif @explanation_document.structured? %>
+
+    <%= render_material(
+          @explanation_document.section_document("section1")
+        ) %>
+
+    <%= render_material(
+          @explanation_document.section_document("section2")
+        ) %>
+
+    <%= render "choice_explanations" %>
+
+    <%= render_material(
+          @explanation_document.section_document("section4")
+        ) %>
+
+  <% else %>
+
+    <%= render_material_or_legacy(
+          @answer.content_blocks
+        ) do %>
+
+      <%= simple_format(@answer.answer) %>
+
+    <% end %>
+
+    <%= render "choice_explanations" %>
+
+  <% end %>
+
+</section>

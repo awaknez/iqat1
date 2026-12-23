@@ -1,0 +1,90 @@
+<details id="preexam-choice-explanations">
+
+  <summary>
+    <strong>SECTION3｜選択肢ごとの解説</strong>
+  </summary>
+
+  <% @groups.each do |group_key, blanks| %>
+
+    <section class="preexam-panel">
+
+      <h3 class="preexam-subheading">
+
+        空欄
+        <%= blanks.map { |blank| blank["label"] }.join("・") %>
+        の解答群
+
+      </h3>
+
+      <% @choices_by_group.fetch(group_key).each do |choice| %>
+
+        <% correct_blanks =
+             @correct_blanks_by_group_option.fetch(
+               [group_key, choice.option_key],
+               []
+             ) %>
+
+        <div class="preexam-option">
+
+          <span class="preexam-option-number">
+
+            <%= preexam_option_label(choice.option_key) %>
+
+          </span>
+
+          <div class="preexam-option-content">
+
+            <%= render_material_or_legacy(
+                  choice.content_blocks
+                ) do %>
+
+              <%= simple_format(choice.choice) %>
+
+            <% end %>
+
+            <% if correct_blanks.any? %>
+
+              <p class="preexam-correct">
+
+                空欄
+                <%= correct_blanks.map { |result|
+                      result[:label]
+                    }.join("・") %>
+                の正解
+
+              </p>
+
+            <% else %>
+
+              <p class="preexam-meta">
+                正解に該当する空欄なし
+              </p>
+
+            <% end %>
+
+            <% if choice.commentary_blocks.present? ||
+                  choice.commentary.present? %>
+
+              <%= render_material_or_legacy(
+                    choice.commentary_blocks
+                  ) do %>
+
+                <%= simple_format(choice.commentary) %>
+
+              <% end %>
+
+            <% end %>
+
+          </div>
+
+        </div>
+
+        <hr>
+
+      <% end %>
+
+    </section>
+
+  <% end %>
+
+</details>

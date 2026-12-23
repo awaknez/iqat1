@@ -151,6 +151,165 @@ class PreexamMaterialsControllerTest <
 
   end
 
+  test "correct submission displays explanations" do
+
+    post grade_preexam_material_path(@published),
+        params: {
+          responses: {
+            "A" => "1",
+            "B" => "0",
+            "C" => "3"
+          }
+        }
+
+    assert_response :success
+
+    assert_select "#preexam-explanation", count: 1
+
+    assert_select "#preexam-choice-explanations", count: 1
+
+    assert_includes response.body, "SECRET_ANSWER"
+
+    assert_includes response.body, "SECRET_COMMENTARY"
+
+  end
+
+
+  test "incorrect submission also displays explanations" do
+
+    post grade_preexam_material_path(@published),
+        params: {
+          responses: {
+            "A" => "0",
+            "B" => "1",
+            "C" => "1"
+          }
+        }
+
+    assert_response :success
+
+    assert_select "#preexam-result", text: /0.0%/
+
+    assert_select "#preexam-explanation", count: 1
+
+    assert_includes response.body, "SECRET_ANSWER"
+
+    assert_includes response.body, "SECRET_COMMENTARY"
+
+  end
+
+
+  test "invalid submission does not display explanations" do
+
+    post grade_preexam_material_path(@published),
+        params: {
+          responses: {
+            "A" => "1",
+            "B" => "0",
+            "C" => "2"
+          }
+        }
+
+    assert_response :unprocessable_entity
+
+    assert_select "#preexam-explanation", count: 0
+
+    assert_not_includes response.body, "SECRET_ANSWER"
+
+    assert_not_includes response.body, "SECRET_COMMENTARY"
+
+  end
+
+
+  test "structured explanation is displayed after grading" do
+
+    document = Materials::ExplanationDocument
+
+    principles = document::PRINCIPLE_TITLES.values.map do |title|
+
+      {
+        "type" => "section",
+        "title" => title,
+        "collapsible" => true,
+        "initially_open" => false,
+        "blocks" => [
+          {
+            "type" => "text",
+            "content" => "STRUCTURED_PRINCIPLE"
+          }
+        ]
+      }
+
+    end
+
+    @published.answer.update!(
+      content_blocks: {
+        "version" => 1,
+        "explanation_layout" => "four_principles",
+        "blocks" => [
+          {
+            "type" => "section",
+            "title" => document::SECTION_TITLES["section1"],
+            "collapsible" => false,
+            "blocks" => [
+              {
+                "type" => "text",
+                "content" => "STRUCTURED_POINT"
+              }
+            ]
+          },
+          {
+            "type" => "section",
+            "title" => document::SECTION_TITLES["section2"],
+            "collapsible" => true,
+            "initially_open" => false,
+            "blocks" => principles
+          },
+          {
+            "type" => "section",
+            "title" => document::SECTION_TITLES["section4"],
+            "collapsible" => true,
+            "initially_open" => false,
+            "blocks" => [
+              {
+                "type" => "text",
+                "content" => "STRUCTURED_SUMMARY"
+              }
+            ]
+          }
+        ]
+      }
+    )
+
+    get preexam_material_path(@published)
+
+    assert_response :success
+
+    assert_not_includes response.body, "STRUCTURED_POINT"
+    assert_not_includes response.body, "STRUCTURED_PRINCIPLE"
+    assert_not_includes response.body, "STRUCTURED_SUMMARY"
+
+    post grade_preexam_material_path(@published),
+        params: {
+          responses: {
+            "A" => "1",
+            "B" => "0",
+            "C" => "3"
+          }
+        }
+
+    assert_response :success
+
+    assert_select "#preexam-explanation", count: 1
+
+    assert_includes response.body, "STRUCTURED_POINT"
+    assert_includes response.body, "STRUCTURED_PRINCIPLE"
+    assert_includes response.body, "STRUCTURED_SUMMARY"
+
+    assert_select "#preexam-choice-explanations", count: 1
+
+  end
+
   private
 
   def create_material(code, published_at)

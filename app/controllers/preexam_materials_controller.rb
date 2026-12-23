@@ -55,6 +55,8 @@ class PreexamMaterialsController < ApplicationController
 
     @result = @grader.grade(@responses)
 
+    prepare_explanation
+
     render :result
 
   rescue Preexam::Grader::InvalidResponse => error
@@ -97,4 +99,36 @@ class PreexamMaterialsController < ApplicationController
 
   end
 
+  def prepare_explanation
+
+    @answer = @question.answer
+
+    @explanation_document =
+      Materials::ExplanationDocument.new(
+        @answer.content_blocks
+      )
+
+    @explanation_valid =
+      @explanation_document.valid?
+
+    unless @explanation_valid
+
+      Rails.logger.warn(
+        "Preexam explanation error: #{@question.id} " \
+        "#{@explanation_document.errors.inspect}"
+      )
+
+    end
+
+    @correct_blanks_by_group_option =
+      @result[:blank_results].group_by do |result|
+
+        [
+          result[:answer_group_key],
+          result[:correct_option_key]
+        ]
+
+      end
+
+  end
 end
