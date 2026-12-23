@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "material_series": "preexam_2027_basic",
+  "material_code": "PB01",
+  "material_title": "登録形式確認用サンプル（実教材ではありません）",
+  "material_difficulty": 1,
+  "question": {
+    "text": "登録形式確認用の仮問題",
+    "content_blocks": {
+      "version": 1,
+      "blocks": [
+        {
+          "type": "text",
+          "content": "変数Xに2、変数Yに3を代入し、変数ZにXとYの合計を代入する。空欄を埋めよう。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "lines": [
+            "X = {{blank:A}}",
+            "Y = {{blank:B}}",
+            "Z = {{blank:C}}"
+          ],
+          "blanks": [
+            {
+              "id": "A",
+              "label": "ア"
+            },
+            {
+              "id": "B",
+              "label": "イ"
+            },
+            {
+              "id": "C",
+              "label": "ウ"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "response_spec": {
+    "version": 1,
+    "blanks": [
+      {
+        "id": "A",
+        "label": "ア",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "B",
+        "label": "イ",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "C",
+        "label": "ウ",
+        "answer_group_key": "G02"
+      }
+    ]
+  },
+  "choices": [
+    {
+      "answer_group_key": "G01",
+      "option_key": "0",
+      "choice": "2",
+      "commentary": "空欄アでは正解。空欄イには3を代入する。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "1",
+      "choice": "3",
+      "commentary": "空欄イでは正解。空欄アには2を代入する。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "2",
+      "choice": "5",
+      "commentary": "2と3の合計であり、初期値ではない。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "0",
+      "choice": "X - Y",
+      "commentary": "差を求める式である。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "1",
+      "content_blocks": {
+        "version": 1,
+        "blocks": [
+          {
+            "type": "code",
+            "language": "pseudocode",
+            "lines": [
+              "X + Y"
+            ]
+          }
+        ]
+      },
+      "commentary_blocks": {
+        "version": 1,
+        "blocks": [
+          {
+            "type": "text",
+            "content": "加算演算子を使って合計を求める。"
+          }
+        ]
+      }
+    }
+  ],
+  "answer": {
+    "answer": "ア⓪、イ①、ウ①",
+    "correct_responses": {
+      "A": "0",
+      "B": "1",
+      "C": "1"
+    },
+    "content_blocks": {
+      "version": 1,
+      "explanation_layout": "four_principles",
+      "blocks": [
+        {
+          "type": "section",
+          "title": "SECTION1｜正解・重要ポイント",
+          "collapsible": false,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "ア⓪、イ①、ウ①。Zには5が代入される。"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION2｜4原則に基づく解説",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "section",
+              "title": "原則①：何を解決したいのかをつかむ",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "2と3を変数に保存し、合計を求める。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則②：「やろうとしていること」をコードから見つけよう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "XとYへの代入の後、ZにX + Yを代入する。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則③：図やトレース表を書こう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "Xは2、Yは3、Zは5となる。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則④：「具体例」を「一般的な処理」に置き換える",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "入力値が変化してもX + Yで合計を求められる。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION4｜この問題から学べること",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "変数への代入と加算を区別しよう。"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
