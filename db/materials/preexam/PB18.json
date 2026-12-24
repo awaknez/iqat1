@@ -1,0 +1,1412 @@
+{
+  "version": 1,
+  "material_series": "preexam_2027_basic",
+  "material_code": "PB18",
+  "material_title": "一度だけ登場する数値の抽出",
+  "material_difficulty": 4,
+  "question": {
+    "text": "一度だけ登場する数値の抽出",
+    "content_blocks": {
+      "version": 1,
+      "blocks": [
+        {
+          "type": "text",
+          "content": "ハルトさんは、配列に格納された数値のうち、一度だけ登場する数値を取り出し、それらの合計値を求めるプログラムを作成することにした。\nただし、同じ数値が二つ以上含まれている場合は、その数値をすべて合計の対象から除外する。\n例えば、次のような配列について考える。"
+        },
+        {
+          "type": "table",
+          "style": "array",
+          "caption": "配列Numbers",
+          "rows": [
+            [
+              3,
+              5,
+              3
+            ]
+          ],
+          "highlights": [
+            {
+              "row": 0,
+              "column": 1,
+              "variant": "focus"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "3は2個あるため、合計の対象から除外する。5は1個だけ存在する。"
+        },
+        {
+          "type": "table",
+          "style": "array",
+          "caption": "配列Unique_num",
+          "rows": [
+            [
+              5
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "合計値：5"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさんは、一度だけ登場する数値を取り出す方法について、先生に相談した。"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさん：ある数値が一度だけ登場しているかどうかを調べるには、どうすればよいでしょうか。"
+        },
+        {
+          "type": "text",
+          "content": "先生：まず、配列の先頭の要素である3について考えてみましょう。配列のすべての要素と3を比較すれば、3が何個含まれているのかを調べられますね。"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさん：なるほど。比較した結果、同じ値が見つかるたびに個数を1増やせばよいのですね。"
+        },
+        {
+          "type": "text",
+          "content": "先生：そうですね。そして、調べる対象を配列の次の要素に変更して、同じ処理を行えばよいでしょう。"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさん：では、すべての要素との比較が終了した時点で、同じ値が1個しかなければ、その値を別の配列に格納することにします。"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさんは、次の手順で処理を行うことにした。\n手順1：配列Numbersから、調べる対象となる数値を一つ取り出す。\n手順2：取り出した数値と、配列Numbersのすべての要素を順番に比較し、同じ値の個数を数える。\n手順3：同じ値の個数が1個であれば、その数値を配列Unique_numに追加する。\n手順4：配列Numbersのすべての要素について、手順1～3を繰り返す。\n手順5：配列Unique_numに格納された数値を合計し、表示する。"
+        },
+        {
+          "type": "text",
+          "content": "これらの手順をもとに、次のプログラムを作成した。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "# 配列を準備する",
+            "Numbers = [3, 5, 3]",
+            "# 一度だけ登場する数値を格納する配列",
+            "Unique_num = []",
+            "# 合計値を記録する変数",
+            "total = 0",
+            "# 一度だけ登場する数値を取り出す",
+            "i を 0 から 要素数(Numbers) - 1 まで 1 ずつ増やしながら繰り返す:",
+            "    count = 0",
+            "    storage = Numbers[i]",
+            "    {{blank:A}}:",
+            "        storage2 = Numbers[j]",
+            "        もし storage == storage2 ならば:",
+            "            count = count + 1",
+            "    もし count == 1 ならば:",
+            "        追加する(Unique_num, storage)",
+            "# 配列Unique_numの要素を合計する",
+            "x を 0 から 要素数(Unique_num) - 1 まで 1 ずつ増やしながら繰り返す:",
+            "    total = {{blank:B}} + Unique_num[x]",
+            "# 合計値を表示する",
+            "表示する(total)"
+          ],
+          "blanks": [
+            {
+              "id": "A",
+              "label": "ア"
+            },
+            {
+              "id": "B",
+              "label": "イ"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "追加する(配列, 値)は、指定した配列の末尾に値を追加する処理とする。"
+        },
+        {
+          "type": "text",
+          "content": "繰り返し処理の開始値が終了値より大きい場合、その繰り返し処理は一度も実行されないものとする。"
+        },
+        {
+          "type": "text",
+          "content": "空欄ア、イに入れるものとして最も適当なものを、それぞれの解答群から選べ。"
+        }
+      ]
+    }
+  },
+  "response_spec": {
+    "version": 1,
+    "blanks": [
+      {
+        "id": "A",
+        "label": "ア",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "B",
+        "label": "イ",
+        "answer_group_key": "G02"
+      }
+    ]
+  },
+  "choices": [
+    {
+      "answer_group_key": "G01",
+      "option_key": "0",
+      "choice": "j を 0 から 要素数(Unique_num) - 1 まで 1 ずつ増やしながら繰り返す",
+      "commentary": "内側の繰り返し回数がUnique_numの要素数によって決まっている。Unique_numは初期状態では空の配列であるため、比較処理が一度も行われない。countは0のままとなり、配列への追加も行われない。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "1",
+      "choice": "j を 0 から 要素数(Numbers) - 1 まで 1 ずつ増やしながら繰り返す",
+      "commentary": "Numbersのすべての要素と比較できる繰り返し処理である。空欄アの正解。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "2",
+      "choice": "もし Numbers に同じ要素がなければ",
+      "commentary": "すべての要素と順番に比較する繰り返し処理になっておらず、添字jを順番に変更することができない。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "3",
+      "choice": "もし 要素数(Unique_num) <= 1 ならば",
+      "commentary": "Unique_numの要素数を判定しているだけで、Numbersのすべての要素と比較する処理を行えない。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "0",
+      "choice": "Numbers[i]",
+      "commentary": "Numbers[i]はそれまでの合計値を表す変数ではない。また、合計する対象はUnique_numの要素である。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "1",
+      "choice": "storage",
+      "commentary": "storageは調べる対象となった数値を記録する変数であり、それまでの合計値を表す変数ではない。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "2",
+      "choice": "count",
+      "commentary": "countは同じ値の個数を記録する変数であり、合計値を記録する変数ではない。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "3",
+      "choice": "total",
+      "commentary": "totalはそれまでの合計値を記録する変数である。total = total + Unique_num[x]とすることで累積加算ができる。空欄イの正解。"
+    }
+  ],
+  "answer": {
+    "answer": "ア：①／イ：③ total",
+    "correct_responses": {
+      "A": "1",
+      "B": "3"
+    },
+    "content_blocks": {
+      "version": 1,
+      "explanation_layout": "four_principles",
+      "blocks": [
+        {
+          "type": "section",
+          "title": "SECTION1｜正解・重要ポイント",
+          "collapsible": false,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "ア：①／イ：③ total"
+            },
+            {
+              "type": "text",
+              "content": "二重ループでは、外側の繰り返し処理が1回行われるごとに、内側の繰り返し処理が最初から最後まで行われる。それぞれの繰り返し処理の役割を区別して考えよう。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "# 配列を準備する",
+                "Numbers = [3, 5, 3]",
+                "# 一度だけ登場する数値を格納する配列",
+                "Unique_num = []",
+                "# 合計値を記録する変数",
+                "total = 0",
+                "# 一度だけ登場する数値を取り出す",
+                "i を 0 から 要素数(Numbers) - 1 まで 1 ずつ増やしながら繰り返す:",
+                "    count = 0",
+                "    storage = Numbers[i]",
+                "    j を 0 から 要素数(Numbers) - 1 まで 1 ずつ増やしながら繰り返す:",
+                "        storage2 = Numbers[j]",
+                "        もし storage == storage2 ならば:",
+                "            count = count + 1",
+                "    もし count == 1 ならば:",
+                "        追加する(Unique_num, storage)",
+                "# 配列Unique_numの要素を合計する",
+                "x を 0 から 要素数(Unique_num) - 1 まで 1 ずつ増やしながら繰り返す:",
+                "    total = total + Unique_num[x]",
+                "# 合計値を表示する",
+                "表示する(total)"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "実行結果：5"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION2｜4原則に基づく解説",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "section",
+              "title": "原則①：何を解決したいのかをつかむ",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "今回のプログラムは、各数値が何個含まれているかを調べる処理、一度だけ登場する数値を取り出す処理、取り出した数値を合計する処理の三つに分けることができる。特に重要なのは、各数値が何個含まれているかを調べる処理である。今回の方法では、ある数値が一度だけ登場しているかどうかを判断するために、配列のすべての要素を調べる。"
+                },
+                {
+                  "type": "text",
+                  "content": "Numbers = [3, 5, 3] → 出現回数（2回、1回、2回）→ Unique_num = [5] → total = 5"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "caption": "処理の違い",
+                  "headers": [
+                    "処理",
+                    "取り出した配列",
+                    "合計"
+                  ],
+                  "rows": [
+                    [
+                      "重複を一つにまとめる",
+                      "[3, 5]",
+                      8
+                    ],
+                    [
+                      "一度だけ登場する値を取り出す",
+                      "[5]",
+                      5
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則②：「やろうとしていること」をコードから見つけよう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "問題文に示されている手順とコードを対応させて考えよう。外側の繰り返し処理では調べる対象となる数値を変更し、内側の繰り返し処理では配列Numbersのすべての要素と比較する。"
+                },
+                {
+                  "type": "code_link",
+                  "title": "問題文の処理とコードの対応",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "# 配列を準備する",
+                      "Numbers = [3, 5, 3]",
+                      "# 一度だけ登場する数値を格納する配列",
+                      "Unique_num = []",
+                      "# 合計値を記録する変数",
+                      "total = 0",
+                      "# 一度だけ登場する数値を取り出す",
+                      "i を 0 から 要素数(Numbers) - 1 まで 1 ずつ増やしながら繰り返す:",
+                      "    count = 0",
+                      "    storage = Numbers[i]",
+                      "    j を 0 から 要素数(Numbers) - 1 まで 1 ずつ増やしながら繰り返す:",
+                      "        storage2 = Numbers[j]",
+                      "        もし storage == storage2 ならば:",
+                      "            count = count + 1",
+                      "    もし count == 1 ならば:",
+                      "        追加する(Unique_num, storage)",
+                      "# 配列Unique_numの要素を合計する",
+                      "x を 0 から 要素数(Unique_num) - 1 まで 1 ずつ増やしながら繰り返す:",
+                      "    total = total + Unique_num[x]",
+                      "# 合計値を表示する",
+                      "表示する(total)"
+                    ]
+                  },
+                  "items": [
+                    {
+                      "id": "p1",
+                      "label": "調べる対象となる数値を一つ取り出す",
+                      "targets": [
+                        {
+                          "line": 8
+                        },
+                        {
+                          "line": 10
+                        }
+                      ],
+                      "explanation": "外側の繰り返し処理で調べる数値を変更し、storageに代入する。"
+                    },
+                    {
+                      "id": "p2",
+                      "label": "同じ値の個数を数える準備をする",
+                      "targets": [
+                        {
+                          "line": 9
+                        }
+                      ],
+                      "explanation": "調べる対象が変わるたびにcountを0に戻す。"
+                    },
+                    {
+                      "id": "p3",
+                      "label": "配列Numbersのすべての要素と比較する",
+                      "targets": [
+                        {
+                          "line": 11
+                        },
+                        {
+                          "line": 12
+                        },
+                        {
+                          "line": 13
+                        }
+                      ],
+                      "explanation": "内側の繰り返し処理で全要素との比較を行う。"
+                    },
+                    {
+                      "id": "p4",
+                      "label": "同じ値が見つかるたびに個数を1増やす",
+                      "targets": [
+                        {
+                          "line": 13
+                        },
+                        {
+                          "line": 14
+                        }
+                      ],
+                      "explanation": "一致した場合のみcountを1増やす。"
+                    },
+                    {
+                      "id": "p5",
+                      "label": "同じ値の個数が1個なら別の配列に追加する",
+                      "targets": [
+                        {
+                          "line": 15
+                        },
+                        {
+                          "line": 16
+                        }
+                      ],
+                      "explanation": "全要素との比較後、countが1ならUnique_numに追加する。"
+                    },
+                    {
+                      "id": "p6",
+                      "label": "すべての要素について同じ処理を繰り返す",
+                      "targets": [
+                        {
+                          "line": 8
+                        },
+                        {
+                          "line": 9
+                        },
+                        {
+                          "line": 10
+                        },
+                        {
+                          "line": 11
+                        },
+                        {
+                          "line": 12
+                        },
+                        {
+                          "line": 13
+                        },
+                        {
+                          "line": 14
+                        },
+                        {
+                          "line": 15
+                        },
+                        {
+                          "line": 16
+                        }
+                      ],
+                      "explanation": "配列Numbersの各要素について同じ処理を行う。"
+                    },
+                    {
+                      "id": "p7",
+                      "label": "取り出した数値を合計して表示する",
+                      "targets": [
+                        {
+                          "line": 18
+                        },
+                        {
+                          "line": 19
+                        },
+                        {
+                          "line": 21
+                        }
+                      ],
+                      "explanation": "Unique_numの要素を累積加算してtotalを表示する。"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "15～16行目が内側の繰り返し処理には含まれていないことにも注目しよう。まだ比較していない要素が残っている段階では、その数値が一度だけ登場しているのかどうかを判断できないからである。また、調べる対象が変わるたびに09行目でcountを0に戻す必要がある。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則③：図やトレース表を書こう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "まず、外側の繰り返し処理の変数iが0の場合を考えてみよう。調べる対象となる数値はNumbers[0]の3である。"
+                },
+                {
+                  "type": "text",
+                  "content": "i = 0、storage = 3を固定する。j = 0ではNumbers[0]の3と比較し、一致するためcount = 1となる。"
+                },
+                {
+                  "type": "text",
+                  "content": "i = 0、storage = 3を固定する。j = 1ではNumbers[1]の5と比較し、一致しないためcount = 1のままとなる。"
+                },
+                {
+                  "type": "text",
+                  "content": "i = 0、storage = 3を固定する。j = 2ではNumbers[2]の3と比較し、一致するためcount = 2となる。"
+                },
+                {
+                  "type": "text",
+                  "content": "すべての比較が終了した時点でcountは2となる。したがって、3はUnique_numに追加しない。次に、外側の繰り返し処理も含めたトレース表を確認しよう。"
+                },
+                {
+                  "type": "step_trace",
+                  "title": "二重ループの比較と抽出",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "# 配列を準備する",
+                      "Numbers = [3, 5, 3]",
+                      "# 一度だけ登場する数値を格納する配列",
+                      "Unique_num = []",
+                      "# 合計値を記録する変数",
+                      "total = 0",
+                      "# 一度だけ登場する数値を取り出す",
+                      "i を 0 から 要素数(Numbers) - 1 まで 1 ずつ増やしながら繰り返す:",
+                      "    count = 0",
+                      "    storage = Numbers[i]",
+                      "    j を 0 から 要素数(Numbers) - 1 まで 1 ずつ増やしながら繰り返す:",
+                      "        storage2 = Numbers[j]",
+                      "        もし storage == storage2 ならば:",
+                      "            count = count + 1",
+                      "    もし count == 1 ならば:",
+                      "        追加する(Unique_num, storage)",
+                      "# 配列Unique_numの要素を合計する",
+                      "x を 0 から 要素数(Unique_num) - 1 まで 1 ずつ増やしながら繰り返す:",
+                      "    total = total + Unique_num[x]",
+                      "# 合計値を表示する",
+                      "表示する(total)"
+                    ]
+                  },
+                  "variables": [
+                    {
+                      "id": "i",
+                      "label": "i"
+                    },
+                    {
+                      "id": "storage",
+                      "label": "storage"
+                    },
+                    {
+                      "id": "j",
+                      "label": "j"
+                    },
+                    {
+                      "id": "storage2",
+                      "label": "storage2"
+                    },
+                    {
+                      "id": "count",
+                      "label": "count"
+                    },
+                    {
+                      "id": "Unique_num",
+                      "label": "Unique_num"
+                    }
+                  ],
+                  "array": {
+                    "label": "Numbers",
+                    "values": [
+                      3,
+                      5,
+                      3
+                    ]
+                  },
+                  "display": {
+                    "variables": true,
+                    "arrows": false,
+                    "trace_table": true,
+                    "compact": true,
+                    "trace_initial": false
+                  },
+                  "steps": [
+                    {
+                      "label": "比較処理の実行前",
+                      "targets": [],
+                      "values": {
+                        "i": null,
+                        "storage": null,
+                        "j": null,
+                        "storage2": null,
+                        "count": null,
+                        "Unique_num": "[]"
+                      },
+                      "explanation": "Numbers = [3, 5, 3]、Unique_num = [] から比較処理を開始する。"
+                    },
+                    {
+                      "label": "i = 0、j = 0 の比較",
+                      "targets": [
+                        {
+                          "line": 8
+                        },
+                        {
+                          "line": 9
+                        },
+                        {
+                          "line": 10
+                        },
+                        {
+                          "line": 11
+                        },
+                        {
+                          "line": 12
+                        },
+                        {
+                          "line": 13
+                        },
+                        {
+                          "line": 14
+                        }
+                      ],
+                      "values": {
+                        "i": 0,
+                        "storage": 3,
+                        "j": 0,
+                        "storage2": 3,
+                        "count": 1,
+                        "Unique_num": "[]"
+                      },
+                      "array_focus": {
+                        "row": 0,
+                        "column": 0
+                      },
+                      "array_visited": [
+                        [
+                          0,
+                          0
+                        ]
+                      ],
+                      "explanation": "3と3を比較する。一致するため、countを1増やす。 count = 1。"
+                    },
+                    {
+                      "label": "i = 0、j = 1 の比較",
+                      "targets": [
+                        {
+                          "line": 11
+                        },
+                        {
+                          "line": 12
+                        },
+                        {
+                          "line": 13
+                        }
+                      ],
+                      "values": {
+                        "i": 0,
+                        "storage": 3,
+                        "j": 1,
+                        "storage2": 5,
+                        "count": 1,
+                        "Unique_num": "[]"
+                      },
+                      "array_focus": {
+                        "row": 0,
+                        "column": 1
+                      },
+                      "array_visited": [
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          0,
+                          1
+                        ]
+                      ],
+                      "explanation": "3と5を比較する。一致しないため、countは変化しない。 count = 1。"
+                    },
+                    {
+                      "label": "i = 0、j = 2 の比較",
+                      "targets": [
+                        {
+                          "line": 11
+                        },
+                        {
+                          "line": 12
+                        },
+                        {
+                          "line": 13
+                        },
+                        {
+                          "line": 14
+                        }
+                      ],
+                      "values": {
+                        "i": 0,
+                        "storage": 3,
+                        "j": 2,
+                        "storage2": 3,
+                        "count": 2,
+                        "Unique_num": "[]"
+                      },
+                      "array_focus": {
+                        "row": 0,
+                        "column": 2
+                      },
+                      "array_visited": [
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          0,
+                          1
+                        ],
+                        [
+                          0,
+                          2
+                        ]
+                      ],
+                      "explanation": "3と3を比較する。一致するため、countを1増やす。 count = 2。"
+                    },
+                    {
+                      "label": "i = 0 の比較終了",
+                      "targets": [
+                        {
+                          "line": 15
+                        }
+                      ],
+                      "values": {
+                        "i": 0,
+                        "storage": 3,
+                        "j": 2,
+                        "storage2": 3,
+                        "count": 2,
+                        "Unique_num": "[]"
+                      },
+                      "explanation": "count = 2。3はUnique_numに追加しない。"
+                    },
+                    {
+                      "label": "i = 1、j = 0 の比較",
+                      "targets": [
+                        {
+                          "line": 8
+                        },
+                        {
+                          "line": 9
+                        },
+                        {
+                          "line": 10
+                        },
+                        {
+                          "line": 11
+                        },
+                        {
+                          "line": 12
+                        },
+                        {
+                          "line": 13
+                        }
+                      ],
+                      "values": {
+                        "i": 1,
+                        "storage": 5,
+                        "j": 0,
+                        "storage2": 3,
+                        "count": 0,
+                        "Unique_num": "[]"
+                      },
+                      "array_focus": {
+                        "row": 0,
+                        "column": 0
+                      },
+                      "array_visited": [
+                        [
+                          0,
+                          0
+                        ]
+                      ],
+                      "explanation": "5と3を比較する。一致しないため、countは変化しない。 count = 0。"
+                    },
+                    {
+                      "label": "i = 1、j = 1 の比較",
+                      "targets": [
+                        {
+                          "line": 11
+                        },
+                        {
+                          "line": 12
+                        },
+                        {
+                          "line": 13
+                        },
+                        {
+                          "line": 14
+                        }
+                      ],
+                      "values": {
+                        "i": 1,
+                        "storage": 5,
+                        "j": 1,
+                        "storage2": 5,
+                        "count": 1,
+                        "Unique_num": "[]"
+                      },
+                      "array_focus": {
+                        "row": 0,
+                        "column": 1
+                      },
+                      "array_visited": [
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          0,
+                          1
+                        ]
+                      ],
+                      "explanation": "5と5を比較する。一致するため、countを1増やす。 count = 1。"
+                    },
+                    {
+                      "label": "i = 1、j = 2 の比較",
+                      "targets": [
+                        {
+                          "line": 11
+                        },
+                        {
+                          "line": 12
+                        },
+                        {
+                          "line": 13
+                        }
+                      ],
+                      "values": {
+                        "i": 1,
+                        "storage": 5,
+                        "j": 2,
+                        "storage2": 3,
+                        "count": 1,
+                        "Unique_num": "[]"
+                      },
+                      "array_focus": {
+                        "row": 0,
+                        "column": 2
+                      },
+                      "array_visited": [
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          0,
+                          1
+                        ],
+                        [
+                          0,
+                          2
+                        ]
+                      ],
+                      "explanation": "5と3を比較する。一致しないため、countは変化しない。 count = 1。"
+                    },
+                    {
+                      "label": "i = 1 の比較終了",
+                      "targets": [
+                        {
+                          "line": 15
+                        },
+                        {
+                          "line": 16
+                        }
+                      ],
+                      "values": {
+                        "i": 1,
+                        "storage": 5,
+                        "j": 2,
+                        "storage2": 3,
+                        "count": 1,
+                        "Unique_num": "[5]"
+                      },
+                      "explanation": "count = 1。5をUnique_numに追加する。"
+                    },
+                    {
+                      "label": "i = 2、j = 0 の比較",
+                      "targets": [
+                        {
+                          "line": 8
+                        },
+                        {
+                          "line": 9
+                        },
+                        {
+                          "line": 10
+                        },
+                        {
+                          "line": 11
+                        },
+                        {
+                          "line": 12
+                        },
+                        {
+                          "line": 13
+                        },
+                        {
+                          "line": 14
+                        }
+                      ],
+                      "values": {
+                        "i": 2,
+                        "storage": 3,
+                        "j": 0,
+                        "storage2": 3,
+                        "count": 1,
+                        "Unique_num": "[5]"
+                      },
+                      "array_focus": {
+                        "row": 0,
+                        "column": 0
+                      },
+                      "array_visited": [
+                        [
+                          0,
+                          0
+                        ]
+                      ],
+                      "explanation": "3と3を比較する。一致するため、countを1増やす。 count = 1。"
+                    },
+                    {
+                      "label": "i = 2、j = 1 の比較",
+                      "targets": [
+                        {
+                          "line": 11
+                        },
+                        {
+                          "line": 12
+                        },
+                        {
+                          "line": 13
+                        }
+                      ],
+                      "values": {
+                        "i": 2,
+                        "storage": 3,
+                        "j": 1,
+                        "storage2": 5,
+                        "count": 1,
+                        "Unique_num": "[5]"
+                      },
+                      "array_focus": {
+                        "row": 0,
+                        "column": 1
+                      },
+                      "array_visited": [
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          0,
+                          1
+                        ]
+                      ],
+                      "explanation": "3と5を比較する。一致しないため、countは変化しない。 count = 1。"
+                    },
+                    {
+                      "label": "i = 2、j = 2 の比較",
+                      "targets": [
+                        {
+                          "line": 11
+                        },
+                        {
+                          "line": 12
+                        },
+                        {
+                          "line": 13
+                        },
+                        {
+                          "line": 14
+                        }
+                      ],
+                      "values": {
+                        "i": 2,
+                        "storage": 3,
+                        "j": 2,
+                        "storage2": 3,
+                        "count": 2,
+                        "Unique_num": "[5]"
+                      },
+                      "array_focus": {
+                        "row": 0,
+                        "column": 2
+                      },
+                      "array_visited": [
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          0,
+                          1
+                        ],
+                        [
+                          0,
+                          2
+                        ]
+                      ],
+                      "explanation": "3と3を比較する。一致するため、countを1増やす。 count = 2。"
+                    },
+                    {
+                      "label": "i = 2 の比較終了",
+                      "targets": [
+                        {
+                          "line": 15
+                        }
+                      ],
+                      "values": {
+                        "i": 2,
+                        "storage": 3,
+                        "j": 2,
+                        "storage2": 3,
+                        "count": 2,
+                        "Unique_num": "[5]"
+                      },
+                      "explanation": "count = 2。3はUnique_numに追加しない。"
+                    }
+                  ]
+                },
+                {
+                  "type": "table",
+                  "style": "trace",
+                  "caption": "二重ループのトレース表",
+                  "headers": [
+                    "i",
+                    "storage",
+                    "j",
+                    "storage2",
+                    "一致",
+                    "count"
+                  ],
+                  "rows": [
+                    [
+                      "0",
+                      "3",
+                      "0",
+                      "3",
+                      "○",
+                      "1"
+                    ],
+                    [
+                      "0",
+                      "3",
+                      "1",
+                      "5",
+                      "×",
+                      "1"
+                    ],
+                    [
+                      "0",
+                      "3",
+                      "2",
+                      "3",
+                      "○",
+                      "2"
+                    ],
+                    [
+                      "1",
+                      "5",
+                      "0",
+                      "3",
+                      "×",
+                      "0"
+                    ],
+                    [
+                      "1",
+                      "5",
+                      "1",
+                      "5",
+                      "○",
+                      "1"
+                    ],
+                    [
+                      "1",
+                      "5",
+                      "2",
+                      "3",
+                      "×",
+                      "1"
+                    ],
+                    [
+                      "2",
+                      "3",
+                      "0",
+                      "3",
+                      "○",
+                      "1"
+                    ],
+                    [
+                      "2",
+                      "3",
+                      "1",
+                      "5",
+                      "×",
+                      "1"
+                    ],
+                    [
+                      "2",
+                      "3",
+                      "2",
+                      "3",
+                      "○",
+                      "2"
+                    ]
+                  ],
+                  "highlights": [
+                    {
+                      "column": 0,
+                      "variant": "reference"
+                    },
+                    {
+                      "column": 2,
+                      "variant": "focus"
+                    }
+                  ]
+                },
+                {
+                  "type": "table",
+                  "style": "trace",
+                  "caption": "判定結果表",
+                  "headers": [
+                    "i",
+                    "storage",
+                    "最終count",
+                    "追加の有無",
+                    "Unique_num"
+                  ],
+                  "rows": [
+                    [
+                      "0",
+                      "3",
+                      "2",
+                      "追加しない",
+                      "[]"
+                    ],
+                    [
+                      "1",
+                      "5",
+                      "1",
+                      "追加する",
+                      "[5]"
+                    ],
+                    [
+                      "2",
+                      "3",
+                      "2",
+                      "追加しない",
+                      "[5]"
+                    ]
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "外側の繰り返し処理が3回、内側の繰り返し処理が外側の1回につき3回行われる。したがって、比較処理は合計9回行われる。最後にUnique_numの要素を合計することで、total = 5となる。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則④：「具体例」を「一般的な処理」に置き換える",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "今回のプログラムから、二重ループの基本的な構造を取り出してみよう。外側の繰り返し処理で調べる対象を変更し、内側の繰り返し処理で比較する対象を変更している。iが1増えると、jは再び0から始まる。"
+                },
+                {
+                  "type": "code",
+                  "language": "pseudocode",
+                  "start_line": 1,
+                  "line_numbers": true,
+                  "indent_style": "scope",
+                  "indent_size": 4,
+                  "lines": [
+                    "i を 0 から n - 1 まで 1 ずつ増やしながら繰り返す:",
+                    "    j を 0 から n - 1 まで 1 ずつ増やしながら繰り返す:",
+                    "        【iとjを利用した処理】"
+                  ]
+                },
+                {
+                  "type": "table",
+                  "style": "combination",
+                  "caption": "二重ループの実行順序",
+                  "headers": [
+                    "i＼j",
+                    "0",
+                    "1",
+                    "2"
+                  ],
+                  "rows": [
+                    [
+                      "0",
+                      "1",
+                      "2",
+                      "3"
+                    ],
+                    [
+                      "1",
+                      "4",
+                      "5",
+                      "6"
+                    ],
+                    [
+                      "2",
+                      "7",
+                      "8",
+                      "9"
+                    ]
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "n × n = n²"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "caption": "配列の要素数と比較回数",
+                  "headers": [
+                    "配列の要素数",
+                    "比較回数"
+                  ],
+                  "rows": [
+                    [
+                      "1",
+                      "1"
+                    ],
+                    [
+                      "2",
+                      "4"
+                    ],
+                    [
+                      "3",
+                      "9"
+                    ],
+                    [
+                      "4",
+                      "16"
+                    ],
+                    [
+                      "5",
+                      "25"
+                    ],
+                    [
+                      "6",
+                      "36"
+                    ],
+                    [
+                      "7",
+                      "49"
+                    ],
+                    [
+                      "8",
+                      "64"
+                    ],
+                    [
+                      "9",
+                      "81"
+                    ],
+                    [
+                      "10",
+                      "100"
+                    ]
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "今回の構造では、外側と内側の繰り返し回数がともにn回なので、内側の比較処理の実行回数はnの2乗となる。配列の要素数が増えると比較回数は急激に増加する。繰り返し処理を読み解く際には、処理の内容だけでなく、何回実行されるのかにも注目してみよう。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION4｜この問題から学べること",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 3,
+              "content": "二重ループの役割を言葉にする"
+            },
+            {
+              "type": "text",
+              "content": "二重ループを見つけたら、それぞれの繰り返し処理の役割を言葉にしてみよう。二重ループの構造は同じでも、それぞれの繰り返し処理の役割は、プログラムの目的によって異なる。"
+            },
+            {
+              "type": "text",
+              "content": "二次元配列の処理：外側の繰り返し処理で行を変更し、内側の繰り返し処理で列を変更する。"
+            },
+            {
+              "type": "table",
+              "style": "array",
+              "caption": "3行3列の二次元配列（例）",
+              "rows": [
+                [
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  4,
+                  5,
+                  6
+                ],
+                [
+                  7,
+                  8,
+                  9
+                ]
+              ],
+              "highlights": [
+                {
+                  "row": 1,
+                  "variant": "reference"
+                },
+                {
+                  "row": 1,
+                  "column": 1,
+                  "variant": "focus"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": "組合せを調べる処理：外側の繰り返し処理で一方の対象を選び、内側の繰り返し処理でもう一方の対象を変更する。"
+            },
+            {
+              "type": "table",
+              "style": "combination",
+              "caption": "組合せの例",
+              "headers": [
+                "対象",
+                "1",
+                "2",
+                "3"
+              ],
+              "rows": [
+                [
+                  "A",
+                  "Aと1",
+                  "Aと2",
+                  "Aと3"
+                ],
+                [
+                  "B",
+                  "Bと1",
+                  "Bと2",
+                  "Bと3"
+                ],
+                [
+                  "C",
+                  "Cと1",
+                  "Cと2",
+                  "Cと3"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "content": "データの並べ替え（バブルソート）：外側の繰り返し処理で並べ替えの処理を繰り返し、内側の繰り返し処理で隣り合う要素を比較する。"
+            },
+            {
+              "type": "table",
+              "style": "array",
+              "caption": "入れ替え前",
+              "rows": [
+                [
+                  32,
+                  17,
+                  45
+                ]
+              ],
+              "highlights": [
+                {
+                  "row": 0,
+                  "column": 0,
+                  "variant": "focus"
+                },
+                {
+                  "row": 0,
+                  "column": 1,
+                  "variant": "focus"
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "style": "array",
+              "caption": "入れ替え後",
+              "rows": [
+                [
+                  17,
+                  32,
+                  45
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

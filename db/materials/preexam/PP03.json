@@ -1,0 +1,2277 @@
+{
+  "version": 1,
+  "material_series": "preexam_2027_practice",
+  "material_code": "PP03",
+  "material_title": "スマートホームの稼働データ分析",
+  "material_difficulty": 4,
+  "question": {
+    "text": "スマートホームの稼働データ分析",
+    "content_blocks": {
+      "version": 1,
+      "blocks": [
+        {
+          "type": "text",
+          "content": "ある家庭では、家電製品の稼働状況をインターネットを通じて確認できるスマートホームシステムを導入している。\nこのシステムでは、家電製品が稼働しているかどうかを記録し、そのデータを利用して消費電力量や電気料金を確認することができる。\n情報Ⅰの授業でプログラミングを学んだミサキさんは、このシステムで記録されたデータを利用して、家庭内の電力の使用状況を分析するプログラムを作成することにした。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": "問1｜家電製品の稼働状況を読み取る"
+        },
+        {
+          "type": "text",
+          "content": "今回、分析の対象とする家電製品は、表1に示す4種類である。"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "caption": "表1｜家電製品と消費電力",
+          "headers": [
+            "家電製品",
+            "消費電力(W)"
+          ],
+          "rows": [
+            [
+              "照明",
+              40
+            ],
+            [
+              "エアコン",
+              600
+            ],
+            [
+              "テレビ",
+              100
+            ],
+            [
+              "空気清浄機",
+              30
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "なお、今回の問題では、家電製品が稼働している間の消費電力は一定であり、稼働していない間の消費電力は0Wであるものとする。\nシステムでは、家電製品が稼働している状態を1、稼働していない状態を0として表現する。\n照明、エアコン、テレビ、空気清浄機の順に0または1を並べることで、4種類の家電製品の稼働状況を4ビットの情報として記録できる。"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "caption": "図1｜家電製品とビット列",
+          "headers": [
+            "家電製品",
+            "消費電力(W)",
+            "稼働状況"
+          ],
+          "rows": [
+            [
+              "照明",
+              40,
+              1
+            ],
+            [
+              "エアコン",
+              600,
+              0
+            ],
+            [
+              "テレビ",
+              100,
+              1
+            ],
+            [
+              "空気清浄機",
+              30,
+              0
+            ]
+          ],
+          "highlights": [
+            {
+              "row": 0,
+              "column": 2,
+              "variant": "focus"
+            },
+            {
+              "row": 2,
+              "column": 2,
+              "variant": "focus"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "例えば、図1のように照明とテレビが稼働している場合には、稼働状況は1010と表現される。\nこのとき、稼働している家電製品の消費電力の合計は140Wとなる。\nある時点における家電製品の稼働状況が1101であった。このとき、稼働している家電製品の数は{{blank:A}}台であり、消費電力の合計は{{blank:B}}Wである。\nまた、4種類の家電製品の稼働状況を表すビット列は、すべての家電製品が停止している場合も含めて、全部で{{blank:C}}種類存在する。",
+          "blanks": [
+            {
+              "id": "A",
+              "label": "ア"
+            },
+            {
+              "id": "B",
+              "label": "イ"
+            },
+            {
+              "id": "C",
+              "label": "ウ"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": "問2｜消費電力の合計を求める"
+        },
+        {
+          "type": "text",
+          "content": "ミサキさんは、家電製品の稼働状況から消費電力の合計を求めるプログラムを作成することにした。"
+        },
+        {
+          "type": "text",
+          "content": "ミサキ：家電製品が稼働しているかどうかを一つずつ調べれば、消費電力の合計を求められそうです。"
+        },
+        {
+          "type": "text",
+          "content": "先生：そうですね。家電製品の消費電力と稼働状況を、それぞれ配列に格納して考えてみましょう。"
+        },
+        {
+          "type": "text",
+          "content": "ミサキ：二つの配列の同じ位置に、同じ家電製品の情報が格納されるようにすればよいのですね。"
+        },
+        {
+          "type": "text",
+          "content": "そこで、家電製品の消費電力を配列Powerに、ある時点での稼働状況を配列Statusに格納することにした。"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "caption": "図2｜PowerとStatus",
+          "headers": [
+            "添字",
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "rows": [
+            [
+              "Power",
+              40,
+              600,
+              100,
+              30
+            ],
+            [
+              "Status",
+              1,
+              0,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "図3は、稼働状況を表す配列から消費電力の合計を求めるプログラムである。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "Power = [40, 600, 100, 30]",
+            "Status = [1, 0, 1, 0]",
+            "total = 0",
+            "i を 0 から {{blank:D}} まで 1 ずつ増やしながら繰り返す:",
+            "    もし {{blank:E}} ならば:",
+            "        total = total + {{blank:F}}",
+            "表示する(total)"
+          ],
+          "caption": "図3｜消費電力の合計",
+          "blanks": [
+            {
+              "id": "D",
+              "label": "エ"
+            },
+            {
+              "id": "E",
+              "label": "オ"
+            },
+            {
+              "id": "F",
+              "label": "カ"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "先生：稼働状況を表す配列には、0または1しか格納されていませんね。この特徴を利用すれば、条件分岐を使わずに同じ結果を求めることもできます。"
+        },
+        {
+          "type": "text",
+          "content": "ミサキ：なるほど。稼働していない家電製品の消費電力が0になるような計算を行えばよいのですね。"
+        },
+        {
+          "type": "text",
+          "content": "ミサキさんは、図3のプログラムについて先生と会話した後、(05)～(06)行目を次の1行に置き換えることにした。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 5,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "    total = total + {{blank:G}}"
+          ],
+          "caption": "変更後の05行目",
+          "blanks": [
+            {
+              "id": "G",
+              "label": "キ"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": "問3｜消費電力量を集計する"
+        },
+        {
+          "type": "text",
+          "content": "スマートホームシステムでは、30分ごとに家電製品の稼働状況を記録している。\n今回の分析では、各30分間において、記録された稼働状況が変化しないものとする。\n表2は、17時から21時までの4時間における家電製品の稼働状況をまとめたものである。"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "caption": "表2｜家電製品の稼働状況",
+          "headers": [
+            "時間帯",
+            "照明",
+            "エアコン",
+            "テレビ",
+            "空気清浄機"
+          ],
+          "rows": [
+            [
+              "17:00～17:30",
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              "17:30～18:00",
+              0,
+              1,
+              1,
+              1
+            ],
+            [
+              "18:00～18:30",
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              "18:30～19:00",
+              1,
+              1,
+              0,
+              1
+            ],
+            [
+              "19:00～19:30",
+              1,
+              0,
+              1,
+              1
+            ],
+            [
+              "19:30～20:00",
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              "20:00～20:30",
+              1,
+              1,
+              1,
+              0
+            ],
+            [
+              "20:30～21:00",
+              1,
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "caption": "図4｜家電製品ごとの稼働状況",
+          "headers": [
+            "家電製品",
+            "17:00",
+            "17:30",
+            "18:00",
+            "18:30",
+            "19:00",
+            "19:30",
+            "20:00",
+            "20:30"
+          ],
+          "rows": [
+            [
+              "照明",
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              "エアコン",
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              "テレビ",
+              0,
+              1,
+              1,
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            [
+              "空気清浄機",
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          ],
+          "highlights": [
+            {
+              "row": 0,
+              "column": 3,
+              "variant": "focus"
+            },
+            {
+              "row": 0,
+              "column": 4,
+              "variant": "focus"
+            },
+            {
+              "row": 0,
+              "column": 5,
+              "variant": "focus"
+            },
+            {
+              "row": 0,
+              "column": 6,
+              "variant": "focus"
+            },
+            {
+              "row": 0,
+              "column": 7,
+              "variant": "focus"
+            },
+            {
+              "row": 0,
+              "column": 8,
+              "variant": "focus"
+            },
+            {
+              "row": 1,
+              "column": 1,
+              "variant": "focus"
+            },
+            {
+              "row": 1,
+              "column": 2,
+              "variant": "focus"
+            },
+            {
+              "row": 1,
+              "column": 3,
+              "variant": "focus"
+            },
+            {
+              "row": 1,
+              "column": 4,
+              "variant": "focus"
+            },
+            {
+              "row": 1,
+              "column": 7,
+              "variant": "focus"
+            },
+            {
+              "row": 1,
+              "column": 8,
+              "variant": "focus"
+            },
+            {
+              "row": 2,
+              "column": 2,
+              "variant": "focus"
+            },
+            {
+              "row": 2,
+              "column": 3,
+              "variant": "focus"
+            },
+            {
+              "row": 2,
+              "column": 5,
+              "variant": "focus"
+            },
+            {
+              "row": 2,
+              "column": 6,
+              "variant": "focus"
+            },
+            {
+              "row": 2,
+              "column": 7,
+              "variant": "focus"
+            },
+            {
+              "row": 3,
+              "column": 1,
+              "variant": "focus"
+            },
+            {
+              "row": 3,
+              "column": 2,
+              "variant": "focus"
+            },
+            {
+              "row": 3,
+              "column": 3,
+              "variant": "focus"
+            },
+            {
+              "row": 3,
+              "column": 4,
+              "variant": "focus"
+            },
+            {
+              "row": 3,
+              "column": 5,
+              "variant": "focus"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "消費電力は、家電製品が電気を消費する速さを表したものであり、単位にはW（ワット）などが用いられる。\n一方、消費電力量は、一定の時間に消費した電気エネルギーの量を表したものであり、単位にはWh（ワット時）やkWh（キロワット時）などが用いられる。\n消費電力が一定である場合、消費電力量（Wh）= 消費電力（W）× 時間（h）で求められる。\nまた、1kWhは1000Whである。\n例えば、消費電力が600Wのエアコンを30分間稼働させた場合、消費電力量は600×0.5=300Whとなる。"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": "時間帯ごとの消費電力量を求める"
+        },
+        {
+          "type": "text",
+          "content": "ミサキさんは、表2の稼働状況を二次元配列Dataに格納した。\nData[t, i]は、時間帯の添字がt、家電製品の添字がiである稼働状況を表す。\n例えば、Data[0, 1]は17:00～17:30のエアコンの稼働状況を表し、その値は1である。\n図5は、二次元配列Dataを利用して、時間帯ごとの消費電力量と、4時間全体の消費電力量を求めるプログラムである。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "Power = [40, 600, 100, 30]",
+            "Data = [[0, 1, 0, 1], [0, 1, 1, 1], [1, 1, 1, 1], [1, 1, 0, 1], [1, 0, 1, 1], [1, 0, 1, 0], [1, 1, 1, 0], [1, 1, 0, 0]]",
+            "Energy = [0, 0, 0, 0, 0, 0, 0, 0]",
+            "total_energy = 0",
+            "t を 0 から 7 まで 1 ずつ増やしながら繰り返す:",
+            "    total_power = {{blank:H}}",
+            "    i を 0 から 3 まで 1 ずつ増やしながら繰り返す:",
+            "        total_power = total_power + Power[i] * {{blank:I}}",
+            "    Energy[t] = total_power * 0.5",
+            "    total_energy = total_energy + Energy[t]",
+            "表示する(total_energy)"
+          ],
+          "caption": "図5｜時間帯ごとの消費電力量",
+          "blanks": [
+            {
+              "id": "H",
+              "label": "ク"
+            },
+            {
+              "id": "I",
+              "label": "ケ"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "図5のプログラムを実行したところ、Energy[2]に格納される値は{{blank:J}}となった。",
+          "blanks": [
+            {
+              "id": "J",
+              "label": "コ"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": "家電製品ごとの消費電力量を求める"
+        },
+        {
+          "type": "text",
+          "content": "ミサキさんは、時間帯ごとの消費電力量だけでなく、家電製品ごとの消費電力量についても調べたいと考えた。\nそこで、図5のプログラムの実行後に、図6のプログラムを実行することにした。\n配列Device_energyには、照明、エアコン、テレビ、空気清浄機の順に、それぞれの消費電力量を格納する。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "Device_energy = [0, 0, 0, 0]",
+            "i を 0 から 3 まで 1 ずつ増やしながら繰り返す:",
+            "    t を 0 から 7 まで 1 ずつ増やしながら繰り返す:",
+            "        Device_energy[{{blank:K}}] = Device_energy[{{blank:K}}] + Power[i] * Data[t, i] * 0.5",
+            "表示する(Device_energy)"
+          ],
+          "caption": "図6｜家電製品ごとの消費電力量",
+          "blanks": [
+            {
+              "id": "K",
+              "label": "サ"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "図6のプログラムを実行したところ、エアコンの消費電力量は{{blank:L}}Whとなった。",
+          "blanks": [
+            {
+              "id": "L",
+              "label": "シ"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": "問4｜時間帯によって異なる電気料金を計算する"
+        },
+        {
+          "type": "text",
+          "content": "ミサキさんは、消費電力量のデータを利用して、電気料金についても分析したいと考えた。\n今回の電気料金は、表3のように時間帯によって異なるものとする。"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "caption": "表3｜時間帯別電気料金",
+          "headers": [
+            "時間帯",
+            "1kWh当たりの料金"
+          ],
+          "rows": [
+            [
+              "17:00～19:00",
+              "40円"
+            ],
+            [
+              "19:00～21:00",
+              "25円"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "なお、基本料金やその他の料金は考慮せず、消費電力量に応じた料金だけを計算するものとする。\nミサキさんは、図5で作成した配列Energyを利用して、4時間分の電気料金を求めることにした。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "cost = 0",
+            "t を 0 から 7 まで 1 ずつ増やしながら繰り返す:",
+            "    もし {{blank:M}} ならば:",
+            "        price = 40",
+            "    そうでなければ:",
+            "        price = 25",
+            "    cost = cost + {{blank:N}}",
+            "表示する(cost)"
+          ],
+          "caption": "図7｜電気料金",
+          "blanks": [
+            {
+              "id": "M",
+              "label": "ス"
+            },
+            {
+              "id": "N",
+              "label": "セ"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "さらに、ミサキさんは電気料金を抑える方法について考えた。\n17:30～18:00のテレビの稼働を停止し、その代わりに20:30～21:00にテレビを稼働させることにした。\nこの変更によって、4時間全体の消費電力量は変化しないが、電気料金は{{blank:O}}円減少する。",
+          "blanks": [
+            {
+              "id": "O",
+              "label": "ソ"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "各空欄に入れるものとして最も適当なものを、それぞれの解答群から選べ。"
+        }
+      ]
+    }
+  },
+  "response_spec": {
+    "version": 1,
+    "blanks": [
+      {
+        "id": "A",
+        "label": "ア",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "B",
+        "label": "イ",
+        "answer_group_key": "G02"
+      },
+      {
+        "id": "C",
+        "label": "ウ",
+        "answer_group_key": "G03"
+      },
+      {
+        "id": "D",
+        "label": "エ",
+        "answer_group_key": "G04"
+      },
+      {
+        "id": "E",
+        "label": "オ",
+        "answer_group_key": "G05"
+      },
+      {
+        "id": "F",
+        "label": "カ",
+        "answer_group_key": "G06"
+      },
+      {
+        "id": "G",
+        "label": "キ",
+        "answer_group_key": "G07"
+      },
+      {
+        "id": "H",
+        "label": "ク",
+        "answer_group_key": "G08"
+      },
+      {
+        "id": "I",
+        "label": "ケ",
+        "answer_group_key": "G09"
+      },
+      {
+        "id": "J",
+        "label": "コ",
+        "answer_group_key": "G10"
+      },
+      {
+        "id": "K",
+        "label": "サ",
+        "answer_group_key": "G11"
+      },
+      {
+        "id": "L",
+        "label": "シ",
+        "answer_group_key": "G12"
+      },
+      {
+        "id": "M",
+        "label": "ス",
+        "answer_group_key": "G13"
+      },
+      {
+        "id": "N",
+        "label": "セ",
+        "answer_group_key": "G14"
+      },
+      {
+        "id": "O",
+        "label": "ソ",
+        "answer_group_key": "G15"
+      }
+    ]
+  },
+  "choices": [
+    {
+      "answer_group_key": "G01",
+      "option_key": "0",
+      "choice": "1",
+      "commentary": "ビット列に含まれる1の個数と一致しない。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "1",
+      "choice": "2",
+      "commentary": "ビット列に含まれる1の個数と一致しない。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "2",
+      "choice": "3",
+      "commentary": "1101には1が3個含まれている。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "3",
+      "choice": "4",
+      "commentary": "停止しているテレビまで数えている。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "0",
+      "choice": "140",
+      "commentary": "照明とテレビが稼働している場合の消費電力である。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "1",
+      "choice": "630",
+      "commentary": "照明の消費電力が含まれていない。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "2",
+      "choice": "640",
+      "commentary": "空気清浄機の消費電力が含まれていない。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "3",
+      "choice": "670",
+      "commentary": "40+600+30=670となる。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "4",
+      "choice": "770",
+      "commentary": "すべての家電製品が稼働している場合の値である。"
+    },
+    {
+      "answer_group_key": "G03",
+      "option_key": "0",
+      "choice": "4",
+      "commentary": "家電製品の種類数であり、状態の組合せ数ではない。"
+    },
+    {
+      "answer_group_key": "G03",
+      "option_key": "1",
+      "choice": "8",
+      "commentary": "3ビットで表現できる組合せ数である。"
+    },
+    {
+      "answer_group_key": "G03",
+      "option_key": "2",
+      "choice": "12",
+      "commentary": "4ビットの状態の組合せ数と一致しない。"
+    },
+    {
+      "answer_group_key": "G03",
+      "option_key": "3",
+      "choice": "16",
+      "commentary": "2の4乗で16種類となる。"
+    },
+    {
+      "answer_group_key": "G03",
+      "option_key": "4",
+      "choice": "32",
+      "commentary": "5ビットで表現できる組合せ数である。"
+    },
+    {
+      "answer_group_key": "G04",
+      "option_key": "0",
+      "choice": "要素数(Power)",
+      "commentary": "存在しない添字4まで参照する。"
+    },
+    {
+      "answer_group_key": "G04",
+      "option_key": "1",
+      "choice": "要素数(Power) - 1",
+      "commentary": "添字0から3まで参照できる。"
+    },
+    {
+      "answer_group_key": "G04",
+      "option_key": "2",
+      "choice": "要素数(Power) - 2",
+      "commentary": "空気清浄機の処理が行われない。"
+    },
+    {
+      "answer_group_key": "G04",
+      "option_key": "3",
+      "choice": "要素数(Power) + 1",
+      "commentary": "存在しない添字4と5まで参照する。"
+    },
+    {
+      "answer_group_key": "G05",
+      "option_key": "0",
+      "choice": "Power[i] == 1",
+      "commentary": "消費電力が1Wかどうかを判定している。"
+    },
+    {
+      "answer_group_key": "G05",
+      "option_key": "1",
+      "choice": "Status[i] == 0",
+      "commentary": "停止している家電製品を選択している。"
+    },
+    {
+      "answer_group_key": "G05",
+      "option_key": "2",
+      "choice": "Status[i] == 1",
+      "commentary": "稼働している家電製品を選択している。"
+    },
+    {
+      "answer_group_key": "G05",
+      "option_key": "3",
+      "choice": "Power[i] == Status[i]",
+      "commentary": "異なる意味を持つ二つの値を比較している。"
+    },
+    {
+      "answer_group_key": "G06",
+      "option_key": "0",
+      "choice": "i",
+      "commentary": "家電製品の添字を加算している。"
+    },
+    {
+      "answer_group_key": "G06",
+      "option_key": "1",
+      "choice": "Status[i]",
+      "commentary": "稼働台数を数える処理になる。"
+    },
+    {
+      "answer_group_key": "G06",
+      "option_key": "2",
+      "choice": "Power[i]",
+      "commentary": "稼働している家電製品の消費電力を加算する。"
+    },
+    {
+      "answer_group_key": "G06",
+      "option_key": "3",
+      "choice": "Power[Status[i]]",
+      "commentary": "稼働状況を添字としてPowerを参照している。"
+    },
+    {
+      "answer_group_key": "G07",
+      "option_key": "0",
+      "choice": "Power[i] + Status[i]",
+      "commentary": "停止中でも消費電力が加算される。"
+    },
+    {
+      "answer_group_key": "G07",
+      "option_key": "1",
+      "choice": "Power[i] * Status[i]",
+      "commentary": "稼働中は消費電力、停止中は0を取得できる。"
+    },
+    {
+      "answer_group_key": "G07",
+      "option_key": "2",
+      "choice": "Power[i] - Status[i]",
+      "commentary": "停止中でも消費電力が加算される。"
+    },
+    {
+      "answer_group_key": "G07",
+      "option_key": "3",
+      "choice": "Power[i] * i",
+      "commentary": "稼働状況が計算に反映されていない。"
+    },
+    {
+      "answer_group_key": "G07",
+      "option_key": "4",
+      "choice": "Power[Status[i]]",
+      "commentary": "稼働状況を配列の添字として利用している。"
+    },
+    {
+      "answer_group_key": "G08",
+      "option_key": "0",
+      "choice": "0",
+      "commentary": "時間帯ごとに独立した集計を行うため0に戻す。"
+    },
+    {
+      "answer_group_key": "G08",
+      "option_key": "1",
+      "choice": "1",
+      "commentary": "各時間帯の消費電力が1W多くなる。"
+    },
+    {
+      "answer_group_key": "G08",
+      "option_key": "2",
+      "choice": "total_energy",
+      "commentary": "全体の消費電力量が混入する。"
+    },
+    {
+      "answer_group_key": "G08",
+      "option_key": "3",
+      "choice": "t + 1",
+      "commentary": "時間帯の添字に応じた不要な値が加算される。"
+    },
+    {
+      "answer_group_key": "G09",
+      "option_key": "0",
+      "choice": "Data[i, t]",
+      "commentary": "時間帯と家電製品の添字が逆である。"
+    },
+    {
+      "answer_group_key": "G09",
+      "option_key": "1",
+      "choice": "Data[t, i]",
+      "commentary": "時間帯tにおける家電製品iの稼働状況を参照する。"
+    },
+    {
+      "answer_group_key": "G09",
+      "option_key": "2",
+      "choice": "Data[t, t]",
+      "commentary": "二つの添字に時間帯の添字を使用している。"
+    },
+    {
+      "answer_group_key": "G09",
+      "option_key": "3",
+      "choice": "Data[i, i]",
+      "commentary": "二つの添字に家電製品の添字を使用している。"
+    },
+    {
+      "answer_group_key": "G09",
+      "option_key": "4",
+      "choice": "Power[t]",
+      "commentary": "稼働状況ではなく消費電力を参照している。"
+    },
+    {
+      "answer_group_key": "G10",
+      "option_key": "0",
+      "choice": "300",
+      "commentary": "すべての家電製品の消費電力量を集計できていない。"
+    },
+    {
+      "answer_group_key": "G10",
+      "option_key": "1",
+      "choice": "315",
+      "commentary": "17:00からの30分間の消費電力量である。"
+    },
+    {
+      "answer_group_key": "G10",
+      "option_key": "2",
+      "choice": "350",
+      "commentary": "18:00からの30分間の正しい集計結果ではない。"
+    },
+    {
+      "answer_group_key": "G10",
+      "option_key": "3",
+      "choice": "385",
+      "commentary": "770Wに0.5時間を掛けると385Whとなる。"
+    },
+    {
+      "answer_group_key": "G10",
+      "option_key": "4",
+      "choice": "770",
+      "commentary": "消費電力であり、消費電力量ではない。"
+    },
+    {
+      "answer_group_key": "G11",
+      "option_key": "0",
+      "choice": "t",
+      "commentary": "時間帯の添字を使用している。"
+    },
+    {
+      "answer_group_key": "G11",
+      "option_key": "1",
+      "choice": "i",
+      "commentary": "家電製品ごとの集計結果を保存するためiを使用する。"
+    },
+    {
+      "answer_group_key": "G11",
+      "option_key": "2",
+      "choice": "t + i",
+      "commentary": "家電製品の添字を正しく指定できない。"
+    },
+    {
+      "answer_group_key": "G11",
+      "option_key": "3",
+      "choice": "Data[t, i]",
+      "commentary": "稼働状況の0または1を添字として使用している。"
+    },
+    {
+      "answer_group_key": "G12",
+      "option_key": "0",
+      "choice": "600",
+      "commentary": "正しい消費電力量と一致しない。"
+    },
+    {
+      "answer_group_key": "G12",
+      "option_key": "1",
+      "choice": "1200",
+      "commentary": "稼働時間を正しく集計できていない。"
+    },
+    {
+      "answer_group_key": "G12",
+      "option_key": "2",
+      "choice": "1500",
+      "commentary": "稼働時間を正しく集計できていない。"
+    },
+    {
+      "answer_group_key": "G12",
+      "option_key": "3",
+      "choice": "1800",
+      "commentary": "600W×6区間×0.5時間=1800Whとなる。"
+    },
+    {
+      "answer_group_key": "G12",
+      "option_key": "4",
+      "choice": "2400",
+      "commentary": "4時間すべて稼働していた場合の値である。"
+    },
+    {
+      "answer_group_key": "G13",
+      "option_key": "0",
+      "choice": "t < 2",
+      "commentary": "18:00以降の一部が25円になる。"
+    },
+    {
+      "answer_group_key": "G13",
+      "option_key": "1",
+      "choice": "t <= 4",
+      "commentary": "19:00からの時間帯も40円になる。"
+    },
+    {
+      "answer_group_key": "G13",
+      "option_key": "2",
+      "choice": "t < 4",
+      "commentary": "添字0から3までを40円の時間帯として扱う。"
+    },
+    {
+      "answer_group_key": "G13",
+      "option_key": "3",
+      "choice": "t >= 4",
+      "commentary": "料金が適用される時間帯が逆になる。"
+    },
+    {
+      "answer_group_key": "G14",
+      "option_key": "0",
+      "choice": "Energy[t] * price",
+      "commentary": "WhからkWhへの変換が行われていない。"
+    },
+    {
+      "answer_group_key": "G14",
+      "option_key": "1",
+      "choice": "Energy[t] / 1000 * price",
+      "commentary": "kWhに変換してから料金単価を掛ける。"
+    },
+    {
+      "answer_group_key": "G14",
+      "option_key": "2",
+      "choice": "Energy[t] / 1000 + price",
+      "commentary": "消費電力量と料金単価を加算している。"
+    },
+    {
+      "answer_group_key": "G14",
+      "option_key": "3",
+      "choice": "Energy[t] * 1000 * price",
+      "commentary": "単位の変換方法が逆である。"
+    },
+    {
+      "answer_group_key": "G14",
+      "option_key": "4",
+      "choice": "total_energy / 1000 * price",
+      "commentary": "時間帯ごとの消費電力量ではなく全体の消費電力量を使用している。"
+    },
+    {
+      "answer_group_key": "G15",
+      "option_key": "0",
+      "choice": "0",
+      "commentary": "消費電力量は変化しないが料金単価の差によって電気料金は変化する。"
+    },
+    {
+      "answer_group_key": "G15",
+      "option_key": "1",
+      "choice": "0.5",
+      "commentary": "料金単価の差と消費電力量から求めた値と一致しない。"
+    },
+    {
+      "answer_group_key": "G15",
+      "option_key": "2",
+      "choice": "0.75",
+      "commentary": "100×0.5÷1000×(40-25)=0.75となる。"
+    },
+    {
+      "answer_group_key": "G15",
+      "option_key": "3",
+      "choice": "1.25",
+      "commentary": "変更後のテレビの30分間の電気料金である。"
+    },
+    {
+      "answer_group_key": "G15",
+      "option_key": "4",
+      "choice": "2",
+      "commentary": "変更前のテレビの30分間の電気料金である。"
+    }
+  ],
+  "answer": {
+    "answer": "ア②、イ③、ウ③、エ①、オ②、カ②、キ①、ク⓪、ケ①、コ③、サ①、シ③、ス②、セ①、ソ②",
+    "correct_responses": {
+      "A": "2",
+      "B": "3",
+      "C": "3",
+      "D": "1",
+      "E": "2",
+      "F": "2",
+      "G": "1",
+      "H": "0",
+      "I": "1",
+      "J": "3",
+      "K": "1",
+      "L": "3",
+      "M": "2",
+      "N": "1",
+      "O": "2"
+    },
+    "content_blocks": {
+      "version": 1,
+      "explanation_layout": "four_principles",
+      "blocks": [
+        {
+          "type": "section",
+          "title": "SECTION1｜正解・重要ポイント",
+          "collapsible": false,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "ア②、イ③、ウ③、エ①、オ②、カ②、キ①、ク⓪、ケ①、コ③、サ①、シ③、ス②、セ①、ソ②"
+            },
+            {
+              "type": "text",
+              "content": "0と1は状態を表すためにも利用できる。\n0または1を掛けることで条件分岐と同様の処理を実現できる場合がある。\n二次元配列では二つの添字がそれぞれ何を表しているかを理解する。\n集計対象によって繰り返し処理の構造や初期化位置が変わる。\n計算では単位にも注目する。"
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "content": "問1｜解説"
+            },
+            {
+              "type": "text",
+              "content": "1101には1が3個含まれている。照明、エアコン、空気清浄機が稼働しているため消費電力は40+600+30=670Wとなる。\n4種類の家電製品にはそれぞれ2種類の状態があるため、組合せは2の4乗で16種類となる。"
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "content": "問2｜完成コードと実行結果"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "Power = [40, 600, 100, 30]",
+                "Status = [1, 0, 1, 0]",
+                "total = 0",
+                "i を 0 から 要素数(Power) - 1 まで 1 ずつ増やしながら繰り返す:",
+                "    もし Status[i] == 1 ならば:",
+                "        total = total + Power[i]",
+                "表示する(total)"
+              ],
+              "caption": "図3｜完成コード"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "Power = [40, 600, 100, 30]",
+                "Status = [1, 0, 1, 0]",
+                "total = 0",
+                "i を 0 から 要素数(Power) - 1 まで 1 ずつ増やしながら繰り返す:",
+                "    total = total + Power[i] * Status[i]",
+                "表示する(total)"
+              ],
+              "caption": "問2｜条件分岐を使用しないコード"
+            },
+            {
+              "type": "text",
+              "content": "実行結果：140"
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "content": "問3｜完成コードと実行結果"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "Power = [40, 600, 100, 30]",
+                "Data = [[0, 1, 0, 1], [0, 1, 1, 1], [1, 1, 1, 1], [1, 1, 0, 1], [1, 0, 1, 1], [1, 0, 1, 0], [1, 1, 1, 0], [1, 1, 0, 0]]",
+                "Energy = [0, 0, 0, 0, 0, 0, 0, 0]",
+                "total_energy = 0",
+                "t を 0 から 7 まで 1 ずつ増やしながら繰り返す:",
+                "    total_power = 0",
+                "    i を 0 から 3 まで 1 ずつ増やしながら繰り返す:",
+                "        total_power = total_power + Power[i] * Data[t, i]",
+                "    Energy[t] = total_power * 0.5",
+                "    total_energy = total_energy + Energy[t]",
+                "表示する(total_energy)"
+              ],
+              "caption": "図5｜完成コード"
+            },
+            {
+              "type": "text",
+              "content": "Energy = [315, 365, 385, 335, 85, 70, 370, 320]\ntotal_energy = 2245"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "Device_energy = [0, 0, 0, 0]",
+                "i を 0 から 3 まで 1 ずつ増やしながら繰り返す:",
+                "    t を 0 から 7 まで 1 ずつ増やしながら繰り返す:",
+                "        Device_energy[i] = Device_energy[i] + Power[i] * Data[t, i] * 0.5",
+                "表示する(Device_energy)"
+              ],
+              "caption": "図6｜完成コード"
+            },
+            {
+              "type": "text",
+              "content": "Device_energy = [120, 1800, 250, 75]"
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "content": "問4｜完成コードと実行結果"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "cost = 0",
+                "t を 0 から 7 まで 1 ずつ増やしながら繰り返す:",
+                "    もし t < 4 ならば:",
+                "        price = 40",
+                "    そうでなければ:",
+                "        price = 25",
+                "    cost = cost + Energy[t] / 1000 * price",
+                "表示する(cost)"
+              ],
+              "caption": "図7｜完成コード"
+            },
+            {
+              "type": "text",
+              "content": "77.125円"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION2｜4原則に基づく解説",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "section",
+              "title": "原則①：何を解決したいのかをつかむ",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "今回の問題では、0と1で記録された家電製品の稼働状況を利用して、家庭内の電力の使用状況を分析することを目指している。\nしかし、0と1が並んでいるだけでは、どの程度の電力が使用されているのかは分からない。\n記録されたデータに消費電力や稼働時間、料金単価などの情報を組み合わせることで、目的に応じた情報を取得できる。\n何のためにデータを集め、どのような情報を得たいのか。その目的を理解してからプログラムを読み解こう。"
+                },
+                {
+                  "type": "text",
+                  "content": "1010 → 消費電力の情報を組み合わせる → 140W → 稼働時間0.5時間を掛ける → 70Wh → 使用状況の分析と電気料金の計算"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則②：「やろうとしていること」をコードから見つけよう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "今回の問題では0と1を家電製品の状態を表す情報として利用している。\n停止中は消費電力を加算せず、稼働中は消費電力を加算する。\n0を掛けると0になり、1を掛けると元の値になるという特徴を利用すれば、条件分岐を使用しなくても同じ集計結果を取得できる。\nただし、この方法が成立するのは稼働状況が0または1で表されているためである。"
+                },
+                {
+                  "type": "code_link",
+                  "title": "0・1を用いた集計処理",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "Power = [40, 600, 100, 30]",
+                      "Status = [1, 0, 1, 0]",
+                      "total = 0",
+                      "i を 0 から 要素数(Power) - 1 まで 1 ずつ増やしながら繰り返す:",
+                      "    total = total + Power[i] * Status[i]",
+                      "表示する(total)"
+                    ],
+                    "caption": "問2｜条件分岐を使用しないコード"
+                  },
+                  "items": [
+                    {
+                      "id": "p1",
+                      "label": "消費電力と稼働状況の配列を用意する",
+                      "targets": [
+                        {
+                          "line": 1
+                        },
+                        {
+                          "line": 2
+                        }
+                      ],
+                      "explanation": "同じ添字が同じ家電製品に対応する。"
+                    },
+                    {
+                      "id": "p2",
+                      "label": "集計結果を0に初期化する",
+                      "targets": [
+                        {
+                          "line": 3
+                        }
+                      ],
+                      "explanation": "集計を始める前にtotalを0にする。"
+                    },
+                    {
+                      "id": "p3",
+                      "label": "家電製品ごとの消費電力を加算する",
+                      "targets": [
+                        {
+                          "line": 4
+                        },
+                        {
+                          "line": 5
+                        }
+                      ],
+                      "explanation": "稼働中ならPower[i]、停止中なら0を加算する。"
+                    },
+                    {
+                      "id": "p4",
+                      "label": "結果を表示する",
+                      "targets": [
+                        {
+                          "line": 6
+                        }
+                      ],
+                      "explanation": "すべての家電製品について集計した後のtotalを表示する。"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "問3のプログラムでは、時間帯ごとに消費電力を計算し、それを消費電力量に変換している。それぞれの処理がコードのどの部分に対応しているのかを確認しよう。"
+                },
+                {
+                  "type": "code_link",
+                  "title": "時間帯ごとの消費電力量を求める処理",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "Power = [40, 600, 100, 30]",
+                      "Data = [[0, 1, 0, 1], [0, 1, 1, 1], [1, 1, 1, 1], [1, 1, 0, 1], [1, 0, 1, 1], [1, 0, 1, 0], [1, 1, 1, 0], [1, 1, 0, 0]]",
+                      "Energy = [0, 0, 0, 0, 0, 0, 0, 0]",
+                      "total_energy = 0",
+                      "t を 0 から 7 まで 1 ずつ増やしながら繰り返す:",
+                      "    total_power = 0",
+                      "    i を 0 から 3 まで 1 ずつ増やしながら繰り返す:",
+                      "        total_power = total_power + Power[i] * Data[t, i]",
+                      "    Energy[t] = total_power * 0.5",
+                      "    total_energy = total_energy + Energy[t]",
+                      "表示する(total_energy)"
+                    ],
+                    "caption": "図5｜完成コード"
+                  },
+                  "items": [
+                    {
+                      "id": "p1",
+                      "label": "家電製品の消費電力と稼働状況を用意する",
+                      "targets": [
+                        {
+                          "line": 1
+                        },
+                        {
+                          "line": 2
+                        }
+                      ],
+                      "explanation": "消費電力を一次元配列、稼働状況を二次元配列に格納する。"
+                    },
+                    {
+                      "id": "p2",
+                      "label": "集計結果を保存する場所を用意する",
+                      "targets": [
+                        {
+                          "line": 3
+                        },
+                        {
+                          "line": 4
+                        }
+                      ],
+                      "explanation": "時間帯別の消費電力量と全体の合計を保存する。"
+                    },
+                    {
+                      "id": "p3",
+                      "label": "時間帯を一つずつ変化させる",
+                      "targets": [
+                        {
+                          "line": 5
+                        }
+                      ],
+                      "explanation": "外側の繰り返し処理で8つの時間帯を順番に調べる。"
+                    },
+                    {
+                      "id": "p4",
+                      "label": "時間帯ごとの消費電力を0に戻す",
+                      "targets": [
+                        {
+                          "line": 6
+                        }
+                      ],
+                      "explanation": "前の時間帯の消費電力が残らないように初期化する。"
+                    },
+                    {
+                      "id": "p5",
+                      "label": "家電製品を一つずつ調べる",
+                      "targets": [
+                        {
+                          "line": 7
+                        },
+                        {
+                          "line": 8
+                        }
+                      ],
+                      "explanation": "内側の繰り返し処理で4種類の家電製品を調べ、消費電力を加算する。"
+                    },
+                    {
+                      "id": "p6",
+                      "label": "30分間の消費電力量を求める",
+                      "targets": [
+                        {
+                          "line": 9
+                        }
+                      ],
+                      "explanation": "消費電力に0.5時間を掛け、Energyの現在の時間帯に保存する。"
+                    },
+                    {
+                      "id": "p7",
+                      "label": "全時間帯の消費電力量を集計する",
+                      "targets": [
+                        {
+                          "line": 10
+                        }
+                      ],
+                      "explanation": "現在の時間帯の消費電力量を全体の合計に加算する。"
+                    },
+                    {
+                      "id": "p8",
+                      "label": "最終的な集計結果を表示する",
+                      "targets": [
+                        {
+                          "line": 11
+                        }
+                      ],
+                      "explanation": "すべての時間帯の処理が終了した後に結果を表示する。"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "total_powerは一つの時間帯の消費電力を集計する変数である。一方、total_energyは4時間全体の消費電力量を集計する変数である。\nそのためtotal_powerは時間帯が変わるたびに0に戻し、total_energyはプログラムの開始時にのみ0に初期化する。\n何を一つのまとまりとして集計するのかを考えることで、初期化する位置を判断できる。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則③：図やトレース表を書こう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "Data[t, i]のtは時間帯、iは家電製品を表す。\ntを変化させると縦方向に、iを変化させると横方向に参照する要素が移動する。\n二次元配列では、二つの添字が何を表しているかを理解することが重要である。"
+                },
+                {
+                  "type": "table",
+                  "style": "array",
+                  "caption": "二次元配列Data（行：時間帯t、列：家電製品i）",
+                  "rows": [
+                    [
+                      0,
+                      1,
+                      0,
+                      1
+                    ],
+                    [
+                      0,
+                      1,
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1,
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1,
+                      0,
+                      1
+                    ],
+                    [
+                      1,
+                      0,
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      0,
+                      1,
+                      0
+                    ],
+                    [
+                      1,
+                      1,
+                      1,
+                      0
+                    ],
+                    [
+                      1,
+                      1,
+                      0,
+                      0
+                    ]
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "時間帯別に集計する場合には、一つの時間帯についてすべての家電製品を調べる。\n家電製品別に集計する場合には、一つの家電製品についてすべての時間帯を調べる。\n今回の二つのプログラムでは外側と内側の繰り返し処理を入れ替えることで、それぞれの集計を実現している。"
+                },
+                {
+                  "type": "table",
+                  "style": "trace",
+                  "caption": "t=2の場合の消費電力の集計",
+                  "headers": [
+                    "i",
+                    "Power[i]",
+                    "Data[2,i]",
+                    "加算する値",
+                    "total_power"
+                  ],
+                  "rows": [
+                    [
+                      "初期値",
+                      "―",
+                      "―",
+                      "―",
+                      0
+                    ],
+                    [
+                      0,
+                      40,
+                      1,
+                      40,
+                      40
+                    ],
+                    [
+                      1,
+                      600,
+                      1,
+                      600,
+                      640
+                    ],
+                    [
+                      2,
+                      100,
+                      1,
+                      100,
+                      740
+                    ],
+                    [
+                      3,
+                      30,
+                      1,
+                      30,
+                      770
+                    ]
+                  ],
+                  "highlights": [
+                    {
+                      "row": 4,
+                      "column": 4,
+                      "variant": "correct"
+                    }
+                  ]
+                },
+                {
+                  "type": "step_trace",
+                  "title": "t=2の消費電力を順に集計する",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "Power = [40, 600, 100, 30]",
+                      "Data = [[0, 1, 0, 1], [0, 1, 1, 1], [1, 1, 1, 1], [1, 1, 0, 1], [1, 0, 1, 1], [1, 0, 1, 0], [1, 1, 1, 0], [1, 1, 0, 0]]",
+                      "Energy = [0, 0, 0, 0, 0, 0, 0, 0]",
+                      "total_energy = 0",
+                      "t を 0 から 7 まで 1 ずつ増やしながら繰り返す:",
+                      "    total_power = 0",
+                      "    i を 0 から 3 まで 1 ずつ増やしながら繰り返す:",
+                      "        total_power = total_power + Power[i] * Data[t, i]",
+                      "    Energy[t] = total_power * 0.5",
+                      "    total_energy = total_energy + Energy[t]",
+                      "表示する(total_energy)"
+                    ],
+                    "caption": "図5｜完成コード"
+                  },
+                  "variables": [
+                    {
+                      "id": "t",
+                      "label": "t"
+                    },
+                    {
+                      "id": "i",
+                      "label": "i"
+                    },
+                    {
+                      "id": "total_power",
+                      "label": "total_power"
+                    }
+                  ],
+                  "array": {
+                    "label": "Data",
+                    "rows": [
+                      [
+                        0,
+                        1,
+                        0,
+                        1
+                      ],
+                      [
+                        0,
+                        1,
+                        1,
+                        1
+                      ],
+                      [
+                        1,
+                        1,
+                        1,
+                        1
+                      ],
+                      [
+                        1,
+                        1,
+                        0,
+                        1
+                      ],
+                      [
+                        1,
+                        0,
+                        1,
+                        1
+                      ],
+                      [
+                        1,
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        1,
+                        1,
+                        1,
+                        0
+                      ],
+                      [
+                        1,
+                        1,
+                        0,
+                        0
+                      ]
+                    ]
+                  },
+                  "display": {
+                    "variables": true,
+                    "arrows": false,
+                    "trace_table": true,
+                    "compact": true,
+                    "trace_initial": false
+                  },
+                  "steps": [
+                    {
+                      "label": "t = 2 の集計前",
+                      "values": {
+                        "t": 2,
+                        "i": null,
+                        "total_power": 0
+                      },
+                      "targets": [],
+                      "explanation": "18:00～18:30の集計を始める。total_power = 0。"
+                    },
+                    {
+                      "label": "i = 0：照明",
+                      "values": {
+                        "t": 2,
+                        "i": 0,
+                        "total_power": 40
+                      },
+                      "targets": [
+                        {
+                          "line": 7
+                        },
+                        {
+                          "line": 8
+                        }
+                      ],
+                      "array_focus": {
+                        "row": 2,
+                        "column": 0
+                      },
+                      "array_visited": [
+                        [
+                          2,
+                          0
+                        ]
+                      ],
+                      "writes": [
+                        "i",
+                        "total_power"
+                      ],
+                      "explanation": "Power[0] × Data[2, 0] = 40W を加算する。total_power = 40W。"
+                    },
+                    {
+                      "label": "i = 1：エアコン",
+                      "values": {
+                        "t": 2,
+                        "i": 1,
+                        "total_power": 640
+                      },
+                      "targets": [
+                        {
+                          "line": 7
+                        },
+                        {
+                          "line": 8
+                        }
+                      ],
+                      "array_focus": {
+                        "row": 2,
+                        "column": 1
+                      },
+                      "array_visited": [
+                        [
+                          2,
+                          0
+                        ],
+                        [
+                          2,
+                          1
+                        ]
+                      ],
+                      "writes": [
+                        "i",
+                        "total_power"
+                      ],
+                      "explanation": "Power[1] × Data[2, 1] = 600W を加算する。total_power = 640W。"
+                    },
+                    {
+                      "label": "i = 2：テレビ",
+                      "values": {
+                        "t": 2,
+                        "i": 2,
+                        "total_power": 740
+                      },
+                      "targets": [
+                        {
+                          "line": 7
+                        },
+                        {
+                          "line": 8
+                        }
+                      ],
+                      "array_focus": {
+                        "row": 2,
+                        "column": 2
+                      },
+                      "array_visited": [
+                        [
+                          2,
+                          0
+                        ],
+                        [
+                          2,
+                          1
+                        ],
+                        [
+                          2,
+                          2
+                        ]
+                      ],
+                      "writes": [
+                        "i",
+                        "total_power"
+                      ],
+                      "explanation": "Power[2] × Data[2, 2] = 100W を加算する。total_power = 740W。"
+                    },
+                    {
+                      "label": "i = 3：空気清浄機",
+                      "values": {
+                        "t": 2,
+                        "i": 3,
+                        "total_power": 770
+                      },
+                      "targets": [
+                        {
+                          "line": 7
+                        },
+                        {
+                          "line": 8
+                        }
+                      ],
+                      "array_focus": {
+                        "row": 2,
+                        "column": 3
+                      },
+                      "array_visited": [
+                        [
+                          2,
+                          0
+                        ],
+                        [
+                          2,
+                          1
+                        ],
+                        [
+                          2,
+                          2
+                        ],
+                        [
+                          2,
+                          3
+                        ]
+                      ],
+                      "writes": [
+                        "i",
+                        "total_power"
+                      ],
+                      "explanation": "Power[3] × Data[2, 3] = 30W を加算する。total_power = 770W。"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "18:00からの30分間では、すべての家電製品が稼働している。内側の繰り返し処理が終了するとtotal_powerは770となる。その後、770×0.5=385を計算し、Energy[2]に格納する。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "caption": "時間帯別集計結果",
+                  "headers": [
+                    "時間帯",
+                    "消費電力(W)",
+                    "消費電力量(Wh)"
+                  ],
+                  "rows": [
+                    [
+                      "17:00",
+                      630,
+                      315
+                    ],
+                    [
+                      "17:30",
+                      730,
+                      365
+                    ],
+                    [
+                      "18:00",
+                      770,
+                      385
+                    ],
+                    [
+                      "18:30",
+                      670,
+                      335
+                    ],
+                    [
+                      "19:00",
+                      170,
+                      85
+                    ],
+                    [
+                      "19:30",
+                      140,
+                      70
+                    ],
+                    [
+                      "20:00",
+                      740,
+                      370
+                    ],
+                    [
+                      "20:30",
+                      640,
+                      320
+                    ],
+                    [
+                      "合計",
+                      "―",
+                      2245
+                    ]
+                  ],
+                  "highlights": [
+                    {
+                      "row": 2,
+                      "column": 2,
+                      "variant": "focus"
+                    },
+                    {
+                      "row": 5,
+                      "column": 2,
+                      "variant": "reference"
+                    }
+                  ]
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "caption": "家電製品別消費電力量",
+                  "headers": [
+                    "家電製品",
+                    "消費電力量(Wh)",
+                    "構成比(%)"
+                  ],
+                  "rows": [
+                    [
+                      "照明",
+                      120,
+                      "5.3"
+                    ],
+                    [
+                      "エアコン",
+                      1800,
+                      "80.2"
+                    ],
+                    [
+                      "テレビ",
+                      250,
+                      "11.1"
+                    ],
+                    [
+                      "空気清浄機",
+                      75,
+                      "3.3"
+                    ]
+                  ],
+                  "highlights": [
+                    {
+                      "row": 1,
+                      "variant": "focus"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "18:00からの30分間の消費電力量が最も多く、19:30からの30分間の消費電力量が最も少ない。\nエアコンの消費電力量は1800Whであり、全体の約80.2%を占めている。\n集計結果をグラフで表現することで、データの特徴を把握しやすくなる。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則④：「具体例」を「一般的な処理」に置き換える",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "稼働状況が1010の場合、消費電力は40×1+600×0+100×1+30×0で求められる。\nこれをPower[0]×Status[0]からPower[3]×Status[3]までの計算に置き換える。\n同じ形式の計算が4回繰り返されているため、変化する添字を変数iに置き換えることで一般化できる。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "caption": "図2｜PowerとStatus",
+                  "headers": [
+                    "添字",
+                    "0",
+                    "1",
+                    "2",
+                    "3"
+                  ],
+                  "rows": [
+                    [
+                      "Power",
+                      40,
+                      600,
+                      100,
+                      30
+                    ],
+                    [
+                      "Status",
+                      1,
+                      0,
+                      1,
+                      0
+                    ]
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "Power[0] * Status[0] から Power[3] * Status[3] までを、Power[i] * Status[i] と一般化できる。"
+                },
+                {
+                  "type": "text",
+                  "content": "一つの時間帯について集計する場合には家電製品の添字iだけを変化させればよい。\n複数の時間帯について同じ処理を行う場合には、時間帯の添字tも変化させる必要がある。\n二重ループは、一つのまとまった処理を対象を変えながら繰り返すものとして考えるとよい。"
+                },
+                {
+                  "type": "table",
+                  "style": "array",
+                  "caption": "8行4列の二次元配列Data",
+                  "rows": [
+                    [
+                      0,
+                      1,
+                      0,
+                      1
+                    ],
+                    [
+                      0,
+                      1,
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1,
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1,
+                      0,
+                      1
+                    ],
+                    [
+                      1,
+                      0,
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      0,
+                      1,
+                      0
+                    ],
+                    [
+                      1,
+                      1,
+                      1,
+                      0
+                    ],
+                    [
+                      1,
+                      1,
+                      0,
+                      0
+                    ]
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "17:00～19:00は添字0～3、19:00～21:00は添字4～7に対応する。そのためt < 4という条件で料金単価を区別できる。\nEnergyにはWh単位の消費電力量が格納されているため、1000で割ってkWhに変換してから料金単価を掛ける。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "caption": "時間帯と料金単価",
+                  "headers": [
+                    "添字t",
+                    "料金単価（円/kWh）"
+                  ],
+                  "rows": [
+                    [
+                      "0～3",
+                      40
+                    ],
+                    [
+                      "4～7",
+                      25
+                    ]
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "315Wh → 1000で割る → 0.315kWh → 40を掛ける → 12.6円"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION4｜この問題から学べること",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "0と1を利用した処理は、アンケート、出席管理、試験の採点、商品の注文、設備管理などにも利用できる。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "Point = [5, 10, 5, 15, 10]",
+                "Correct = [1, 0, 1, 1, 0]",
+                "score = 0",
+                "i を 0 から 要素数(Point) - 1 まで 1 ずつ増やしながら繰り返す:",
+                "    score = score + Point[i] * Correct[i]"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "実行結果：25点"
+            },
+            {
+              "type": "text",
+              "content": "二次元配列の集計方向を変える処理は、生徒別と教科別の得点集計、店舗別と商品別の売上集計、日付別と費目別の支出集計などにも利用できる。"
+            },
+            {
+              "type": "text",
+              "content": "時間帯別と家電製品別の集計では、どちらもDataのすべての要素を参照している。そのため、一度の二重ループで両方の集計を行うこともできる。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "Energy = [0, 0, 0, 0, 0, 0, 0, 0]",
+                "Device_energy = [0, 0, 0, 0]",
+                "t を 0 から 7 まで 1 ずつ増やしながら繰り返す:",
+                "    i を 0 から 3 まで 1 ずつ増やしながら繰り返す:",
+                "        energy = Power[i] * Data[t, i] * 0.5",
+                "        Energy[t] = Energy[t] + energy",
+                "        Device_energy[i] = Device_energy[i] + energy"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "t = 2、i = 1 の場合、600 × 1 × 0.5 = 300Wh。Energy[2]とDevice_energy[1]の両方に300Whを加算する。"
+            },
+            {
+              "type": "table",
+              "style": "standard",
+              "caption": "配列の参照回数",
+              "headers": [
+                "集計方法",
+                "Dataの参照回数"
+              ],
+              "rows": [
+                [
+                  "別々に集計",
+                  64
+                ],
+                [
+                  "同時に集計",
+                  32
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "content": "別々に集計するとDataの要素の参照回数は64回となる。同時に集計すると32回となる。\nただし、プログラム全体の処理時間が必ず半分になるという意味ではない。"
+            },
+            {
+              "type": "text",
+              "content": "消費電力量そのものを減らす方法だけでなく、料金単価の低い時間帯に電力を使用する方法でも電気料金を抑えられる場合がある。プログラミングによるデータ分析は、このような問題解決にも利用できる。"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
