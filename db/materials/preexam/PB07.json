@@ -1,0 +1,649 @@
+{
+  "version": 1,
+  "material_series": "preexam_2027_basic",
+  "material_code": "PB07",
+  "material_title": "変数に代入された値の入れ替え",
+  "material_difficulty": 2,
+  "question": {
+    "text": "変数に代入された値の入れ替え",
+    "content_blocks": {
+      "version": 1,
+      "blocks": [
+        {
+          "type": "text",
+          "content": "ハルトさんは、外部から入力された2つの数値を、大きい順に並べて表示するプログラムを作成することにした。\n1回目に入力された数値を変数num1に、2回目に入力された数値を変数num2に代入する。\n例えば、17、32の順に入力された場合は、32、17の順に表示する。\nハルトさんは、プログラムの作成方法について先生に相談した。"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさん：最初に入力された数値の方が小さい場合は、2つの変数に代入されている値を入れ替えればよいですね。"
+        },
+        {
+          "type": "text",
+          "content": "先生：そうですね。ただし、一方の変数にもう一方の変数の値を直接代入すると、もともと代入されていた値が失われてしまいます。"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさん：では、上書きされる前の値を一時的に保存しておくために、もう一つ変数を用意すればよいのですね。"
+        },
+        {
+          "type": "text",
+          "content": "先生：その方法で考えてみましょう。値の入れ替えが必要な場合だけ入れ替えを行い、条件分岐が終了した後に結果を表示するようにしましょう。"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさんは、値を一時的に保存するための変数xを用意し、次のプログラムを作成した。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "# 外部から2つの数値を入力する",
+            "num1 = 【外部からの入力】",
+            "num2 = 【外部からの入力】",
+            "# 一時保存用の変数",
+            "x = 0",
+            "表示する(\"***【大小比較プログラム】***\")",
+            "もし num1 < num2 ならば:",
+            "    x = {{blank:A}}",
+            "    num1 = {{blank:B}}",
+            "    num2 = {{blank:C}}",
+            "表示する(\"大きい順に\", {{blank:D}}, \", \", {{blank:E}}, \"です。\")"
+          ],
+          "blanks": [
+            {
+              "id": "A",
+              "label": "ア"
+            },
+            {
+              "id": "B",
+              "label": "イ"
+            },
+            {
+              "id": "C",
+              "label": "ウ"
+            },
+            {
+              "id": "D",
+              "label": "エ"
+            },
+            {
+              "id": "E",
+              "label": "オ"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "実行結果\n17、32の順に入力した場合\n***【大小比較プログラム】***\n大きい順に32, 17です。"
+        },
+        {
+          "type": "text",
+          "content": "空欄ア～オに入れるものとして最も適当なものを、次の解答群からそれぞれ選べ。"
+        }
+      ]
+    }
+  },
+  "response_spec": {
+    "version": 1,
+    "blanks": [
+      {
+        "id": "A",
+        "label": "ア",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "B",
+        "label": "イ",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "C",
+        "label": "ウ",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "D",
+        "label": "エ",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "E",
+        "label": "オ",
+        "answer_group_key": "G01"
+      }
+    ]
+  },
+  "choices": [
+    {
+      "answer_group_key": "G01",
+      "option_key": "0",
+      "choice": "x",
+      "commentary": "一時保存していた値を取り出す。ウの正解。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "1",
+      "choice": "num1",
+      "commentary": "最初に入力された値を保存する。また、入れ替え後は先に表示する変数となる。ア・エの正解。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "2",
+      "choice": "num2",
+      "commentary": "入れ替えの際にnum1へ代入する値。また、入れ替え後は後に表示する変数となる。イ・オの正解。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "3",
+      "choice": "num1 + 1",
+      "commentary": "値を1増加させてしまう。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "4",
+      "choice": "num2 + 1",
+      "commentary": "値を1増加させてしまう。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "5",
+      "choice": "num1 + num2",
+      "commentary": "2つの値の合計となり、入れ替えには使用できない。"
+    }
+  ],
+  "answer": {
+    "answer": "ア：①／イ：②／ウ：⓪／エ：①／オ：②",
+    "correct_responses": {
+      "A": "1",
+      "B": "2",
+      "C": "0",
+      "D": "1",
+      "E": "2"
+    },
+    "content_blocks": {
+      "version": 1,
+      "blocks": [
+        {
+          "type": "section",
+          "title": "SECTION1｜正解・重要ポイント",
+          "collapsible": false,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "ア：①／イ：②／ウ：⓪／エ：①／オ：②"
+            },
+            {
+              "type": "text",
+              "content": "2つの変数の値を入れ替える際は、上書きによって失われる値を別の変数に一時保存する。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "# 外部から2つの数値を入力する",
+                "num1 = 【外部からの入力】",
+                "num2 = 【外部からの入力】",
+                "# 一時保存用の変数",
+                "x = 0",
+                "表示する(\"***【大小比較プログラム】***\")",
+                "もし num1 < num2 ならば:",
+                "    x = num1",
+                "    num1 = num2",
+                "    num2 = x",
+                "表示する(\"大きい順に\", num1, \", \", num2, \"です。\")"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION2｜4原則に基づく解説",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "section",
+              "title": "原則①：何を解決したいのかをつかむ",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "入力された2つの数値を、大きい順に表示したい。条件分岐が終了した時点で、num1 >= num2 という関係が成立していればよい。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "caption": "条件判定表",
+                  "headers": [
+                    "入力時の状態",
+                    "必要な処理"
+                  ],
+                  "rows": [
+                    [
+                      "num1の方が大きい",
+                      "入れ替えない"
+                    ],
+                    [
+                      "num2の方が大きい",
+                      "入れ替える"
+                    ],
+                    [
+                      "2つの値が等しい",
+                      "入れ替えない"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則②：「やろうとしていること」をコードから見つけよう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "問題文の会話には、プログラムを読み解くための手掛かりが含まれている。特に注目したいのは08～10行目である。変数xを利用して値を一時保存するという会話文の内容が、3行の代入処理に対応している。"
+                },
+                {
+                  "type": "code_link",
+                  "title": "会話文とコードの対応",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "# 外部から2つの数値を入力する",
+                      "num1 = 【外部からの入力】",
+                      "num2 = 【外部からの入力】",
+                      "# 一時保存用の変数",
+                      "x = 0",
+                      "表示する(\"***【大小比較プログラム】***\")",
+                      "もし num1 < num2 ならば:",
+                      "    x = num1",
+                      "    num1 = num2",
+                      "    num2 = x",
+                      "表示する(\"大きい順に\", num1, \", \", num2, \"です。\")"
+                    ]
+                  },
+                  "items": [
+                    {
+                      "id": "input",
+                      "label": "2つの数値を入力する",
+                      "targets": [
+                        {
+                          "line": 2
+                        },
+                        {
+                          "line": 3
+                        }
+                      ],
+                      "explanation": "入力された数値をnum1、num2に代入する。"
+                    },
+                    {
+                      "id": "prepare_temp",
+                      "label": "一時的に保存するための変数を用意する",
+                      "targets": [
+                        {
+                          "line": 5
+                        }
+                      ],
+                      "explanation": "一時保存用の変数xを用意する。"
+                    },
+                    {
+                      "id": "condition",
+                      "label": "最初に入力された数値の方が小さい場合",
+                      "targets": [
+                        {
+                          "line": 7
+                        }
+                      ],
+                      "explanation": "num1 < num2 の場合だけ入れ替えを行う。"
+                    },
+                    {
+                      "id": "save_temp",
+                      "label": "上書きされる前の値を一時的に保存する",
+                      "targets": [
+                        {
+                          "line": 8
+                        }
+                      ],
+                      "explanation": "num1の値が失われる前にxへ保存する。"
+                    },
+                    {
+                      "id": "swap",
+                      "label": "2つの変数の値を入れ替える",
+                      "targets": [
+                        {
+                          "line": 9
+                        },
+                        {
+                          "line": 10
+                        }
+                      ],
+                      "explanation": "num2の値をnum1に代入し、保存しておいた値をnum2に代入する。"
+                    },
+                    {
+                      "id": "display",
+                      "label": "条件分岐が終了した後に結果を表示する",
+                      "targets": [
+                        {
+                          "line": 11
+                        }
+                      ],
+                      "explanation": "条件分岐の外側でnum1、num2の順に表示する。"
+                    }
+                  ],
+                  "initial_item": "save_temp"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則③：図やトレース表を書こう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "17、32の順に入力した場合を考えてみよう。まず、一時保存用の変数を使用しない場合はどうなるだろうか。最初の代入処理で17という値が失われてしまうため、正しく入れ替えることができない。"
+                },
+                {
+                  "type": "code",
+                  "language": "pseudocode",
+                  "start_line": 1,
+                  "line_numbers": false,
+                  "indent_style": "scope",
+                  "indent_size": 4,
+                  "lines": [
+                    "num1 = num2",
+                    "num2 = num1"
+                  ]
+                },
+                {
+                  "type": "table",
+                  "style": "trace",
+                  "caption": "誤った入れ替えのトレース表",
+                  "headers": [
+                    "実行した処理",
+                    "num1",
+                    "num2"
+                  ],
+                  "rows": [
+                    [
+                      "実行前",
+                      "17",
+                      "32"
+                    ],
+                    [
+                      "num1 = num2",
+                      "32",
+                      "32"
+                    ],
+                    [
+                      "num2 = num1",
+                      "32",
+                      "32"
+                    ]
+                  ]
+                },
+                {
+                  "type": "step_trace",
+                  "title": "2つの変数の値を入れ替えよう",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 8,
+                    "line_numbers": true,
+                    "lines": [
+                      "x = num1",
+                      "num1 = num2",
+                      "num2 = x"
+                    ]
+                  },
+                  "variables": [
+                    {
+                      "id": "num1",
+                      "label": "num1"
+                    },
+                    {
+                      "id": "num2",
+                      "label": "num2"
+                    },
+                    {
+                      "id": "x",
+                      "label": "x"
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "label": "実行前",
+                      "targets": [],
+                      "values": {
+                        "num1": 17,
+                        "num2": 32,
+                        "x": 0
+                      },
+                      "explanation": "入れ替え処理を実行する前の状態です。num1には17、num2には32が代入されています。一時保存用の変数xには0が代入されています。"
+                    },
+                    {
+                      "label": "一時保存",
+                      "targets": [
+                        {
+                          "line": 8,
+                          "text": "num1"
+                        }
+                      ],
+                      "values": {
+                        "num1": 17,
+                        "num2": 32,
+                        "x": 17
+                      },
+                      "writes": [
+                        "x"
+                      ],
+                      "arrows": [
+                        {
+                          "from": "num1",
+                          "to": "x"
+                        }
+                      ],
+                      "explanation": "num1の値17をxに一時保存します。num1の値はまだ変化していません。"
+                    },
+                    {
+                      "label": "上書き",
+                      "targets": [
+                        {
+                          "line": 9,
+                          "text": "num1"
+                        }
+                      ],
+                      "values": {
+                        "num1": 32,
+                        "num2": 32,
+                        "x": 17
+                      },
+                      "writes": [
+                        "num1"
+                      ],
+                      "arrows": [
+                        {
+                          "from": "num2",
+                          "to": "num1"
+                        }
+                      ],
+                      "explanation": "num2の値32をnum1に代入します。num1の元の値17はxに保存されているため、失われていません。"
+                    },
+                    {
+                      "label": "入れ替え完了",
+                      "targets": [
+                        {
+                          "line": 10
+                        }
+                      ],
+                      "values": {
+                        "num1": 32,
+                        "num2": 17,
+                        "x": 17
+                      },
+                      "writes": [
+                        "num2"
+                      ],
+                      "arrows": [
+                        {
+                          "from": "x",
+                          "to": "num2"
+                        }
+                      ],
+                      "explanation": "xに一時保存していた17をnum2に代入します。これでnum1とnum2の値が入れ替わりました。"
+                    }
+                  ],
+                  "display": {
+                    "variables": true,
+                    "arrows": true,
+                    "trace_table": true
+                  }
+                },
+                {
+                  "type": "table",
+                  "style": "trace",
+                  "caption": "正しい入れ替えのトレース表",
+                  "headers": [
+                    "実行した処理",
+                    "num1",
+                    "num2",
+                    "x"
+                  ],
+                  "rows": [
+                    [
+                      "実行前",
+                      "17",
+                      "32",
+                      "0"
+                    ],
+                    [
+                      "x = num1",
+                      "17",
+                      "32",
+                      "17"
+                    ],
+                    [
+                      "num1 = num2",
+                      "32",
+                      "32",
+                      "17"
+                    ],
+                    [
+                      "num2 = x",
+                      "32",
+                      "17",
+                      "17"
+                    ]
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "代入処理では、値が移動するのではなく、右辺の値が左辺の変数にコピーされる。この点を理解しておくことも重要である。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則④：「具体例」を「一般的な処理」に置き換える",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "2つの変数a、bの値を入れ替える処理は、一時保存用の変数tempを利用して一般化できる。数値だけでなく、文字列などの値を入れ替える場合にも利用できる。"
+                },
+                {
+                  "type": "code",
+                  "language": "pseudocode",
+                  "start_line": 1,
+                  "line_numbers": true,
+                  "indent_style": "scope",
+                  "indent_size": 4,
+                  "lines": [
+                    "temp = a",
+                    "a = b",
+                    "b = temp"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION4｜この問題から学べること",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "値の入れ替えは、並べ替えのアルゴリズムで頻繁に使用される。例えば、配列の隣り合う2つの要素を入れ替える場合も、同じ方法を利用できる。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "temp = Data[i]",
+                "Data[i] = Data[i + 1]",
+                "Data[i + 1] = temp"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "i = 1 の場合、Data[1]とData[2]を入れ替える。"
+            },
+            {
+              "type": "table",
+              "style": "array",
+              "caption": "入れ替え前の配列Data",
+              "rows": [
+                [
+                  12,
+                  32,
+                  17,
+                  45
+                ]
+              ]
+            },
+            {
+              "type": "table",
+              "style": "array",
+              "caption": "入れ替え後の配列Data",
+              "rows": [
+                [
+                  12,
+                  17,
+                  32,
+                  45
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "explanation_layout": "four_principles"
+    }
+  }
+}

@@ -1,90 +1,106 @@
-<details id="preexam-choice-explanations">
+<div class="material-content">
 
-  <summary>
-    <strong>SECTION3｜選択肢ごとの解説</strong>
-  </summary>
+  <details id="preexam-choice-explanations"
+           class="material-section material-section--collapsible">
 
-  <% @groups.each do |group_key, blanks| %>
+    <summary class="material-section-summary">
 
-    <section class="preexam-panel">
+      <span class="material-section-title">
+        SECTION3｜選択肢ごとの解説
+      </span>
 
-      <h3 class="preexam-subheading">
+      <span class="material-section-toggle"
+            aria-hidden="true"></span>
 
-        空欄
-        <%= blanks.map { |blank| blank["label"] }.join("・") %>
-        の解答群
+    </summary>
 
-      </h3>
+    <div class="material-section-body">
 
-      <% @choices_by_group.fetch(group_key).each do |choice| %>
+      <% @groups.each do |group_key, blanks| %>
 
-        <% correct_blanks =
-             @correct_blanks_by_group_option.fetch(
-               [group_key, choice.option_key],
-               []
-             ) %>
+        <section class="preexam-panel">
 
-        <div class="preexam-option">
+          <h3 class="preexam-subheading">
 
-          <span class="preexam-option-number">
+            空欄
+            <%= blanks.map { |blank| blank["label"] }.join("・") %>
+            の解答群
 
-            <%= preexam_option_label(choice.option_key) %>
+          </h3>
 
-          </span>
+          <% @choices_by_group.fetch(group_key).each do |choice| %>
 
-          <div class="preexam-option-content">
+            <% correct_blanks =
+                 @correct_blanks_by_group_option.fetch(
+                   [group_key, choice.option_key],
+                   []
+                 ) %>
 
-            <%= render_material_or_legacy(
-                  choice.content_blocks
-                ) do %>
+            <div class="preexam-option">
 
-              <%= simple_format(choice.choice) %>
+              <span class="preexam-option-number">
 
-            <% end %>
+                <%= preexam_option_label(choice.option_key) %>
 
-            <% if correct_blanks.any? %>
+              </span>
 
-              <p class="preexam-correct">
+              <div class="preexam-option-content">
 
-                空欄
-                <%= correct_blanks.map { |result|
-                      result[:label]
-                    }.join("・") %>
-                の正解
+                <%= render_material_or_legacy(
+                      choice.content_blocks
+                    ) do %>
 
-              </p>
+                  <%= simple_format(choice.choice) %>
 
-            <% else %>
+                <% end %>
 
-              <p class="preexam-meta">
-                正解に該当する空欄なし
-              </p>
+                <% if correct_blanks.any? %>
 
-            <% end %>
+                  <p class="preexam-correct">
 
-            <% if choice.commentary_blocks.present? ||
-                  choice.commentary.present? %>
+                    空欄
+                    <%= correct_blanks.map { |result|
+                          result[:label]
+                        }.join("・") %>
+                    の正解
 
-              <%= render_material_or_legacy(
-                    choice.commentary_blocks
-                  ) do %>
+                  </p>
 
-                <%= simple_format(choice.commentary) %>
+                <% else %>
 
-              <% end %>
+                  <p class="preexam-meta">
+                    正解に該当する空欄なし
+                  </p>
 
-            <% end %>
+                <% end %>
 
-          </div>
+                <% if choice.commentary_blocks.present? ||
+                      choice.commentary.present? %>
 
-        </div>
+                  <%= render_material_or_legacy(
+                        choice.commentary_blocks
+                      ) do %>
 
-        <hr>
+                    <%= simple_format(choice.commentary) %>
+
+                  <% end %>
+
+                <% end %>
+
+              </div>
+
+            </div>
+
+            <hr>
+
+          <% end %>
+
+        </section>
 
       <% end %>
 
-    </section>
+    </div>
 
-  <% end %>
+  </details>
 
-</details>
+</div>
