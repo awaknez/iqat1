@@ -155,7 +155,7 @@ module PreexamProductionImport
         sort = ->(row) { [row[0], row[1].to_i] }
         equal!(choices.map { |c| CHOICE_KEYS.map { |k| c.public_send(k) } }.sort_by(&sort),
                data.fetch("choices").map { |c| CHOICE_KEYS.map { |k| c[k] } }.sort_by(&sort), "Choices")
-        check!(choices.all? { |choice| choice.is_answer == false }, "Legacy is_answer")
+               check!(choices.all? { |choice| choice.is_answer == 0 }, "Legacy is_answer")
         answers = Answer.where(question_id: question.id).to_a
         equal!(answers.size, 1, "Answer count")
         answer = answers.first

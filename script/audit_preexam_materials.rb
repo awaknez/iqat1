@@ -66,8 +66,8 @@ module PreexamReleaseAudit
     expected_choices = data.fetch("choices").map { |c| CHOICE_KEYS.map { |k| c[k] } }
     sorter = ->(row) { [row[0], row[1].to_i] }
     equal!(actual_choices.sort_by(&sorter), expected_choices.sort_by(&sorter), "choices")
-    check!(db_choices.all? { |c| c.is_answer == false }, "choice legacy is_answer")
-
+    check!(db_choices.all? { |c| c.is_answer == 0 }, "choice legacy is_answer")
+    
     answers = Answer.where(question_id: question.id).to_a
     equal!(answers.size, 1, "answer count")
     answer = answers.first
