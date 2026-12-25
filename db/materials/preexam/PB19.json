@@ -1,0 +1,781 @@
+{
+  "version": 1,
+  "material_series": "preexam_2027_basic",
+  "material_code": "PB19",
+  "material_title": "FizzBuzz",
+  "material_difficulty": 3,
+  "question": {
+    "text": "FizzBuzz",
+    "hint": "15は3の倍数でもあり、5の倍数でもある。「そうでなくもし」を使った条件分岐では、どの条件が最初に成立するかを考えよう。",
+    "content_blocks": {
+      "version": 1,
+      "blocks": [
+        {
+          "type": "text",
+          "content": "ハルトさんは、FizzBuzzというプログラミング問題を知り、自分でもプログラムを作成することにした。\nFizzBuzzとは、1から100までの整数を順番に表示する中で、特定の数値については、数値の代わりに文字列を表示するものである。\n表示する内容は、次の表のとおりである。"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "headers": [
+            "数値の条件",
+            "表示する内容"
+          ],
+          "rows": [
+            [
+              "3と5の両方の倍数",
+              "FizzBuzz"
+            ],
+            [
+              "3の倍数だが、5の倍数ではない",
+              "Fizz"
+            ],
+            [
+              "5の倍数だが、3の倍数ではない",
+              "Buzz"
+            ],
+            [
+              "いずれの倍数でもない",
+              "数値そのもの"
+            ]
+          ],
+          "caption": "数値の条件と表示内容"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさん：3の倍数であるかどうかを判定し、次に5の倍数であるかどうかを判定すればよいでしょうか。\n先生：例えば、15という数値について考えてみましょう。15はどの条件を満たしていますか。\nハルトさん：15は3の倍数でもあり、5の倍数でもありますね。\n先生：そうですね。複数の条件を満たす数値が存在する場合は、条件を判定する順序にも注意する必要があります。"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさんは、3と5の両方の倍数であるかどうかを最初に判定し、その後、3の倍数、5の倍数の順に判定することにした。\nこれらの処理を繰り返し、1から100までの整数について、対応する内容を表示する。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "number = 1",
+            "number <= 100 の間繰り返す:",
+            "    もし {{blank:A}} ならば:",
+            "        表示する({{blank:B}})",
+            "    そうでなくもし {{blank:C}} ならば:",
+            "        表示する({{blank:D}})",
+            "    そうでなくもし {{blank:E}} ならば:",
+            "        表示する({{blank:F}})",
+            "    そうでなければ:",
+            "        表示する(number)",
+            "    number = number + 1"
+          ],
+          "blanks": [
+            {
+              "id": "A",
+              "label": "ア",
+              "size": "medium"
+            },
+            {
+              "id": "B",
+              "label": "イ",
+              "size": "medium"
+            },
+            {
+              "id": "C",
+              "label": "ウ",
+              "size": "medium"
+            },
+            {
+              "id": "D",
+              "label": "エ",
+              "size": "medium"
+            },
+            {
+              "id": "E",
+              "label": "オ",
+              "size": "medium"
+            },
+            {
+              "id": "F",
+              "label": "カ",
+              "size": "medium"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "headers": [
+            "整数",
+            "表示内容"
+          ],
+          "rows": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "2",
+              "2"
+            ],
+            [
+              "3",
+              "Fizz"
+            ],
+            [
+              "4",
+              "4"
+            ],
+            [
+              "5",
+              "Buzz"
+            ],
+            [
+              "…",
+              "…"
+            ],
+            [
+              "11",
+              "11"
+            ],
+            [
+              "12",
+              "Fizz"
+            ],
+            [
+              "13",
+              "13"
+            ],
+            [
+              "14",
+              "14"
+            ],
+            [
+              "15",
+              "FizzBuzz"
+            ],
+            [
+              "…",
+              "…"
+            ],
+            [
+              "96",
+              "Fizz"
+            ],
+            [
+              "97",
+              "97"
+            ],
+            [
+              "98",
+              "98"
+            ],
+            [
+              "99",
+              "Fizz"
+            ],
+            [
+              "100",
+              "Buzz"
+            ]
+          ],
+          "caption": "実行結果の例"
+        },
+        {
+          "type": "text",
+          "content": "空欄ア～カに入れるものとして最も適当なものを、次の解答群からそれぞれ選べ。"
+        }
+      ]
+    }
+  },
+  "response_spec": {
+    "version": 1,
+    "blanks": [
+      {
+        "id": "A",
+        "label": "ア",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "B",
+        "label": "イ",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "C",
+        "label": "ウ",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "D",
+        "label": "エ",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "E",
+        "label": "オ",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "F",
+        "label": "カ",
+        "answer_group_key": "G01"
+      }
+    ]
+  },
+  "choices": [
+    {
+      "answer_group_key": "G01",
+      "option_key": "0",
+      "choice": "number % 3 == 0",
+      "commentary": "3で割った余りが0かどうかを判定する。ウの正解。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "1",
+      "choice": "number % 5 == 0",
+      "commentary": "5で割った余りが0かどうかを判定する。オの正解。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "2",
+      "choice": "number % 15 == 0",
+      "commentary": "15で割った余りが0かどうかを判定する。アの正解。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "3",
+      "choice": "number ÷ 3 == 0",
+      "commentary": "3で割った整数除算の商が0かどうかを判定している。倍数の判定には適さない。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "4",
+      "choice": "number ÷ 5 == 0",
+      "commentary": "5で割った整数除算の商が0かどうかを判定している。倍数の判定には適さない。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "5",
+      "choice": "number ÷ 15 == 0",
+      "commentary": "15で割った整数除算の商が0かどうかを判定している。倍数の判定には適さない。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "6",
+      "choice": "\"Fizz\"",
+      "commentary": "3の倍数に対応する文字列。エの正解。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "7",
+      "choice": "\"Buzz\"",
+      "commentary": "5の倍数に対応する文字列。カの正解。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "8",
+      "choice": "\"FizzBuzz\"",
+      "commentary": "3と5の両方の倍数に対応する文字列。イの正解。"
+    }
+  ],
+  "answer": {
+    "correct_responses": {
+      "A": "2",
+      "B": "8",
+      "C": "0",
+      "D": "6",
+      "E": "1",
+      "F": "7"
+    },
+    "content_blocks": {
+      "version": 1,
+      "explanation_layout": "four_principles",
+      "blocks": [
+        {
+          "type": "section",
+          "title": "SECTION1｜正解・重要ポイント",
+          "collapsible": false,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "ア②・イ⑧・ウ⓪・エ⑥・オ①・カ⑦"
+            },
+            {
+              "type": "text",
+              "content": "複数の条件を満たす場合があるときは、条件を判定する順序に注意しよう。「そうでなくもし」を使用した条件分岐では、最初に成立した条件に対応する処理が行われる。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "number = 1",
+                "number <= 100 の間繰り返す:",
+                "    もし number % 15 == 0 ならば:",
+                "        表示する(\"FizzBuzz\")",
+                "    そうでなくもし number % 3 == 0 ならば:",
+                "        表示する(\"Fizz\")",
+                "    そうでなくもし number % 5 == 0 ならば:",
+                "        表示する(\"Buzz\")",
+                "    そうでなければ:",
+                "        表示する(number)",
+                "    number = number + 1"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION2｜4原則に基づく解説",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "section",
+              "title": "原則①：何を解決したいのかをつかむ",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "今回のプログラムには、大きく分けて二つの処理がある。1から100までの整数を順番に調べる繰り返し処理と、数値に応じて表示する内容を変更する条件分岐である。一つの整数について表示内容を決める処理を、100回繰り返していると考えよう。"
+                },
+                {
+                  "type": "text",
+                  "content": "1から100までの整数を順番に調べる（繰り返し処理）→数値に応じて表示する内容を変更する（条件分岐：FizzBuzz・Fizz・Buzz・数値そのもの）→numberを1増やして次の整数を調べる。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則②：「やろうとしていること」をコードから見つけよう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "問題文に示された処理とコードを対応させて考えよう。特に注目したいのは05行目の条件である。この条件式自体には「5の倍数ではない」という記述がない。しかし、先に15の倍数であるかどうかを判定しているため、ここに到達した時点で、3と5の両方の倍数である可能性は除外されている。条件式だけでなく、その条件式に到達するまでの処理も考えることが大切である。"
+                },
+                {
+                  "type": "code_link",
+                  "title": "問題文の処理とコードの対応",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "number = 1",
+                      "number <= 100 の間繰り返す:",
+                      "    もし number % 15 == 0 ならば:",
+                      "        表示する(\"FizzBuzz\")",
+                      "    そうでなくもし number % 3 == 0 ならば:",
+                      "        表示する(\"Fizz\")",
+                      "    そうでなくもし number % 5 == 0 ならば:",
+                      "        表示する(\"Buzz\")",
+                      "    そうでなければ:",
+                      "        表示する(number)",
+                      "    number = number + 1"
+                    ]
+                  },
+                  "items": [
+                    {
+                      "id": "p1",
+                      "label": "1から100までの整数を順番に調べる",
+                      "targets": [
+                        {
+                          "line": 1
+                        },
+                        {
+                          "line": 2
+                        },
+                        {
+                          "line": 11
+                        }
+                      ],
+                      "explanation": "初期値・繰り返し条件・更新処理"
+                    },
+                    {
+                      "id": "p2",
+                      "label": "3と5の両方の倍数ならFizzBuzzを表示する",
+                      "targets": [
+                        {
+                          "line": 3
+                        },
+                        {
+                          "line": 4
+                        }
+                      ],
+                      "explanation": "15で割った余りが0かどうかを最初に判定する"
+                    },
+                    {
+                      "id": "p3",
+                      "label": "3の倍数ならFizzを表示する",
+                      "targets": [
+                        {
+                          "line": 5
+                        },
+                        {
+                          "line": 6
+                        }
+                      ],
+                      "explanation": "15の倍数ではなかった場合に判定する"
+                    },
+                    {
+                      "id": "p4",
+                      "label": "5の倍数ならBuzzを表示する",
+                      "targets": [
+                        {
+                          "line": 7
+                        },
+                        {
+                          "line": 8
+                        }
+                      ],
+                      "explanation": "15の倍数でも3の倍数でもなかった場合に判定する"
+                    },
+                    {
+                      "id": "p5",
+                      "label": "それ以外なら数値を表示する",
+                      "targets": [
+                        {
+                          "line": 9
+                        },
+                        {
+                          "line": 10
+                        }
+                      ],
+                      "explanation": "すべての条件が成立しなかった場合に実行する"
+                    },
+                    {
+                      "id": "p6",
+                      "label": "次の整数を調べる",
+                      "targets": [
+                        {
+                          "line": 11
+                        }
+                      ],
+                      "explanation": "numberを1増やす"
+                    }
+                  ]
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "問題文の処理",
+                    "対応行",
+                    "説明"
+                  ],
+                  "rows": [
+                    [
+                      "1から100までの整数を順番に調べる",
+                      "01・02・11",
+                      "初期値・繰り返し条件・更新処理"
+                    ],
+                    [
+                      "3と5の両方の倍数ならFizzBuzzを表示する",
+                      "03～04",
+                      "15で割った余りが0かどうかを最初に判定する"
+                    ],
+                    [
+                      "3の倍数ならFizzを表示する",
+                      "05～06",
+                      "15の倍数ではなかった場合に判定する"
+                    ],
+                    [
+                      "5の倍数ならBuzzを表示する",
+                      "07～08",
+                      "15の倍数でも3の倍数でもなかった場合に判定する"
+                    ],
+                    [
+                      "それ以外なら数値を表示する",
+                      "09～10",
+                      "すべての条件が成立しなかった場合に実行する"
+                    ],
+                    [
+                      "次の整数を調べる",
+                      "11",
+                      "numberを1増やす"
+                    ]
+                  ],
+                  "caption": "問題文とコードの対応"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則③：図やトレース表を書こう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "15の倍数は、3の倍数という条件も、5の倍数という条件も満たしている。そのため、今回の条件式を使う場合は、15の倍数であるかどうかを先に判定する必要がある。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "条件の分類",
+                    "例",
+                    "表示"
+                  ],
+                  "rows": [
+                    [
+                      "3と5の共通部分",
+                      "15、30、45、60",
+                      "FizzBuzz"
+                    ],
+                    [
+                      "3の倍数のみ",
+                      "3、6、9、12、18",
+                      "Fizz"
+                    ],
+                    [
+                      "5の倍数のみ",
+                      "5、10、20、25",
+                      "Buzz"
+                    ],
+                    [
+                      "いずれでもない",
+                      "1、2、4、7",
+                      "数値そのもの"
+                    ]
+                  ],
+                  "caption": "条件の包含関係"
+                },
+                {
+                  "type": "text",
+                  "content": "判定する順序を変更すると実行結果がどのように変化するのかを確認しよう。「そうでなくもし」を利用した条件分岐では、一つの条件が成立すると、それ以降の条件は判定されない。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "判定順序",
+                    "最初に成立する条件",
+                    "表示結果"
+                  ],
+                  "rows": [
+                    [
+                      "15→3→5",
+                      "15の倍数",
+                      "FizzBuzz"
+                    ],
+                    [
+                      "3→5→15",
+                      "3の倍数",
+                      "Fizz"
+                    ],
+                    [
+                      "5→3→15",
+                      "5の倍数",
+                      "Buzz"
+                    ]
+                  ],
+                  "caption": "number = 15の場合"
+                },
+                {
+                  "type": "text",
+                  "content": "トレース表を利用して、各整数についてどの条件が判定され、どの処理が行われるのかを確認しよう。"
+                },
+                {
+                  "type": "table",
+                  "style": "trace",
+                  "headers": [
+                    "number",
+                    "15の倍数",
+                    "3の倍数",
+                    "5の倍数",
+                    "表示"
+                  ],
+                  "rows": [
+                    [
+                      "1",
+                      "×",
+                      "×",
+                      "×",
+                      "1"
+                    ],
+                    [
+                      "2",
+                      "×",
+                      "×",
+                      "×",
+                      "2"
+                    ],
+                    [
+                      "3",
+                      "×",
+                      "○",
+                      "―",
+                      "Fizz"
+                    ],
+                    [
+                      "4",
+                      "×",
+                      "×",
+                      "×",
+                      "4"
+                    ],
+                    [
+                      "5",
+                      "×",
+                      "×",
+                      "○",
+                      "Buzz"
+                    ],
+                    [
+                      "6",
+                      "×",
+                      "○",
+                      "―",
+                      "Fizz"
+                    ],
+                    [
+                      "10",
+                      "×",
+                      "×",
+                      "○",
+                      "Buzz"
+                    ],
+                    [
+                      "15",
+                      "○",
+                      "―",
+                      "―",
+                      "FizzBuzz"
+                    ],
+                    [
+                      "30",
+                      "○",
+                      "―",
+                      "―",
+                      "FizzBuzz"
+                    ]
+                  ],
+                  "caption": "判定順序と実行結果"
+                },
+                {
+                  "type": "text",
+                  "content": "※「―」は条件の判定自体が行われないことを表す。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則④：「具体例」を「一般的な処理」に置き換える",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "ある条件が別の条件に含まれている場合、優先したい限定的な条件を先に判定する。例えば、購入金額に応じた会員向けサービスについて考えてみよう。FizzBuzzと扱っている題材は異なるが、条件の判定順序についての考え方は同じである。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "条件",
+                    "割引率"
+                  ],
+                  "rows": [
+                    [
+                      "購入金額10000円以上の会員",
+                      "20%"
+                    ],
+                    [
+                      "それ以外の会員",
+                      "10%"
+                    ],
+                    [
+                      "会員ではない",
+                      "0%"
+                    ]
+                  ],
+                  "caption": "会員向けサービスの例"
+                },
+                {
+                  "type": "code",
+                  "language": "pseudocode",
+                  "start_line": 1,
+                  "line_numbers": true,
+                  "indent_style": "scope",
+                  "indent_size": 4,
+                  "lines": [
+                    "もし member == True and amount >= 10000 ならば:",
+                    "    discount = 20",
+                    "そうでなくもし member == True ならば:",
+                    "    discount = 10",
+                    "そうでなければ:",
+                    "    discount = 0"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION4｜この問題から学べること",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "「もし」と「そうでなくもし」の違いを理解しよう。独立した条件分岐では、複数の条件が成立すれば複数の処理が行われる。一方、連続した条件分岐では、最初に成立した条件に対応する処理だけが行われる。プログラムを読み解くときには、条件式だけでなく、条件分岐の構造にも注目しよう。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "もし number % 3 == 0 ならば:",
+                "    表示する(\"Fizz\")",
+                "もし number % 5 == 0 ならば:",
+                "    表示する(\"Buzz\")"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "number = 15の場合\nFizz\nBuzz\n両方の処理が行われる。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "もし number % 3 == 0 ならば:",
+                "    表示する(\"Fizz\")",
+                "そうでなくもし number % 5 == 0 ならば:",
+                "    表示する(\"Buzz\")"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "number = 15の場合\nFizz\n最初に成立した条件の処理だけが行われる。"
+            },
+            {
+              "type": "text",
+              "content": "倍数を判定するために利用するのは、整数除算の商ではなく、除算したときの余りである。"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

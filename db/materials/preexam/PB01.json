@@ -1,0 +1,248 @@
+{
+  "version": 1,
+  "material_series": "preexam_2027_basic",
+  "material_code": "PB01",
+  "material_title": "文字列の扱い方",
+  "material_difficulty": 1,
+  "question": {
+    "text": "文字列の扱い方",
+    "hint": "表示する内容を囲んでいる記号に注目しよう。",
+    "content_blocks": {
+      "version": 1,
+      "blocks": [
+        {
+          "type": "text",
+          "content": "ハルトさんは、画面に「情報Ⅰはプログラミングが大切。」という文章を表示するため、次のプログラムを作成した。 しかし、プログラムを実行するとエラーが発生し、文章を表示することができなかった。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "表示する(「情報Ⅰはプログラミングが大切。」)"
+          ]
+        },
+        {
+          "type": "text",
+          "content": "実行結果：エラー"
+        },
+        {
+          "type": "text",
+          "content": "意図した文章を表示するための修正方法として、最も適当なものを選べ。"
+        },
+        {
+          "type": "text",
+          "content": "回答： {{blank:A}}",
+          "blanks": [
+            {
+              "id": "A",
+              "label": "ア",
+              "size": "medium"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "response_spec": {
+    "version": 1,
+    "blanks": [
+      {
+        "id": "A",
+        "label": "ア",
+        "answer_group_key": "G01"
+      }
+    ]
+  },
+  "choices": [
+    {
+      "answer_group_key": "G01",
+      "option_key": "0",
+      "choice": "句点「。」を削除する",
+      "commentary": "不正解。句点は文字列に含められる。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "1",
+      "choice": "表示したい文章をダブルクォーテーション（\"）で囲む",
+      "commentary": "正解。文字列の記述ルールに合う。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "2",
+      "choice": "日本語をすべて削除する",
+      "commentary": "不正解。日本語も文字列として扱える。"
+    }
+  ],
+  "answer": {
+    "correct_responses": {
+      "A": "1"
+    },
+    "content_blocks": {
+      "version": 1,
+      "explanation_layout": "four_principles",
+      "blocks": [
+        {
+          "type": "section",
+          "title": "SECTION1｜正解・重要ポイント",
+          "collapsible": false,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "正解：① 文字列を直接記述するときは、ダブルクォーテーションで囲む。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "表示する(\"情報Ⅰはプログラミングが大切。\")"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "実行結果：情報Ⅰはプログラミングが大切。"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION2｜4原則に基づく解説",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "section",
+              "title": "原則①：何を解決したいのかをつかむ",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "指定された日本語の文章を画面に表示する。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則②：「やろうとしていること」をコードから見つけよう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "問題文には「文章を表示する」と書かれている。この処理に対応するのが、01行目の 表示する() である。表示したい内容は文字列であるため、文字列の記述ルールに従って修正すればよい。"
+                },
+                {
+                  "type": "code_link",
+                  "title": "問題文の処理とコードの対応",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "表示する(\"情報Ⅰはプログラミングが大切。\")"
+                    ]
+                  },
+                  "items": [
+                    {
+                      "id": "p1",
+                      "label": "文章を画面に表示する",
+                      "targets": [
+                        {
+                          "line": 1,
+                          "text": "表示する"
+                        }
+                      ],
+                      "explanation": "表示する() は、画面に内容を表示する処理である。"
+                    },
+                    {
+                      "id": "p2",
+                      "label": "「情報Ⅰはプログラミングが大切。」という文章",
+                      "targets": [
+                        {
+                          "line": 1,
+                          "text": "\"情報Ⅰはプログラミングが大切。\""
+                        }
+                      ],
+                      "explanation": "表示する文字列をダブルクォーテーションで囲む。本教材の擬似言語の記述ルールである。"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則③：図やトレース表を書こう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "修正前：日本語のかぎ括弧で囲む → エラー。修正後：ダブルクォーテーションで囲む → 情報Ⅰはプログラミングが大切。 と表示。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "記述方法",
+                    "実行結果"
+                  ],
+                  "rows": [
+                    [
+                      "日本語のかぎ括弧で囲む",
+                      "エラー"
+                    ],
+                    [
+                      "ダブルクォーテーションで囲む",
+                      "情報Ⅰはプログラミングが大切。"
+                    ]
+                  ],
+                  "caption": "本教材の擬似言語での比較"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則④：「具体例」を「一般的な処理」に置き換える",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "別の文章でも、文字列を直接記述する場合はダブルクォーテーションで囲む。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION4｜この問題から学べること",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "文字列の記述と表示処理を区別する。"
+            },
+            {
+              "type": "text",
+              "content": "関連教材：PB02・PB09"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

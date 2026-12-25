@@ -1,0 +1,529 @@
+{
+  "version": 1,
+  "material_series": "preexam_2027_basic",
+  "material_code": "PB20",
+  "material_title": "偶数の個数を調べる関数",
+  "material_difficulty": 3,
+  "question": {
+    "text": "偶数の個数を調べる関数",
+    "hint": "まず、配列Even_numbersに最終的にどのような数値が格納されるのかを考えよう。その後、12行目で関数に渡されている配列に注目しよう。",
+    "content_blocks": {
+      "version": 1,
+      "blocks": [
+        {
+          "type": "text",
+          "content": "ハルトさんは、複数の配列に含まれている偶数の個数について調べることにした。\n調べる対象となるのは、次の三つの配列である。"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "headers": [
+            "配列名",
+            "格納されている数値"
+          ],
+          "rows": [
+            [
+              "Saikoro",
+              "1～6の整数"
+            ],
+            [
+              "Trump",
+              "1～13の整数"
+            ],
+            [
+              "Months",
+              "1～12の整数"
+            ]
+          ],
+          "caption": "調べる対象となる配列"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさんは、それぞれの配列について偶数が何個含まれているかを調べ、さらに、偶数を偶数個含む配列がいくつあるかを求めることにした。\nそこで、配列に含まれている偶数の個数を求める関数を利用することにした。"
+        },
+        {
+          "type": "text",
+          "content": "偶数個数取得(配列)：引数で指定された配列に偶数がいくつ含まれているかを調べ、その個数を整数として返す関数である。"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "headers": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "rows": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          ],
+          "caption": "Dataの例（偶数は2、4）",
+          "highlights": [
+            {
+              "row": 0,
+              "column": 1,
+              "variant": "focus"
+            },
+            {
+              "row": 0,
+              "column": 3,
+              "variant": "focus"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "偶数個数取得(Data) → 戻り値：2"
+        },
+        {
+          "type": "text",
+          "content": "手順1：三つの配列について、それぞれ偶数の個数を求める。\n手順2：求めた個数を、配列Even_numbersに順番に格納する。\n手順3：配列Even_numbersについても、同じ関数を使って偶数の個数を求める。\n手順4：求めた結果を表示する。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "Saikoro = [1, 2, 3, 4, 5, 6]",
+            "Trump = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]",
+            "Months = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+            "# 偶数の個数を格納する配列",
+            "Even_numbers = [0, 0, 0]",
+            "even_num_of_saikoro = 偶数個数取得(Saikoro)",
+            "Even_numbers[0] = even_num_of_saikoro",
+            "even_num_of_trump = 偶数個数取得(Trump)",
+            "Even_numbers[1] = even_num_of_trump",
+            "even_num_of_months = 偶数個数取得(Months)",
+            "Even_numbers[2] = even_num_of_months",
+            "表示する(\"偶数を偶数個含む配列は\", 偶数個数取得(Even_numbers), \"個です\")"
+          ]
+        },
+        {
+          "type": "text",
+          "content": "偶数を偶数個含む配列は{{blank:A}}個です",
+          "blanks": [
+            {
+              "id": "A",
+              "label": "ア",
+              "size": "medium"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "実行結果の空欄アに入れるものとして最も適当なものを、次の解答群から選べ。"
+        }
+      ]
+    }
+  },
+  "response_spec": {
+    "version": 1,
+    "blanks": [
+      {
+        "id": "A",
+        "label": "ア",
+        "answer_group_key": "G01"
+      }
+    ]
+  },
+  "choices": [
+    {
+      "answer_group_key": "G01",
+      "option_key": "0",
+      "choice": "0",
+      "commentary": "Even_numbersには偶数が含まれているため、0ではない。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "1",
+      "choice": "1",
+      "commentary": "6という値が二つ格納されているため、偶数は2個である。同じ値であっても、異なる要素として数える。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "2",
+      "choice": "2",
+      "commentary": "Even_numbersに含まれる偶数の個数は2個である。正解。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "3",
+      "choice": "3",
+      "commentary": "Even_numbersの要素数であり、偶数の個数ではない。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "4",
+      "choice": "15",
+      "commentary": "3 + 6 + 6の結果。元の三つの配列に含まれる偶数の合計である。今回求めたいものとは異なる。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "5",
+      "choice": "エラーが表示される",
+      "commentary": "関数に適切な配列が渡されており、正常に実行できる。"
+    }
+  ],
+  "answer": {
+    "correct_responses": {
+      "A": "2"
+    },
+    "content_blocks": {
+      "version": 1,
+      "explanation_layout": "four_principles",
+      "blocks": [
+        {
+          "type": "section",
+          "title": "SECTION1｜正解・重要ポイント",
+          "collapsible": false,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "② 2"
+            },
+            {
+              "type": "text",
+              "content": "偶数を偶数個含む配列は2個です"
+            },
+            {
+              "type": "text",
+              "content": "関数を読み解くときは、「何を渡すのか」「どのような処理を行うのか」「何が返ってくるのか」の三つを整理しよう。関数の説明から戻り値を求めることができれば、関数の内部のコードを知らなくても、その後の処理を読み解くことができる。"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION2｜4原則に基づく解説",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "section",
+              "title": "原則①：何を解決したいのかをつかむ",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "今回の目的は、三つの配列に含まれる偶数の合計を求めることではない。偶数が含まれている個数をそれぞれ調べ、その個数が偶数となっている配列の数を求めることである。"
+                },
+                {
+                  "type": "text",
+                  "content": "Saikoro（1～6）、Trump（1～13）、Months（1～12）→それぞれの偶数の個数を求める→Even_numbers = [3, 6, 6]→求めた個数の中から偶数の個数を求める→最終的な実行結果2。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則②：「やろうとしていること」をコードから見つけよう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "今回、同じ関数が4回使用されている。しかし、それぞれの関数に渡している引数は異なっている。関数名が同じであっても、渡す引数が異なれば、戻り値も異なる場合がある。"
+                },
+                {
+                  "type": "code_link",
+                  "title": "問題文の処理とコードの対応",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "Saikoro = [1, 2, 3, 4, 5, 6]",
+                      "Trump = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]",
+                      "Months = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+                      "# 偶数の個数を格納する配列",
+                      "Even_numbers = [0, 0, 0]",
+                      "even_num_of_saikoro = 偶数個数取得(Saikoro)",
+                      "Even_numbers[0] = even_num_of_saikoro",
+                      "even_num_of_trump = 偶数個数取得(Trump)",
+                      "Even_numbers[1] = even_num_of_trump",
+                      "even_num_of_months = 偶数個数取得(Months)",
+                      "Even_numbers[2] = even_num_of_months",
+                      "表示する(\"偶数を偶数個含む配列は\", 偶数個数取得(Even_numbers), \"個です\")"
+                    ]
+                  },
+                  "items": [
+                    {
+                      "id": "p1",
+                      "label": "偶数の個数を格納する配列を用意する",
+                      "targets": [
+                        {
+                          "line": 5
+                        }
+                      ],
+                      "explanation": "要素数3の配列を用意する"
+                    },
+                    {
+                      "id": "p2",
+                      "label": "それぞれの配列の偶数の個数を求める",
+                      "targets": [
+                        {
+                          "line": 6
+                        },
+                        {
+                          "line": 8
+                        },
+                        {
+                          "line": 10
+                        }
+                      ],
+                      "explanation": "関数に配列を渡し、返された個数を変数に代入する"
+                    },
+                    {
+                      "id": "p3",
+                      "label": "求めた個数を順番に格納する",
+                      "targets": [
+                        {
+                          "line": 7
+                        },
+                        {
+                          "line": 9
+                        },
+                        {
+                          "line": 11
+                        }
+                      ],
+                      "explanation": "変数の値をEven_numbersの各要素へ代入する"
+                    },
+                    {
+                      "id": "p4",
+                      "label": "求めた個数についても偶数の個数を調べる",
+                      "targets": [
+                        {
+                          "line": 12,
+                          "text": "偶数個数取得(Even_numbers)"
+                        }
+                      ],
+                      "explanation": "Even_numbersを関数に渡す"
+                    },
+                    {
+                      "id": "p5",
+                      "label": "求めた結果を表示する",
+                      "targets": [
+                        {
+                          "line": 12
+                        }
+                      ],
+                      "explanation": "関数の戻り値を文字列とともに表示する"
+                    }
+                  ]
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "コード行",
+                    "引数"
+                  ],
+                  "rows": [
+                    [
+                      "06",
+                      "Saikoro"
+                    ],
+                    [
+                      "08",
+                      "Trump"
+                    ],
+                    [
+                      "10",
+                      "Months"
+                    ],
+                    [
+                      "12",
+                      "Even_numbers"
+                    ]
+                  ],
+                  "caption": "関数へ渡す引数"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則③：図やトレース表を書こう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "それぞれの配列を関数に渡した場合の戻り値を考えよう。関数の引数となる配列、配列に含まれる偶数、関数の戻り値、戻り値の格納先を順番に確認する。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "配列",
+                    "偶数",
+                    "戻り値"
+                  ],
+                  "rows": [
+                    [
+                      "Saikoro",
+                      "2、4、6",
+                      3
+                    ],
+                    [
+                      "Trump",
+                      "2、4、6、8、10、12",
+                      6
+                    ],
+                    [
+                      "Months",
+                      "2、4、6、8、10、12",
+                      6
+                    ]
+                  ],
+                  "caption": "各配列の偶数"
+                },
+                {
+                  "type": "text",
+                  "content": "配列Even_numbersの変化を整理しよう。ここで注意したいのは、プログラムの目的を見失わないことである。3、6、6という値が求められたからといって、これらの値を合計するわけではない。"
+                },
+                {
+                  "type": "table",
+                  "style": "trace",
+                  "headers": [
+                    "処理",
+                    "戻り値",
+                    "Even_numbers"
+                  ],
+                  "rows": [
+                    [
+                      "初期状態",
+                      "―",
+                      "[0, 0, 0]"
+                    ],
+                    [
+                      "06～07行目",
+                      "3",
+                      "[3, 0, 0]"
+                    ],
+                    [
+                      "08～09行目",
+                      "6",
+                      "[3, 6, 0]"
+                    ],
+                    [
+                      "10～11行目",
+                      "6",
+                      "[3, 6, 6]"
+                    ]
+                  ],
+                  "caption": "Even_numbersの変化"
+                },
+                {
+                  "type": "text",
+                  "content": "もう一度、関数を利用する。配列Even_numbersには3、6、6が格納されている。このうち偶数は二つの6である。したがって、偶数個数取得(Even_numbers)の戻り値は2となる。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "0",
+                    "1",
+                    "2"
+                  ],
+                  "rows": [
+                    [
+                      3,
+                      6,
+                      6
+                    ]
+                  ],
+                  "caption": "Even_numbers（偶数は2要素）",
+                  "highlights": [
+                    {
+                      "row": 0,
+                      "column": 1,
+                      "variant": "focus"
+                    },
+                    {
+                      "row": 0,
+                      "column": 2,
+                      "variant": "focus"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則④：「具体例」を「一般的な処理」に置き換える",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "関数の戻り値は、通常の数値や文字列と同じように利用することができる。関数の戻り値が何であるのかを理解できれば、その戻り値をさまざまな処理に利用することができる。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "利用方法",
+                    "コード例"
+                  ],
+                  "rows": [
+                    [
+                      "変数に代入する",
+                      "count = 偶数個数取得(Data)"
+                    ],
+                    [
+                      "配列に格納する",
+                      "Results[0] = 偶数個数取得(Data)"
+                    ],
+                    [
+                      "計算に利用する",
+                      "total = total + 偶数個数取得(Data)"
+                    ],
+                    [
+                      "条件式に利用する",
+                      "偶数個数取得(Data) >= 3"
+                    ],
+                    [
+                      "直接表示する",
+                      "表示する(偶数個数取得(Data))"
+                    ]
+                  ],
+                  "caption": "関数の戻り値の利用方法"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION4｜この問題から学べること",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "関数を一つの処理装置として考えてみよう。問題文に関数の説明が与えられている場合、その説明を手掛かりに戻り値を考えることで、プログラムを読み解ける場合がある。必要以上に複雑に考えず、関数に何を渡して、何が返ってくるのかを整理しよう。"
+            },
+            {
+              "type": "text",
+              "content": "引数：配列[1, 2, 3, 4, 5, 6] → 偶数個数取得（配列に含まれる偶数を数える）→ 戻り値：3。"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

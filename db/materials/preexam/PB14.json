@@ -1,0 +1,898 @@
+{
+  "version": 1,
+  "material_series": "preexam_2027_basic",
+  "material_code": "PB14",
+  "material_title": "階乗の計算",
+  "material_difficulty": 3,
+  "question": {
+    "text": "階乗の計算",
+    "hint": "配列に格納する値は1から始まるが、配列の添字は0から始まる。また、階乗の計算結果を表示するためには、値を掛け合わせる前と後のどちらで表示すればよいかを考えよう。",
+    "content_blocks": {
+      "version": 1,
+      "blocks": [
+        {
+          "type": "text",
+          "content": "ハルトさんは、正の整数の階乗を求めるプログラムを作成することにした。\n階乗とは、1からある正の整数までの整数をすべて掛け合わせた値のことである。例えば、6の階乗は次のように求められる。"
+        },
+        {
+          "type": "text",
+          "content": "6! = 6 × 5 × 4 × 3 × 2 × 1 = 720"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさんは、次のプログラムを作成した。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "num = 【外部からの入力】",
+            "total = 1",
+            "num > 0 の間繰り返す:",
+            "    total = total * num",
+            "    num = num - 1",
+            "表示する(total)"
+          ]
+        },
+        {
+          "type": "text",
+          "content": "6を入力した場合の実行結果：720"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさんは、入力した整数の階乗だけでなく、1から入力した整数までのそれぞれの階乗も表示できるようにしたいと考えた。"
+        },
+        {
+          "type": "text",
+          "content": "6を入力した場合の実行結果のイメージ\n1の階乗は1です\n2の階乗は2です\n3の階乗は6です\n4の階乗は24です\n5の階乗は120です\n6の階乗は720です"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさんと先生は、次のような会話をした。"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさん：1の階乗、2の階乗、3の階乗というように、順番に計算結果を表示したいです。"
+        },
+        {
+          "type": "text",
+          "content": "先生：例えば、4の階乗は3の階乗に4を掛ければ求められますね。それまでの計算結果を利用できそうです。"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさん：では、1から入力した整数までの値を配列に格納し、配列の先頭から順番に掛け合わせていけばよいのですね。"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさんは、次の手順で処理を行うことにした。\n1．入力された整数と同じ個数の要素を持つ配列Kaijouを用意する。\n2．配列Kaijouに1から入力された整数までの値を順番に格納する。\n3．配列Kaijouの先頭から順番に値を掛け合わせる。\n4．値を一つ掛け合わせるごとに、その時点での階乗を表示する。"
+        },
+        {
+          "type": "text",
+          "content": "例えば、6を入力した場合、手順2が終了した時点での配列Kaijouは次のようになる。"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "headers": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "rows": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          ],
+          "caption": "配列Kaijou"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさんは、この手順をもとに次のプログラムを作成した。\nなお、配列Kaijouにはあらかじめnum個の要素を用意し、すべての要素に0を代入しておくものとする。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "num = 【外部からの入力】",
+            "total = 1",
+            "i を 1 から {{blank:A}} まで 1 ずつ増やしながら繰り返す:",
+            "    Kaijou[{{blank:B}}] = {{blank:C}}",
+            "x を 0 から {{blank:D}} まで 1 ずつ増やしながら繰り返す:",
+            "    total = total * Kaijou[{{blank:E}}]"
+          ],
+          "blanks": [
+            {
+              "id": "A",
+              "label": "ア",
+              "size": "medium"
+            },
+            {
+              "id": "B",
+              "label": "イ",
+              "size": "medium"
+            },
+            {
+              "id": "C",
+              "label": "ウ",
+              "size": "medium"
+            },
+            {
+              "id": "D",
+              "label": "エ",
+              "size": "medium"
+            },
+            {
+              "id": "E",
+              "label": "オ",
+              "size": "medium"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "問1　空欄ア～オに入れるものとして最も適当なものを、それぞれの解答群から選べ。"
+        },
+        {
+          "type": "text",
+          "content": "問2　実行結果のイメージのように表示するためには、次のコードをどの位置に追加すればよいか。最も適当なものを次の解答群から選べ。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": false,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "表示する(x + 1, \"の階乗は\", total, \"です\")"
+          ]
+        },
+        {
+          "type": "text",
+          "content": "追加する位置： {{blank:F}}",
+          "blanks": [
+            {
+              "id": "F",
+              "label": "カ",
+              "size": "medium"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "response_spec": {
+    "version": 1,
+    "blanks": [
+      {
+        "id": "A",
+        "label": "ア",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "B",
+        "label": "イ",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "C",
+        "label": "ウ",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "D",
+        "label": "エ",
+        "answer_group_key": "G02"
+      },
+      {
+        "id": "E",
+        "label": "オ",
+        "answer_group_key": "G02"
+      },
+      {
+        "id": "F",
+        "label": "カ",
+        "answer_group_key": "G03"
+      }
+    ]
+  },
+  "choices": [
+    {
+      "answer_group_key": "G01",
+      "option_key": "0",
+      "choice": "0",
+      "commentary": "0では格納する整数の範囲を設定できず、i - 1のように変化する添字にもならない。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "1",
+      "choice": "1",
+      "commentary": "1を終了値にすると1までしか格納できない。また、一定の値や添字になってしまう。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "2",
+      "choice": "num",
+      "commentary": "空欄アの正解。1からnumまでの整数を格納するため、終了値はnumとなる。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "3",
+      "choice": "i < num",
+      "commentary": "i < num は真偽を判定する式であり、今回の終了値・添字・格納する整数ではない。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "4",
+      "choice": "i == num",
+      "commentary": "i == num は等しいか判定する式であり、今回の終了値・添字・格納する整数ではない。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "5",
+      "choice": "i",
+      "commentary": "空欄ウの正解。格納する値は1からnumまでの整数なのでiとなる。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "6",
+      "choice": "i - 1",
+      "commentary": "空欄イの正解。iは1から始まるため、添字にはi-1を使用する。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "7",
+      "choice": "i + 1",
+      "commentary": "i + 1 では格納したい値と配列の添字の対応がずれてしまう。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "8",
+      "choice": "x + 1",
+      "commentary": "xは後半の繰り返し処理の変数であり、前半の格納処理では使用しない。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "0",
+      "choice": "0",
+      "commentary": "0では配列の先頭しか対象とならない。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "1",
+      "choice": "1",
+      "commentary": "1では配列の全要素を順番に処理できない。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "2",
+      "choice": "要素数(Kaijou)",
+      "commentary": "要素数そのものは最後の添字より1大きい。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "3",
+      "choice": "要素数(Kaijou) - 1",
+      "commentary": "空欄エの正解。配列の最後の添字は要素数から1を引いた値である。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "4",
+      "choice": "x",
+      "commentary": "空欄オの正解。xを添字として、配列の要素を順番に取り出す。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "5",
+      "choice": "x + num",
+      "commentary": "x + num は今回の添字の範囲から外れてしまう。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "6",
+      "choice": "x + 1",
+      "commentary": "x + 1 は先頭の要素を飛ばし、最後は配列の範囲外を指定してしまう。"
+    },
+    {
+      "answer_group_key": "G03",
+      "option_key": "0",
+      "choice": "1つ目の繰り返し処理の中で、04行目の直後",
+      "commentary": "まだ階乗の計算が行われておらず、xも設定されていない。"
+    },
+    {
+      "answer_group_key": "G03",
+      "option_key": "1",
+      "choice": "1つ目の繰り返し処理の終了後、05行目の直前",
+      "commentary": "まだ2つ目の繰り返し処理が開始されていない。"
+    },
+    {
+      "answer_group_key": "G03",
+      "option_key": "2",
+      "choice": "2つ目の繰り返し処理の中で、06行目の直前",
+      "commentary": "今回の値を掛け合わせる前の計算結果が表示されてしまう。"
+    },
+    {
+      "answer_group_key": "G03",
+      "option_key": "3",
+      "choice": "2つ目の繰り返し処理の中で、06行目の直後",
+      "commentary": "今回の値を掛け合わせた直後の計算結果が表示される。正解。"
+    }
+  ],
+  "answer": {
+    "correct_responses": {
+      "A": "2",
+      "B": "6",
+      "C": "5",
+      "D": "3",
+      "E": "4",
+      "F": "3"
+    },
+    "content_blocks": {
+      "version": 1,
+      "explanation_layout": "four_principles",
+      "blocks": [
+        {
+          "type": "section",
+          "title": "SECTION1｜正解・重要ポイント",
+          "collapsible": false,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "ア②・イ⑥・ウ⑤・エ③・オ④・カ③"
+            },
+            {
+              "type": "text",
+              "content": "ア：num｜イ：i - 1｜ウ：i｜エ：要素数(Kaijou) - 1｜オ：x｜カ：2つ目の繰り返し処理の中で、06行目の直後"
+            },
+            {
+              "type": "text",
+              "content": "それまでの計算結果を変数に記録し、新しい値を掛け合わせることで、階乗を順番に求めることができる。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "num = 【外部からの入力】",
+                "total = 1",
+                "i を 1 から num まで 1 ずつ増やしながら繰り返す:",
+                "    Kaijou[i - 1] = i",
+                "x を 0 から 要素数(Kaijou) - 1 まで 1 ずつ増やしながら繰り返す:",
+                "    total = total * Kaijou[x]",
+                "    表示する(x + 1, \"の階乗は\", total, \"です\")"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION2｜4原則に基づく解説",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "section",
+              "title": "原則①：何を解決したいのかをつかむ",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "ソースコード1とソースコード2では、求めたい結果が異なる。ソースコード1では入力した整数の階乗のみを表示する。ソースコード2では1から入力した整数までのそれぞれの階乗を表示する。"
+                },
+                {
+                  "type": "text",
+                  "content": "6を入力した場合。\nソースコード1：6 × 5 × 4 × 3 × 2 × 1 → 720のみ表示。\nソースコード2：1! = 1、2! = 2、3! = 6、4! = 24、5! = 120、6! = 720を順番に表示。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則②：「やろうとしていること」をコードから見つけよう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "今回は二つの繰り返し処理が登場する。それぞれの処理が何を目的としているのかを確認しよう。"
+                },
+                {
+                  "type": "code_link",
+                  "title": "問題文の処理とコードの対応",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "num = 【外部からの入力】",
+                      "total = 1",
+                      "i を 1 から num まで 1 ずつ増やしながら繰り返す:",
+                      "    Kaijou[i - 1] = i",
+                      "x を 0 から 要素数(Kaijou) - 1 まで 1 ずつ増やしながら繰り返す:",
+                      "    total = total * Kaijou[x]",
+                      "    表示する(x + 1, \"の階乗は\", total, \"です\")"
+                    ]
+                  },
+                  "items": [
+                    {
+                      "id": "p1",
+                      "label": "入力された整数を記録する",
+                      "targets": [
+                        {
+                          "line": 1
+                        }
+                      ],
+                      "explanation": "入力された整数によって、処理する値の範囲が決まる。"
+                    },
+                    {
+                      "id": "p2",
+                      "label": "計算結果を記録する変数を用意する",
+                      "targets": [
+                        {
+                          "line": 2
+                        }
+                      ],
+                      "explanation": "掛け算を繰り返すため、初期値は1とする。"
+                    },
+                    {
+                      "id": "p3",
+                      "label": "配列に1からnumまでの整数を順番に格納する",
+                      "targets": [
+                        {
+                          "line": 3
+                        },
+                        {
+                          "line": 4
+                        }
+                      ],
+                      "explanation": "iは1から始まるが、配列の添字は0から始まるため、i-1を添字にする。"
+                    },
+                    {
+                      "id": "p4",
+                      "label": "配列の先頭から順番に値を取り出す",
+                      "targets": [
+                        {
+                          "line": 5
+                        }
+                      ],
+                      "explanation": "xを0から最後の添字まで変化させる。"
+                    },
+                    {
+                      "id": "p5",
+                      "label": "それまでの計算結果に取り出した値を掛ける",
+                      "targets": [
+                        {
+                          "line": 6
+                        }
+                      ],
+                      "explanation": "現在のtotalにKaijou[x]を掛け、その結果を再びtotalに代入する。"
+                    },
+                    {
+                      "id": "p6",
+                      "label": "値を掛け合わせるごとに階乗を表示する",
+                      "targets": [
+                        {
+                          "line": 7
+                        }
+                      ],
+                      "explanation": "掛け算を行った直後に表示することで、途中の計算結果をすべて表示できる。"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "特に、04行目の Kaijou[i - 1] = i に注目しよう。格納したい値は1から始まるが、配列の添字は0から始まる。そのため、格納する値と添字の間には1のずれがある。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "i",
+                    "i - 1",
+                    "Kaijou[i - 1]"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      0,
+                      1
+                    ],
+                    [
+                      2,
+                      1,
+                      2
+                    ],
+                    [
+                      3,
+                      2,
+                      3
+                    ],
+                    [
+                      4,
+                      3,
+                      4
+                    ],
+                    [
+                      5,
+                      4,
+                      5
+                    ],
+                    [
+                      6,
+                      5,
+                      6
+                    ]
+                  ],
+                  "caption": "格納する値と添字"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則③：図やトレース表を書こう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "今回は、配列を作成する処理と階乗を計算する処理を分けて確認しよう。"
+                },
+                {
+                  "type": "text",
+                  "content": "6を入力した場合の、2つ目の繰り返し処理のトレース表を確認しよう。"
+                },
+                {
+                  "type": "step_trace",
+                  "title": "階乗の累積乗算",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "num = 【外部からの入力】",
+                      "total = 1",
+                      "i を 1 から num まで 1 ずつ増やしながら繰り返す:",
+                      "    Kaijou[i - 1] = i",
+                      "x を 0 から 要素数(Kaijou) - 1 まで 1 ずつ増やしながら繰り返す:",
+                      "    total = total * Kaijou[x]",
+                      "    表示する(x + 1, \"の階乗は\", total, \"です\")"
+                    ]
+                  },
+                  "variables": [
+                    {
+                      "id": "x",
+                      "label": "x"
+                    },
+                    {
+                      "id": "total",
+                      "label": "total"
+                    }
+                  ],
+                  "display": {
+                    "variables": true,
+                    "arrows": false,
+                    "trace_table": true,
+                    "compact": true,
+                    "trace_initial": false
+                  },
+                  "steps": [
+                    {
+                      "label": "2つ目の繰り返し実行前",
+                      "targets": [],
+                      "values": {
+                        "x": null,
+                        "total": 1
+                      },
+                      "explanation": "6を入力し、配列Kaijouに1～6を格納した後、階乗の計算を開始する。"
+                    },
+                    {
+                      "label": "1の階乗",
+                      "targets": [
+                        {
+                          "line": 5
+                        },
+                        {
+                          "line": 6
+                        },
+                        {
+                          "line": 7
+                        }
+                      ],
+                      "values": {
+                        "x": 0,
+                        "total": 1
+                      },
+                      "explanation": "1を掛け合わせ、1の階乗は1ですと表示する。"
+                    },
+                    {
+                      "label": "2の階乗",
+                      "targets": [
+                        {
+                          "line": 5
+                        },
+                        {
+                          "line": 6
+                        },
+                        {
+                          "line": 7
+                        }
+                      ],
+                      "values": {
+                        "x": 1,
+                        "total": 2
+                      },
+                      "explanation": "2を掛け合わせ、2の階乗は2ですと表示する。"
+                    },
+                    {
+                      "label": "3の階乗",
+                      "targets": [
+                        {
+                          "line": 5
+                        },
+                        {
+                          "line": 6
+                        },
+                        {
+                          "line": 7
+                        }
+                      ],
+                      "values": {
+                        "x": 2,
+                        "total": 6
+                      },
+                      "explanation": "3を掛け合わせ、3の階乗は6ですと表示する。"
+                    },
+                    {
+                      "label": "4の階乗",
+                      "targets": [
+                        {
+                          "line": 5
+                        },
+                        {
+                          "line": 6
+                        },
+                        {
+                          "line": 7
+                        }
+                      ],
+                      "values": {
+                        "x": 3,
+                        "total": 24
+                      },
+                      "explanation": "4を掛け合わせ、4の階乗は24ですと表示する。"
+                    },
+                    {
+                      "label": "5の階乗",
+                      "targets": [
+                        {
+                          "line": 5
+                        },
+                        {
+                          "line": 6
+                        },
+                        {
+                          "line": 7
+                        }
+                      ],
+                      "values": {
+                        "x": 4,
+                        "total": 120
+                      },
+                      "explanation": "5を掛け合わせ、5の階乗は120ですと表示する。"
+                    },
+                    {
+                      "label": "6の階乗",
+                      "targets": [
+                        {
+                          "line": 5
+                        },
+                        {
+                          "line": 6
+                        },
+                        {
+                          "line": 7
+                        }
+                      ],
+                      "values": {
+                        "x": 5,
+                        "total": 720
+                      },
+                      "explanation": "6を掛け合わせ、6の階乗は720ですと表示する。"
+                    }
+                  ]
+                },
+                {
+                  "type": "table",
+                  "style": "trace",
+                  "headers": [
+                    "x",
+                    "Kaijou[x]",
+                    "計算前のtotal",
+                    "計算後のtotal",
+                    "表示する階乗"
+                  ],
+                  "rows": [
+                    [
+                      "0",
+                      "1",
+                      "1",
+                      "1",
+                      "1!"
+                    ],
+                    [
+                      "1",
+                      "2",
+                      "1",
+                      "2",
+                      "2!"
+                    ],
+                    [
+                      "2",
+                      "3",
+                      "2",
+                      "6",
+                      "3!"
+                    ],
+                    [
+                      "3",
+                      "4",
+                      "6",
+                      "24",
+                      "4!"
+                    ],
+                    [
+                      "4",
+                      "5",
+                      "24",
+                      "120",
+                      "5!"
+                    ],
+                    [
+                      "5",
+                      "6",
+                      "120",
+                      "720",
+                      "6!"
+                    ]
+                  ],
+                  "caption": "階乗の計算"
+                },
+                {
+                  "type": "text",
+                  "content": "この表から、変数totalには、それまでに掛け合わせた値の積が記録されていることが分かる。また、xは0から始まるため、表示する階乗の番号はx+1となる。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則④：「具体例」を「一般的な処理」に置き換える",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "No.11で学習した累積加算と、今回の累積乗算を比較してみよう。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "処理",
+                    "初期値",
+                    "式",
+                    "計算例"
+                  ],
+                  "rows": [
+                    [
+                      "累積加算",
+                      0,
+                      "total = total + 値",
+                      "0 + 1 + 2 + 3 = 6"
+                    ],
+                    [
+                      "累積乗算",
+                      1,
+                      "total = total * 値",
+                      "1 × 1 × 2 × 3 = 6"
+                    ]
+                  ],
+                  "caption": "累積加算と累積乗算の比較"
+                },
+                {
+                  "type": "text",
+                  "content": "累積乗算の初期値を0にすると、その後どのような値を掛けても結果は0となる。そのため、累積加算では0、累積乗算では1を初期値として使用する。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION4｜この問題から学べること",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "同じ目的を達成するためのプログラムは、一つとは限らない。\n今回のプログラムでは、1からnumまでの整数を配列に格納してから階乗を求めた。しかし、繰り返し処理の変数を直接利用すれば、配列を使用せずに同じ結果を得ることもできる。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "num = 【外部からの入力】",
+                "total = 1",
+                "i を 1 から num まで 1 ずつ増やしながら繰り返す:",
+                "    total = total * i",
+                "    表示する(i, \"の階乗は\", total, \"です\")"
+              ]
+            },
+            {
+              "type": "table",
+              "style": "standard",
+              "headers": [
+                "方式",
+                "格納",
+                "階乗計算",
+                "合計回数"
+              ],
+              "rows": [
+                [
+                  "ソースコード2",
+                  6,
+                  6,
+                  12
+                ],
+                [
+                  "配列を使用しない場合",
+                  0,
+                  6,
+                  6
+                ]
+              ],
+              "caption": "6を入力した場合"
+            },
+            {
+              "type": "text",
+              "content": "比較しているのは繰り返し処理の実行回数であり、実際の処理時間ではない。"
+            },
+            {
+              "type": "text",
+              "content": "配列を使用する必要がない場合は、処理をまとめることで、より簡潔なプログラムを作成できる。ただし、今回の問題では配列と繰り返し処理を組み合わせる方法を学習するため、あえて二つの繰り返し処理を使用している。"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

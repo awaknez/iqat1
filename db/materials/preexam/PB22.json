@@ -1,0 +1,706 @@
+{
+  "version": 1,
+  "material_series": "preexam_2027_basic",
+  "material_code": "PB22",
+  "material_title": "データ通信料金の計算",
+  "material_difficulty": 3,
+  "question": {
+    "text": "データ通信料金の計算",
+    "hint": "それ以前の条件が成立しなかった場合に、通信量がどのような範囲に含まれるのかを考えてみよう。",
+    "content_blocks": {
+      "version": 1,
+      "blocks": [
+        {
+          "type": "text",
+          "content": "ハルトさんは、ある携帯電話会社のデータ通信料金を計算するプログラムを作成することにした。\nこの会社では、1か月間のデータ通信量に応じて、次の表のように料金が設定されている。"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "headers": [
+            "データ通信量",
+            "月額料金（税別）"
+          ],
+          "rows": [
+            [
+              "0GB以上3GB未満",
+              "980円"
+            ],
+            [
+              "3GB以上10GB未満",
+              "1,480円"
+            ],
+            [
+              "10GB以上20GB未満",
+              "1,980円"
+            ],
+            [
+              "20GB以上",
+              "2,980円"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "なお、データ通信量は小数第2位以下を切り捨て、小数第1位までの数値として扱うものとする。例えば、12.59GBの場合は12.5GBとして扱う。\nまた、消費税率は10%とする。"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさん：料金表をもとに、それぞれの範囲に当てはまるかどうかを判定すればよいですね。\n先生：そうですね。では、データ通信量が3GB未満であるかどうかを判定し、その条件が成立しなかった場合について考えてみましょう。\nハルトさん：その時点で、データ通信量は3GB以上であることが分かりますね。\n先生：そのとおりです。それまでに判定した条件も考慮すると、条件式を簡潔に表すことができますよ。"
+        },
+        {
+          "type": "text",
+          "content": "そこで、ハルトさんは次の手順で処理を行うことにした。\n①データ通信量を入力する。\n②データ通信量が負の値の場合は、エラーメッセージを表示する。\n③正しい値が入力された場合は、通信量の少ない範囲から順番に判定し、税別料金を決定する。\n④決定した料金に消費税を加える。\n⑤税込み料金を表示する。\nハルトさんが作成したプログラムは次のとおりである。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "data_traffic = 【外部からの入力】",
+            "data_traffic_fee = 0",
+            "もし data_traffic {{blank:A}} 0 ならば:",
+            "    表示する(\"通信量が不正な値です\")",
+            "そうでなければ:",
+            "    もし data_traffic {{blank:A}} {{blank:B}} ならば:",
+            "        data_traffic_fee = {{blank:C}}",
+            "    そうでなくもし data_traffic {{blank:D}} {{blank:E}} ならば:",
+            "        data_traffic_fee = {{blank:F}}",
+            "    そうでなくもし data_traffic {{blank:G}} {{blank:H}} ならば:",
+            "        data_traffic_fee = {{blank:I}}",
+            "    そうでなければ:",
+            "        data_traffic_fee = {{blank:J}}",
+            "    data_traffic_fee {{blank:K}} (1 + 0.1)",
+            "    表示する(data_traffic_fee, \"円\")"
+          ],
+          "blanks": [
+            {
+              "id": "A",
+              "label": "ア",
+              "size": "medium"
+            },
+            {
+              "id": "B",
+              "label": "イ",
+              "size": "medium"
+            },
+            {
+              "id": "C",
+              "label": "ウ",
+              "size": "medium"
+            },
+            {
+              "id": "D",
+              "label": "エ",
+              "size": "medium"
+            },
+            {
+              "id": "E",
+              "label": "オ",
+              "size": "medium"
+            },
+            {
+              "id": "F",
+              "label": "カ",
+              "size": "medium"
+            },
+            {
+              "id": "G",
+              "label": "キ",
+              "size": "medium"
+            },
+            {
+              "id": "H",
+              "label": "ク",
+              "size": "medium"
+            },
+            {
+              "id": "I",
+              "label": "ケ",
+              "size": "medium"
+            },
+            {
+              "id": "J",
+              "label": "コ",
+              "size": "medium"
+            },
+            {
+              "id": "K",
+              "label": "サ",
+              "size": "medium"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "通信量は小数第1位までに処理された状態で入力されるものとする。空欄アは03行目と06行目で共通する。"
+        },
+        {
+          "type": "text",
+          "content": "プログラムの空欄ア～サに入れるものとして最も適当なものを、それぞれの解答群から選べ。"
+        }
+      ]
+    }
+  },
+  "response_spec": {
+    "version": 1,
+    "blanks": [
+      {
+        "id": "A",
+        "label": "ア",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "B",
+        "label": "イ",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "C",
+        "label": "ウ",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "D",
+        "label": "エ",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "E",
+        "label": "オ",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "F",
+        "label": "カ",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "G",
+        "label": "キ",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "H",
+        "label": "ク",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "I",
+        "label": "ケ",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "J",
+        "label": "コ",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "K",
+        "label": "サ",
+        "answer_group_key": "G02"
+      }
+    ]
+  },
+  "choices": [
+    {
+      "answer_group_key": "G01",
+      "option_key": "0",
+      "choice": "<",
+      "commentary": "指定された値未満かどうかを判定する。ア、エ、キの正解。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "1",
+      "choice": ">",
+      "commentary": "指定された値より大きいかどうかを判定する。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "2",
+      "choice": "<=",
+      "commentary": "境界値を含んでしまうため、今回の料金区分には適さない。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "3",
+      "choice": ">=",
+      "commentary": "指定された値以上かどうかを判定する。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "4",
+      "choice": "!=",
+      "commentary": "二つの値が異なるかどうかを判定する。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "5",
+      "choice": "0",
+      "commentary": "入力値の有効範囲の下限である。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "6",
+      "choice": "3",
+      "commentary": "最も安い料金区分の上限となる境界値。イの正解。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "7",
+      "choice": "10",
+      "commentary": "2番目の料金区分の上限となる境界値。オの正解。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "8",
+      "choice": "20",
+      "commentary": "3番目の料金区分の上限となる境界値。クの正解。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "9",
+      "choice": "980",
+      "commentary": "0GB以上3GB未満の税別料金。ウの正解。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "10",
+      "choice": "1480",
+      "commentary": "3GB以上10GB未満の税別料金。カの正解。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "11",
+      "choice": "1980",
+      "commentary": "10GB以上20GB未満の税別料金。ケの正解。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "12",
+      "choice": "2980",
+      "commentary": "20GB以上の税別料金。コの正解。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "0",
+      "choice": "= data_traffic_fee +",
+      "commentary": "税別料金に1.1を加える処理となるため誤り。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "1",
+      "choice": "= data_traffic_fee -",
+      "commentary": "税別料金から1.1を引く処理となるため誤り。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "2",
+      "choice": "= data_traffic_fee *",
+      "commentary": "税別料金を1.1倍することで税込み料金を求められる。正解。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "3",
+      "choice": "= data_traffic_fee /",
+      "commentary": "税別料金を1.1で割る処理となるため誤り。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "4",
+      "choice": "= data_traffic_fee %",
+      "commentary": "剰余を求める処理であり、消費税を加えることはできない。"
+    }
+  ],
+  "answer": {
+    "correct_responses": {
+      "A": "0",
+      "B": "6",
+      "C": "9",
+      "D": "0",
+      "E": "7",
+      "F": "10",
+      "G": "0",
+      "H": "8",
+      "I": "11",
+      "J": "12",
+      "K": "2"
+    },
+    "content_blocks": {
+      "version": 1,
+      "explanation_layout": "four_principles",
+      "blocks": [
+        {
+          "type": "section",
+          "title": "SECTION1｜正解・重要ポイント",
+          "collapsible": false,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "ア：⓪／イ：⑥／ウ：⑨／エ：⓪／オ：⑦／カ：⑩／キ：⓪／ク：⑧／ケ：⑪／コ：⑫／サ：②"
+            },
+            {
+              "type": "text",
+              "content": "「そうでなくもし」を使った条件分岐では、それ以前の条件が成立しなかったことを利用して、条件式を簡潔に表すことができる。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "data_traffic = 【外部からの入力】",
+                "data_traffic_fee = 0",
+                "もし data_traffic < 0 ならば:",
+                "    表示する(\"通信量が不正な値です\")",
+                "そうでなければ:",
+                "    もし data_traffic < 3 ならば:",
+                "        data_traffic_fee = 980",
+                "    そうでなくもし data_traffic < 10 ならば:",
+                "        data_traffic_fee = 1480",
+                "    そうでなくもし data_traffic < 20 ならば:",
+                "        data_traffic_fee = 1980",
+                "    そうでなければ:",
+                "        data_traffic_fee = 2980",
+                "    data_traffic_fee = data_traffic_fee * (1 + 0.1)",
+                "    表示する(data_traffic_fee, \"円\")"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION2｜4原則に基づく解説",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "section",
+              "title": "原則①：何を解決したいのかをつかむ",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "今回のプログラムは、入力値の確認、税別料金の決定、消費税の加算、料金の表示という処理で構成されている。入力値の確認と、料金を決定する処理は別の処理である。また、消費税を加える処理は、どの料金が選ばれた場合でも共通して行われる。"
+                },
+                {
+                  "type": "text",
+                  "content": "通信量の入力→入力値は正しいか→いいえ：エラー表示・終了／はい：税別料金を決定→消費税を加える→料金を表示する。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則②：「やろうとしていること」をコードから見つけよう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "問題文に書かれている処理を、完成コードから探してみよう。"
+                },
+                {
+                  "type": "code_link",
+                  "title": "問題文の処理とコードの対応",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "data_traffic = 【外部からの入力】",
+                      "data_traffic_fee = 0",
+                      "もし data_traffic < 0 ならば:",
+                      "    表示する(\"通信量が不正な値です\")",
+                      "そうでなければ:",
+                      "    もし data_traffic < 3 ならば:",
+                      "        data_traffic_fee = 980",
+                      "    そうでなくもし data_traffic < 10 ならば:",
+                      "        data_traffic_fee = 1480",
+                      "    そうでなくもし data_traffic < 20 ならば:",
+                      "        data_traffic_fee = 1980",
+                      "    そうでなければ:",
+                      "        data_traffic_fee = 2980",
+                      "    data_traffic_fee = data_traffic_fee * (1 + 0.1)",
+                      "    表示する(data_traffic_fee, \"円\")"
+                    ]
+                  },
+                  "items": [
+                    {
+                      "id": "p1",
+                      "label": "通信量を入力する",
+                      "targets": [
+                        {
+                          "line": 1
+                        }
+                      ],
+                      "explanation": "通信量を入力する処理を確認する。"
+                    },
+                    {
+                      "id": "p2",
+                      "label": "不正な値かどうかを確認する",
+                      "targets": [
+                        {
+                          "line": 3
+                        },
+                        {
+                          "line": 4
+                        }
+                      ],
+                      "explanation": "不正な値かどうかを確認する処理を確認する。"
+                    },
+                    {
+                      "id": "p3",
+                      "label": "正しい値の場合に料金を計算する",
+                      "targets": [
+                        {
+                          "line": 5
+                        },
+                        {
+                          "line": 6
+                        },
+                        {
+                          "line": 7
+                        },
+                        {
+                          "line": 8
+                        },
+                        {
+                          "line": 9
+                        },
+                        {
+                          "line": 10
+                        },
+                        {
+                          "line": 11
+                        },
+                        {
+                          "line": 12
+                        },
+                        {
+                          "line": 13
+                        },
+                        {
+                          "line": 14
+                        },
+                        {
+                          "line": 15
+                        }
+                      ],
+                      "explanation": "正しい値の場合に料金を計算する処理を確認する。"
+                    },
+                    {
+                      "id": "p4",
+                      "label": "通信量の少ない範囲から判定する",
+                      "targets": [
+                        {
+                          "line": 6
+                        },
+                        {
+                          "line": 7
+                        },
+                        {
+                          "line": 8
+                        },
+                        {
+                          "line": 9
+                        },
+                        {
+                          "line": 10
+                        },
+                        {
+                          "line": 11
+                        },
+                        {
+                          "line": 12
+                        },
+                        {
+                          "line": 13
+                        }
+                      ],
+                      "explanation": "通信量の少ない範囲から判定する処理を確認する。"
+                    },
+                    {
+                      "id": "p5",
+                      "label": "消費税を加える",
+                      "targets": [
+                        {
+                          "line": 14
+                        }
+                      ],
+                      "explanation": "消費税を加える処理を確認する。"
+                    },
+                    {
+                      "id": "p6",
+                      "label": "税込み料金を表示する",
+                      "targets": [
+                        {
+                          "line": 15
+                        }
+                      ],
+                      "explanation": "税込み料金を表示する処理を確認する。"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "14行目と15行目は、料金を決定する内側の条件分岐の外にある。しかし、入力値が正しい場合に実行される05行目の処理ブロックには含まれている。このように、どの処理ブロックに含まれているのかを確認することも大切である。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則③：図やトレース表を書こう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "数直線を利用して考えよう。例えば、通信量が7GBの場合、7は0未満ではなく、3未満でもないが、10未満である。この時点で、7が3以上10未満の範囲に含まれていることが分かる。"
+                },
+                {
+                  "type": "text",
+                  "content": "条件分岐の実行結果を比較してみよう。判定順序を逆にした場合にも注目しよう。例えば、最初に20GB未満かどうかを判定すると、2GBのような通信量についても条件が成立してしまう。条件式が正しくても、判定順序によっては意図した結果にならない。"
+                },
+                {
+                  "type": "text",
+                  "content": "条件分岐を含むプログラムでは、条件が切り替わる境界付近の数値を確認することが重要である。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "通信量",
+                    "税別料金",
+                    "税込み料金"
+                  ],
+                  "rows": [
+                    [
+                      "-0.1",
+                      "エラー",
+                      "―"
+                    ],
+                    [
+                      "0",
+                      "980",
+                      "1078"
+                    ],
+                    [
+                      "2.9",
+                      "980",
+                      "1078"
+                    ],
+                    [
+                      "3.0",
+                      "1480",
+                      "1628"
+                    ],
+                    [
+                      "9.9",
+                      "1480",
+                      "1628"
+                    ],
+                    [
+                      "10.0",
+                      "1980",
+                      "2178"
+                    ],
+                    [
+                      "19.9",
+                      "1980",
+                      "2178"
+                    ],
+                    [
+                      "20.0",
+                      "2980",
+                      "3278"
+                    ]
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "消費税率が10%の場合、税込み料金は「税別料金＋税別料金×0.1」となる。これを整理すると「税別料金×(1＋0.1)」となる。したがって正解は②である。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則④：「具体例」を「一般的な処理」に置き換える",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "今回のような条件分岐は、通信料金以外にも利用できる。例えば、テストの得点に応じて評価を決定する場合を考えてみよう。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "得点",
+                    "評価"
+                  ],
+                  "rows": [
+                    [
+                      "80点以上",
+                      "A"
+                    ],
+                    [
+                      "60点以上80点未満",
+                      "B"
+                    ],
+                    [
+                      "60点未満",
+                      "C"
+                    ]
+                  ]
+                },
+                {
+                  "type": "code",
+                  "language": "pseudocode",
+                  "start_line": 1,
+                  "line_numbers": true,
+                  "indent_style": "scope",
+                  "indent_size": 4,
+                  "lines": [
+                    "もし score >= 80 ならば:",
+                    "    hyouka = \"A\"",
+                    "そうでなくもし score >= 60 ならば:",
+                    "    hyouka = \"B\"",
+                    "そうでなければ:",
+                    "    hyouka = \"C\""
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "通信料金の問題では小さい値から、得点の問題では大きい値から判定している。どちらも、先に判定した条件が成立しなかったことを利用している点では同じである。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION4｜この問題から学べること",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "境界値に注目する習慣を身に付けよう。プログラムが正しく動作するかどうかを確認するとき、適当な値を入力するだけでは、不具合を見つけられない場合がある。条件式がx < 10であれば、9、10、11などの値を使って確認する。このような考え方は、ソフトウェアのテストにおける境界値分析にもつながる。"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

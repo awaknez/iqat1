@@ -1,0 +1,531 @@
+{
+  "version": 1,
+  "material_series": "preexam_2027_basic",
+  "material_code": "PB17",
+  "material_title": "曜日の表示",
+  "material_difficulty": 2,
+  "question": {
+    "text": "曜日の表示",
+    "hint": "配列の添字は0から始まる。入力された数値を利用して曜日を取り出すには、添字に何を指定すればよいか考えてみよう。",
+    "content_blocks": {
+      "version": 1,
+      "blocks": [
+        {
+          "type": "text",
+          "content": "ハルトさんは、入力された数値に応じて曜日を表示するプログラムを作成することにした。\n入力する数値と曜日の対応関係は、次の表のとおりである。"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "headers": [
+            "入力する数値",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "rows": [
+            [
+              "曜日",
+              "日曜日",
+              "月曜日",
+              "火曜日",
+              "水曜日",
+              "木曜日",
+              "金曜日",
+              "土曜日"
+            ]
+          ],
+          "caption": "数値と曜日の対応"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさんは、入力された数値に対応する曜日を配列から取り出し、「今日は〇曜日」と表示することにした。\nただし、金曜日の場合だけ、通常とは異なるメッセージを表示する。"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "headers": [
+            "入力する数値",
+            "表示内容"
+          ],
+          "rows": [
+            [
+              "0",
+              "今日は日曜日"
+            ],
+            [
+              "2",
+              "今日は火曜日"
+            ],
+            [
+              "5",
+              "今日は金曜日だ！！！"
+            ],
+            [
+              "6",
+              "今日は土曜日"
+            ]
+          ],
+          "caption": "表示内容の例"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさんは、曜日を順番に格納した配列Daysを用意し、次のプログラムを作成した。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "# 曜日を格納する配列",
+            "Days = [\"日曜日\", \"月曜日\", \"火曜日\", \"水曜日\", \"木曜日\", \"金曜日\", \"土曜日\"]",
+            "# 表示したい曜日に対応する数値を入力する",
+            "day = 【外部からの入力】",
+            "もし day == {{blank:A}} ならば:",
+            "    表示する(\"今日は\", {{blank:B}}, \"だ！！！\")",
+            "そうでなければ:",
+            "    表示する(\"今日は\", {{blank:B}})"
+          ],
+          "blanks": [
+            {
+              "id": "A",
+              "label": "ア",
+              "size": "medium"
+            },
+            {
+              "id": "B",
+              "label": "イ",
+              "size": "medium"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "なお、入力される数値は0から6までの整数とする。"
+        },
+        {
+          "type": "text",
+          "content": "空欄ア、イに入れるものとして最も適当なものを、それぞれの解答群から選べ。"
+        }
+      ]
+    }
+  },
+  "response_spec": {
+    "version": 1,
+    "blanks": [
+      {
+        "id": "A",
+        "label": "ア",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "B",
+        "label": "イ",
+        "answer_group_key": "G02"
+      }
+    ]
+  },
+  "choices": [
+    {
+      "answer_group_key": "G01",
+      "option_key": "0",
+      "choice": "0",
+      "commentary": "0は日曜日に対応する。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "1",
+      "choice": "1",
+      "commentary": "1は月曜日に対応する。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "2",
+      "choice": "2",
+      "commentary": "2は火曜日に対応する。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "3",
+      "choice": "3",
+      "commentary": "3は水曜日に対応する。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "4",
+      "choice": "4",
+      "commentary": "4は木曜日に対応する。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "5",
+      "choice": "5",
+      "commentary": "5は金曜日に対応する。空欄アの正解。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "6",
+      "choice": "6",
+      "commentary": "6は土曜日に対応する。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "0",
+      "choice": "day[Days]",
+      "commentary": "配列名と添字の関係が逆になっている。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "1",
+      "choice": "Days[5]",
+      "commentary": "入力された数値に関係なく、金曜日を取り出す。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "2",
+      "choice": "day[5]",
+      "commentary": "dayは整数が代入された変数であり、配列ではない。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "3",
+      "choice": "Days[day]",
+      "commentary": "入力された数値を添字として曜日を取り出すことができる。空欄イの正解。"
+    }
+  ],
+  "answer": {
+    "correct_responses": {
+      "A": "5",
+      "B": "3"
+    },
+    "content_blocks": {
+      "version": 1,
+      "explanation_layout": "four_principles",
+      "blocks": [
+        {
+          "type": "section",
+          "title": "SECTION1｜正解・重要ポイント",
+          "collapsible": false,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "ア：⑤ 5／イ：③ Days[day]"
+            },
+            {
+              "type": "text",
+              "content": "配列の添字には、具体的な数値だけでなく、変数を使用することもできる。変数を利用することで、入力された数値に応じて取り出す要素を変更できる。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "# 曜日を格納する配列",
+                "Days = [\"日曜日\", \"月曜日\", \"火曜日\", \"水曜日\", \"木曜日\", \"金曜日\", \"土曜日\"]",
+                "# 表示したい曜日に対応する数値を入力する",
+                "day = 【外部からの入力】",
+                "もし day == 5 ならば:",
+                "    表示する(\"今日は\", Days[day], \"だ！！！\")",
+                "そうでなければ:",
+                "    表示する(\"今日は\", Days[day])"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION2｜4原則に基づく解説",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "section",
+              "title": "原則①：何を解決したいのかをつかむ",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "今回のプログラムで実現したいことは、入力された数値に対応する曜日を表示することと、金曜日の場合だけ表示するメッセージを変更することの二つである。曜日ごとに七つの条件分岐を作る必要はない。配列を利用すれば、入力された数値に対応する曜日を取り出すことができるからである。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則②：「やろうとしていること」をコードから見つけよう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "特に注目したいのは、06行目と08行目で共通して使用されているDays[day]である。金曜日であっても、それ以外の曜日であっても、配列から曜日を取り出す処理は同じである。"
+                },
+                {
+                  "type": "code_link",
+                  "title": "問題文の処理とコードの対応",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "# 曜日を格納する配列",
+                      "Days = [\"日曜日\", \"月曜日\", \"火曜日\", \"水曜日\", \"木曜日\", \"金曜日\", \"土曜日\"]",
+                      "# 表示したい曜日に対応する数値を入力する",
+                      "day = 【外部からの入力】",
+                      "もし day == 5 ならば:",
+                      "    表示する(\"今日は\", Days[day], \"だ！！！\")",
+                      "そうでなければ:",
+                      "    表示する(\"今日は\", Days[day])"
+                    ]
+                  },
+                  "items": [
+                    {
+                      "id": "p1",
+                      "label": "曜日を順番に格納した配列を用意する",
+                      "targets": [
+                        {
+                          "line": 2
+                        }
+                      ],
+                      "explanation": "Daysに曜日を順番に格納する。"
+                    },
+                    {
+                      "id": "p2",
+                      "label": "数値を入力する",
+                      "targets": [
+                        {
+                          "line": 4
+                        }
+                      ],
+                      "explanation": "変数dayに入力値を代入する。"
+                    },
+                    {
+                      "id": "p3",
+                      "label": "入力された数値に対応する曜日を取り出す",
+                      "targets": [
+                        {
+                          "line": 6,
+                          "text": "Days[day]"
+                        },
+                        {
+                          "line": 8,
+                          "text": "Days[day]"
+                        }
+                      ],
+                      "explanation": "金曜日でもそれ以外でもDays[day]を使う。"
+                    },
+                    {
+                      "id": "p4",
+                      "label": "金曜日の場合だけ表示内容を変更する",
+                      "targets": [
+                        {
+                          "line": 5
+                        },
+                        {
+                          "line": 6
+                        }
+                      ],
+                      "explanation": "day == 5のとき特別なメッセージを表示する。"
+                    },
+                    {
+                      "id": "p5",
+                      "label": "金曜日以外の場合は通常のメッセージを表示する",
+                      "targets": [
+                        {
+                          "line": 7
+                        },
+                        {
+                          "line": 8
+                        }
+                      ],
+                      "explanation": "通常のメッセージを表示する。"
+                    }
+                  ]
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "問題文の処理",
+                    "対応コード"
+                  ],
+                  "rows": [
+                    [
+                      "曜日を順番に格納した配列を用意する",
+                      "02行目"
+                    ],
+                    [
+                      "数値を入力する",
+                      "04行目"
+                    ],
+                    [
+                      "入力された数値に対応する曜日を取り出す",
+                      "06行目と08行目のDays[day]"
+                    ],
+                    [
+                      "金曜日の場合だけ表示内容を変更する",
+                      "05～06行目"
+                    ],
+                    [
+                      "金曜日以外の場合は通常のメッセージを表示する",
+                      "07～08行目"
+                    ]
+                  ],
+                  "caption": "処理と対応コード"
+                },
+                {
+                  "type": "text",
+                  "content": "配列Daysでは、金曜日の添字は5である。したがって、day == 5とすることで、金曜日の場合だけ条件が成立する。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則③：図やトレース表を書こう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "例えば、変数dayに2が代入されている場合を考えてみよう。Days[day]はDays[2]となり、配列Daysの添字2に格納されている「火曜日」が取り出される。day == 5という条件は成立しないため、08行目の処理が行われる。したがって、「今日は火曜日」と表示される。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "0",
+                    "1",
+                    "2",
+                    "3",
+                    "4",
+                    "5",
+                    "6"
+                  ],
+                  "rows": [
+                    [
+                      "日曜日",
+                      "月曜日",
+                      "火曜日",
+                      "水曜日",
+                      "木曜日",
+                      "金曜日",
+                      "土曜日"
+                    ]
+                  ],
+                  "caption": "day = 2の場合",
+                  "highlights": [
+                    {
+                      "row": 0,
+                      "column": 2,
+                      "variant": "focus"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則④：「具体例」を「一般的な処理」に置き換える",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "配列の添字に具体的な数値を使用する場合と、変数を使用する場合を比較しよう。Days[5]では常に金曜日を取り出す。一方、Days[day]では変数dayの値によって取り出す曜日が変化する。このように、添字に変数を使用することで、さまざまな入力に対応できるプログラムを作成できる。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "添字の指定方法",
+                    "取り出す要素"
+                  ],
+                  "rows": [
+                    [
+                      "Days[5]",
+                      "常に金曜日"
+                    ],
+                    [
+                      "Days[day]",
+                      "変数dayの値に応じた曜日"
+                    ]
+                  ],
+                  "caption": "添字の指定方法"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION4｜この問題から学べること",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "番号とデータを対応させる処理"
+            },
+            {
+              "type": "text",
+              "content": "番号とデータを対応させる処理には、配列を活用できる。例えば、商品番号と商品名を対応させる場合を考えてみよう。商品番号、選択肢の番号、月を表す番号など、番号に対応するデータを取り出す処理はさまざまな場面で利用できる。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "Menu = [\"カレー\", \"うどん\", \"ラーメン\", \"定食\"]",
+                "number = 2",
+                "表示する(Menu[number])"
+              ]
+            },
+            {
+              "type": "table",
+              "style": "standard",
+              "headers": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "rows": [
+                [
+                  "カレー",
+                  "うどん",
+                  "ラーメン",
+                  "定食"
+                ]
+              ],
+              "caption": "Menu（number = 2）",
+              "highlights": [
+                {
+                  "row": 0,
+                  "column": 2,
+                  "variant": "focus"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

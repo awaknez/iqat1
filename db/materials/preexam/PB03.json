@@ -1,0 +1,696 @@
+{
+  "version": 1,
+  "material_series": "preexam_2027_basic",
+  "material_code": "PB03",
+  "material_title": "条件によって処理を切り替える",
+  "material_difficulty": 2,
+  "question": {
+    "text": "条件によって処理を切り替える",
+    "hint": "「合計」と「3以下」に対応する演算子を考えよう。",
+    "content_blocks": {
+      "version": 1,
+      "blocks": [
+        {
+          "type": "text",
+          "content": "ハルトさんは、入力された値に応じて計算方法を切り替えるプログラムを作成することにした。 プログラムでは、3つの正の整数を入力し、変数a、b、cにそれぞれ代入する。 その後、次の手順で処理を行う。\n1. 変数aと変数bの合計を求め、変数abに代入する。\n2. 変数cの値が3以下であるかどうかを調べる。\n3. 3以下であれば、求めた合計をcの値で割り、結果を表示する。\n4. そうでなければ、求めた合計にcの値を掛け、結果を表示する。\nハルトさんが作成したプログラムは次のとおりである。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "a = 【外部からの入力】",
+            "b = 【外部からの入力】",
+            "c = 【外部からの入力】",
+            "ab = {{blank:A}}",
+            "もし c {{blank:B}} 3 ならば:",
+            "    d = ab / c",
+            "    表示する(d)",
+            "そうでなければ:",
+            "    d = ab * c",
+            "    表示する(d)"
+          ],
+          "blanks": [
+            {
+              "id": "A",
+              "label": "ア",
+              "size": "medium"
+            },
+            {
+              "id": "B",
+              "label": "イ",
+              "size": "medium"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "空欄ア、イに入れるものとして最も適当なものを、それぞれの解答群から選べ。"
+        }
+      ]
+    }
+  },
+  "response_spec": {
+    "version": 1,
+    "blanks": [
+      {
+        "id": "A",
+        "label": "ア",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "B",
+        "label": "イ",
+        "answer_group_key": "G02"
+      }
+    ]
+  },
+  "choices": [
+    {
+      "answer_group_key": "G01",
+      "option_key": "0",
+      "choice": "a - b",
+      "commentary": "不正解。aからbを引く減算である。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "1",
+      "choice": "a * b",
+      "commentary": "不正解。aとbを掛ける乗算である。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "2",
+      "choice": "a + b",
+      "commentary": "正解。aとbの合計を求める加算である。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "3",
+      "choice": "a % b",
+      "commentary": "不正解。aをbで割った余りを求める。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "0",
+      "choice": "<",
+      "commentary": "不正解。3未満であり、3を含まない。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "1",
+      "choice": ">",
+      "commentary": "不正解。3より大きい場合の条件である。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "2",
+      "choice": "<=",
+      "commentary": "正解。3以下であり、3を含む。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "3",
+      "choice": ">=",
+      "commentary": "不正解。3以上であり、3より大きい場合も含む。"
+    }
+  ],
+  "answer": {
+    "correct_responses": {
+      "A": "2",
+      "B": "2"
+    },
+    "content_blocks": {
+      "version": 1,
+      "explanation_layout": "four_principles",
+      "blocks": [
+        {
+          "type": "section",
+          "title": "SECTION1｜正解・重要ポイント",
+          "collapsible": false,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "ア：② a + b イ：② <= 「合計を求める」は加算処理、「3以下」は比較演算子 <= に対応する。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "a = 【外部からの入力】",
+                "b = 【外部からの入力】",
+                "c = 【外部からの入力】",
+                "ab = a + b",
+                "もし c <= 3 ならば:",
+                "    d = ab / c",
+                "    表示する(d)",
+                "そうでなければ:",
+                "    d = ab * c",
+                "    表示する(d)"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION2｜4原則に基づく解説",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "section",
+              "title": "原則①：何を解決したいのかをつかむ",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "3つの正の整数を入力し、aとbの合計をcに応じて割るか掛けるかを切り替え、結果を表示する。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則②：「やろうとしていること」をコードから見つけよう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "問題文に記載されている処理手順と、プログラムの各行を対応させてみよう。"
+                },
+                {
+                  "type": "code_link",
+                  "title": "問題文の処理とコードの対応",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "a = 【外部からの入力】",
+                      "b = 【外部からの入力】",
+                      "c = 【外部からの入力】",
+                      "ab = a + b",
+                      "もし c <= 3 ならば:",
+                      "    d = ab / c",
+                      "    表示する(d)",
+                      "そうでなければ:",
+                      "    d = ab * c",
+                      "    表示する(d)"
+                    ]
+                  },
+                  "items": [
+                    {
+                      "id": "p1",
+                      "label": "3つの正の整数を入力する",
+                      "targets": [
+                        {
+                          "line": 1
+                        },
+                        {
+                          "line": 2
+                        },
+                        {
+                          "line": 3
+                        }
+                      ],
+                      "explanation": "外部から入力された値を、それぞれの変数に代入する。"
+                    },
+                    {
+                      "id": "p2",
+                      "label": "aとbの合計を求める",
+                      "targets": [
+                        {
+                          "line": 4
+                        }
+                      ],
+                      "explanation": "合計を求めるため、算術演算子 + を使用する。空欄アは a + b となる。"
+                    },
+                    {
+                      "id": "p3",
+                      "label": "cの値が3以下であるか調べる",
+                      "targets": [
+                        {
+                          "line": 5
+                        }
+                      ],
+                      "explanation": "3以下には3も含まれる。空欄イには <= が入る。"
+                    },
+                    {
+                      "id": "p4",
+                      "label": "3以下であれば合計をcで割る",
+                      "targets": [
+                        {
+                          "line": 6
+                        },
+                        {
+                          "line": 7
+                        }
+                      ],
+                      "explanation": "条件を満たした場合は除算を行い、その結果を表示する。"
+                    },
+                    {
+                      "id": "p5",
+                      "label": "そうでなければ合計にcを掛ける",
+                      "targets": [
+                        {
+                          "line": 8
+                        },
+                        {
+                          "line": 9
+                        },
+                        {
+                          "line": 10
+                        }
+                      ],
+                      "explanation": "条件を満たさなかった場合は乗算を行い、その結果を表示する。"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則③：図やトレース表を書こう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "条件分岐では、条件を満たす場合と満たさない場合の両方を考えてみよう。a=8、b=4とし、cを1～6に変える。特に3から4に変更すると実行される処理が切り替わることに注目。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "a",
+                    "b",
+                    "c",
+                    "ab",
+                    "c <= 3",
+                    "d（表示結果）"
+                  ],
+                  "rows": [
+                    [
+                      8,
+                      4,
+                      1,
+                      12,
+                      "真",
+                      12
+                    ],
+                    [
+                      8,
+                      4,
+                      2,
+                      12,
+                      "真",
+                      6
+                    ],
+                    [
+                      8,
+                      4,
+                      3,
+                      12,
+                      "真",
+                      4
+                    ],
+                    [
+                      8,
+                      4,
+                      4,
+                      12,
+                      "偽",
+                      48
+                    ],
+                    [
+                      8,
+                      4,
+                      5,
+                      12,
+                      "偽",
+                      60
+                    ],
+                    [
+                      8,
+                      4,
+                      6,
+                      12,
+                      "偽",
+                      72
+                    ]
+                  ],
+                  "caption": "cを1～6に変更した場合"
+                },
+                {
+                  "type": "step_trace",
+                  "title": "c = 3 のときの処理",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "a = 【外部からの入力】",
+                      "b = 【外部からの入力】",
+                      "c = 【外部からの入力】",
+                      "ab = a + b",
+                      "もし c <= 3 ならば:",
+                      "    d = ab / c",
+                      "    表示する(d)",
+                      "そうでなければ:",
+                      "    d = ab * c",
+                      "    表示する(d)"
+                    ]
+                  },
+                  "variables": [
+                    {
+                      "id": "a",
+                      "label": "a"
+                    },
+                    {
+                      "id": "b",
+                      "label": "b"
+                    },
+                    {
+                      "id": "c",
+                      "label": "c"
+                    },
+                    {
+                      "id": "ab",
+                      "label": "ab"
+                    },
+                    {
+                      "id": "d",
+                      "label": "d"
+                    }
+                  ],
+                  "display": {
+                    "variables": true,
+                    "arrows": false,
+                    "trace_table": true,
+                    "compact": true,
+                    "trace_initial": false
+                  },
+                  "steps": [
+                    {
+                      "label": "実行前",
+                      "targets": [],
+                      "values": {
+                        "a": null,
+                        "b": null,
+                        "c": null,
+                        "ab": null,
+                        "d": null
+                      },
+                      "explanation": "変数に値を代入する前の状態。"
+                    },
+                    {
+                      "label": "3つの値を入力",
+                      "targets": [
+                        {
+                          "line": 1
+                        },
+                        {
+                          "line": 2
+                        },
+                        {
+                          "line": 3
+                        }
+                      ],
+                      "values": {
+                        "a": 8,
+                        "b": 4,
+                        "c": 3,
+                        "ab": null,
+                        "d": null
+                      },
+                      "explanation": "a=8、b=4、c=3を入力する。"
+                    },
+                    {
+                      "label": "合計を求める",
+                      "targets": [
+                        {
+                          "line": 4
+                        }
+                      ],
+                      "values": {
+                        "a": 8,
+                        "b": 4,
+                        "c": 3,
+                        "ab": 12,
+                        "d": null
+                      },
+                      "explanation": "ab = 8 + 4 = 12。"
+                    },
+                    {
+                      "label": "条件を判定",
+                      "targets": [
+                        {
+                          "line": 5
+                        }
+                      ],
+                      "values": {
+                        "a": 8,
+                        "b": 4,
+                        "c": 3,
+                        "ab": 12,
+                        "d": null
+                      },
+                      "explanation": "3 <= 3 は真。割り算の処理へ進む。"
+                    },
+                    {
+                      "label": "計算する",
+                      "targets": [
+                        {
+                          "line": 6
+                        }
+                      ],
+                      "values": {
+                        "a": 8,
+                        "b": 4,
+                        "c": 3,
+                        "ab": 12,
+                        "d": 4
+                      },
+                      "explanation": "12 / 3 = 4。"
+                    },
+                    {
+                      "label": "表示する",
+                      "targets": [
+                        {
+                          "line": 7
+                        }
+                      ],
+                      "values": {
+                        "a": 8,
+                        "b": 4,
+                        "c": 3,
+                        "ab": 12,
+                        "d": 4
+                      },
+                      "explanation": "結果は4。"
+                    }
+                  ]
+                },
+                {
+                  "type": "step_trace",
+                  "title": "c = 4 のときの処理",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "a = 【外部からの入力】",
+                      "b = 【外部からの入力】",
+                      "c = 【外部からの入力】",
+                      "ab = a + b",
+                      "もし c <= 3 ならば:",
+                      "    d = ab / c",
+                      "    表示する(d)",
+                      "そうでなければ:",
+                      "    d = ab * c",
+                      "    表示する(d)"
+                    ]
+                  },
+                  "variables": [
+                    {
+                      "id": "a",
+                      "label": "a"
+                    },
+                    {
+                      "id": "b",
+                      "label": "b"
+                    },
+                    {
+                      "id": "c",
+                      "label": "c"
+                    },
+                    {
+                      "id": "ab",
+                      "label": "ab"
+                    },
+                    {
+                      "id": "d",
+                      "label": "d"
+                    }
+                  ],
+                  "display": {
+                    "variables": true,
+                    "arrows": false,
+                    "trace_table": true,
+                    "compact": true,
+                    "trace_initial": false
+                  },
+                  "steps": [
+                    {
+                      "label": "実行前",
+                      "targets": [],
+                      "values": {
+                        "a": null,
+                        "b": null,
+                        "c": null,
+                        "ab": null,
+                        "d": null
+                      },
+                      "explanation": "変数に値を代入する前の状態。"
+                    },
+                    {
+                      "label": "3つの値を入力",
+                      "targets": [
+                        {
+                          "line": 1
+                        },
+                        {
+                          "line": 2
+                        },
+                        {
+                          "line": 3
+                        }
+                      ],
+                      "values": {
+                        "a": 8,
+                        "b": 4,
+                        "c": 4,
+                        "ab": null,
+                        "d": null
+                      },
+                      "explanation": "a=8、b=4、c=4を入力する。"
+                    },
+                    {
+                      "label": "合計を求める",
+                      "targets": [
+                        {
+                          "line": 4
+                        }
+                      ],
+                      "values": {
+                        "a": 8,
+                        "b": 4,
+                        "c": 4,
+                        "ab": 12,
+                        "d": null
+                      },
+                      "explanation": "ab = 8 + 4 = 12。"
+                    },
+                    {
+                      "label": "条件を判定",
+                      "targets": [
+                        {
+                          "line": 5
+                        }
+                      ],
+                      "values": {
+                        "a": 8,
+                        "b": 4,
+                        "c": 4,
+                        "ab": 12,
+                        "d": null
+                      },
+                      "explanation": "4 <= 3 は偽。そうでなければの処理へ進む。"
+                    },
+                    {
+                      "label": "計算する",
+                      "targets": [
+                        {
+                          "line": 8
+                        },
+                        {
+                          "line": 9
+                        }
+                      ],
+                      "values": {
+                        "a": 8,
+                        "b": 4,
+                        "c": 4,
+                        "ab": 12,
+                        "d": 48
+                      },
+                      "explanation": "12 * 4 = 48。"
+                    },
+                    {
+                      "label": "表示する",
+                      "targets": [
+                        {
+                          "line": 10
+                        }
+                      ],
+                      "values": {
+                        "a": 8,
+                        "b": 4,
+                        "c": 4,
+                        "ab": 12,
+                        "d": 48
+                      },
+                      "explanation": "結果は48。"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則④：「具体例」を「一般的な処理」に置き換える",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "条件に境界値が含まれるかを確認し、条件を満たす場合と満たさない場合の処理を区別する。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION4｜この問題から学べること",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "条件分岐では境界値とその前後の値を確認する。"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

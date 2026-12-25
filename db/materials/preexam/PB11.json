@@ -1,0 +1,682 @@
+{
+  "version": 1,
+  "material_series": "preexam_2027_basic",
+  "material_code": "PB11",
+  "material_title": "繰り返しによる合計の計算",
+  "material_difficulty": 2,
+  "question": {
+    "text": "繰り返しによる合計の計算",
+    "hint": "xが10になったときにも加算処理を行う必要があるか考えてみよう。",
+    "content_blocks": {
+      "version": 1,
+      "blocks": [
+        {
+          "type": "text",
+          "content": "ハルトさんは、1から10までの整数をすべて加えた値を求めるプログラムを作成することにした。\n1+2+3+4+…+9+10=55\nハルトさんは、すべての整数を一つずつコードに記述するのではなく、繰り返し処理を利用することにした。\n\nハルトさん：1から10までの整数を順番に加えていけば、合計を求められますね。\n先生：そうですね。そのためには、次に加える整数と、それまでに加えた整数の合計を、それぞれ変数に記録しておくとよいでしょう。\nハルトさん：それまでの合計に整数を加えた後、次に加える整数を1増やすという処理を繰り返せばよいのですね。\n先生：あとは、10までの整数がすべて加えられるように、繰り返しの条件を設定しましょう。\n\nハルトさんは、次に加える整数を記録する変数xと、それまでの合計を記録する変数goukeiを用意し、次のプログラムを作成した。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "x = 1",
+            "goukei = 0",
+            "{{blank:A}}",
+            "    goukei = goukei + x",
+            "    x = x + 1",
+            "表示する(goukei)"
+          ],
+          "blanks": [
+            {
+              "id": "A",
+              "label": "ア",
+              "size": "medium"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "【実行結果】55\n空欄アに入れるものとして最も適当なものを、次の解答群から選べ。"
+        }
+      ]
+    }
+  },
+  "response_spec": {
+    "version": 1,
+    "blanks": [
+      {
+        "id": "A",
+        "label": "ア",
+        "answer_group_key": "G01"
+      }
+    ]
+  },
+  "choices": [
+    {
+      "answer_group_key": "G01",
+      "option_key": "0",
+      "choice": "x <= 10 の間繰り返す:",
+      "commentary": "10も加算されるため、合計は55となる。正解。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "1",
+      "choice": "x < 10 の間繰り返す:",
+      "commentary": "xが10になると繰り返しを終了するため、合計は45となる。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "2",
+      "choice": "x <= 11 の間繰り返す:",
+      "commentary": "11まで加算されるため、合計は66となる。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "3",
+      "choice": "x >= 10 の間繰り返す:",
+      "commentary": "初期値の1が条件を満たさないため、一度も加算されない。"
+    }
+  ],
+  "answer": {
+    "correct_responses": {
+      "A": "0"
+    },
+    "content_blocks": {
+      "version": 1,
+      "explanation_layout": "four_principles",
+      "blocks": [
+        {
+          "type": "section",
+          "title": "SECTION1｜正解・重要ポイント",
+          "collapsible": false,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "正解は⓪である。1から10までの整数をすべて加えるためには、変数xが10のときにも繰り返し処理を実行する必要がある。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "x = 1",
+                "goukei = 0",
+                "x <= 10 の間繰り返す:",
+                "    goukei = goukei + x",
+                "    x = x + 1",
+                "表示する(goukei)"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION2｜4原則に基づく解説",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "section",
+              "title": "原則①：何を解決したいのかをつかむ",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "1から10までの整数を順番に加え、合計を求めたい。繰り返し処理を利用すれば、1から10までの整数を一つずつ記述する必要がなくなる。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則②：「やろうとしていること」をコードから見つけよう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "会話文の処理表現をタップし、対応するコードを確認しよう。"
+                },
+                {
+                  "type": "code_link",
+                  "title": "問題文の処理とコードの対応",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "x = 1",
+                      "goukei = 0",
+                      "x <= 10 の間繰り返す:",
+                      "    goukei = goukei + x",
+                      "    x = x + 1",
+                      "表示する(goukei)"
+                    ]
+                  },
+                  "items": [
+                    {
+                      "id": "p1",
+                      "label": "次に加える整数を記録する",
+                      "targets": [
+                        {
+                          "line": 1
+                        }
+                      ],
+                      "explanation": "最初に加える整数は1なので、xの初期値を1とする。"
+                    },
+                    {
+                      "id": "p2",
+                      "label": "それまでに加えた整数の合計を記録する",
+                      "targets": [
+                        {
+                          "line": 2
+                        }
+                      ],
+                      "explanation": "まだ何も加えていないので、goukeiの初期値を0とする。"
+                    },
+                    {
+                      "id": "p3",
+                      "label": "それまでの合計に整数を加える",
+                      "targets": [
+                        {
+                          "line": 4
+                        }
+                      ],
+                      "explanation": "現在の合計にxを加え、その結果を再びgoukeiに代入する。"
+                    },
+                    {
+                      "id": "p4",
+                      "label": "次に加える整数を1増やす",
+                      "targets": [
+                        {
+                          "line": 5
+                        }
+                      ],
+                      "explanation": "次の繰り返し処理に備えてxを1増やす。"
+                    },
+                    {
+                      "id": "p5",
+                      "label": "10までの整数がすべて加えられるようにする",
+                      "targets": [
+                        {
+                          "line": 3
+                        }
+                      ],
+                      "explanation": "xが10のときにも繰り返す必要があるため、x <= 10とする。"
+                    },
+                    {
+                      "id": "p6",
+                      "label": "合計を表示する",
+                      "targets": [
+                        {
+                          "line": 6
+                        }
+                      ],
+                      "explanation": "繰り返し処理が終了した後に、最終的な合計を表示する。"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "特に04行目と05行目は、繰り返し処理で頻繁に登場する書き方である。04行目は累積加算、05行目は次の処理に備えた値の更新を行っている。"
+                },
+                {
+                  "type": "text",
+                  "content": "累積加算：合計が6、xが4の場合、6 + 4 = 10となり、goukeiの値は10になる。\n値の更新：xが4の場合、4 + 1 = 5となり、xの値は5になる。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則③：図やトレース表を書こう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "繰り返し処理の途中経過を1回ずつ確認してみよう。繰り返し条件によって、最終的な合計が異なることが分かる。重要なのは、10回目の繰り返し処理が終了した時点では、xの値は11になっていることである。繰り返し処理の実行前に条件を確認するため、xが11になった時点で繰り返し処理を終了する。"
+                },
+                {
+                  "type": "step_trace",
+                  "title": "1から10までの累積加算",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "x = 1",
+                      "goukei = 0",
+                      "x <= 10 の間繰り返す:",
+                      "    goukei = goukei + x",
+                      "    x = x + 1",
+                      "表示する(goukei)"
+                    ]
+                  },
+                  "variables": [
+                    {
+                      "id": "goukei",
+                      "label": "goukei"
+                    },
+                    {
+                      "id": "x",
+                      "label": "x"
+                    }
+                  ],
+                  "display": {
+                    "variables": true,
+                    "arrows": false,
+                    "trace_table": true,
+                    "compact": true,
+                    "trace_initial": false
+                  },
+                  "steps": [
+                    {
+                      "label": "繰り返し実行前",
+                      "targets": [],
+                      "values": {
+                        "goukei": 0,
+                        "x": 1
+                      },
+                      "explanation": "初期化後はx = 1、goukei = 0である。"
+                    },
+                    {
+                      "label": "1回目",
+                      "targets": [
+                        {
+                          "line": 3
+                        },
+                        {
+                          "line": 4
+                        },
+                        {
+                          "line": 5
+                        }
+                      ],
+                      "values": {
+                        "goukei": 1,
+                        "x": 2
+                      },
+                      "explanation": "1を加え、xを2に更新する。次の条件判定はTrue。"
+                    },
+                    {
+                      "label": "2回目",
+                      "targets": [
+                        {
+                          "line": 3
+                        },
+                        {
+                          "line": 4
+                        },
+                        {
+                          "line": 5
+                        }
+                      ],
+                      "values": {
+                        "goukei": 3,
+                        "x": 3
+                      },
+                      "explanation": "2を加え、xを3に更新する。次の条件判定はTrue。"
+                    },
+                    {
+                      "label": "3回目",
+                      "targets": [
+                        {
+                          "line": 3
+                        },
+                        {
+                          "line": 4
+                        },
+                        {
+                          "line": 5
+                        }
+                      ],
+                      "values": {
+                        "goukei": 6,
+                        "x": 4
+                      },
+                      "explanation": "3を加え、xを4に更新する。次の条件判定はTrue。"
+                    },
+                    {
+                      "label": "4回目",
+                      "targets": [
+                        {
+                          "line": 3
+                        },
+                        {
+                          "line": 4
+                        },
+                        {
+                          "line": 5
+                        }
+                      ],
+                      "values": {
+                        "goukei": 10,
+                        "x": 5
+                      },
+                      "explanation": "4を加え、xを5に更新する。次の条件判定はTrue。"
+                    },
+                    {
+                      "label": "5回目",
+                      "targets": [
+                        {
+                          "line": 3
+                        },
+                        {
+                          "line": 4
+                        },
+                        {
+                          "line": 5
+                        }
+                      ],
+                      "values": {
+                        "goukei": 15,
+                        "x": 6
+                      },
+                      "explanation": "5を加え、xを6に更新する。次の条件判定はTrue。"
+                    },
+                    {
+                      "label": "6回目",
+                      "targets": [
+                        {
+                          "line": 3
+                        },
+                        {
+                          "line": 4
+                        },
+                        {
+                          "line": 5
+                        }
+                      ],
+                      "values": {
+                        "goukei": 21,
+                        "x": 7
+                      },
+                      "explanation": "6を加え、xを7に更新する。次の条件判定はTrue。"
+                    },
+                    {
+                      "label": "7回目",
+                      "targets": [
+                        {
+                          "line": 3
+                        },
+                        {
+                          "line": 4
+                        },
+                        {
+                          "line": 5
+                        }
+                      ],
+                      "values": {
+                        "goukei": 28,
+                        "x": 8
+                      },
+                      "explanation": "7を加え、xを8に更新する。次の条件判定はTrue。"
+                    },
+                    {
+                      "label": "8回目",
+                      "targets": [
+                        {
+                          "line": 3
+                        },
+                        {
+                          "line": 4
+                        },
+                        {
+                          "line": 5
+                        }
+                      ],
+                      "values": {
+                        "goukei": 36,
+                        "x": 9
+                      },
+                      "explanation": "8を加え、xを9に更新する。次の条件判定はTrue。"
+                    },
+                    {
+                      "label": "9回目",
+                      "targets": [
+                        {
+                          "line": 3
+                        },
+                        {
+                          "line": 4
+                        },
+                        {
+                          "line": 5
+                        }
+                      ],
+                      "values": {
+                        "goukei": 45,
+                        "x": 10
+                      },
+                      "explanation": "9を加え、xを10に更新する。次の条件判定はTrue。"
+                    },
+                    {
+                      "label": "10回目",
+                      "targets": [
+                        {
+                          "line": 3
+                        },
+                        {
+                          "line": 4
+                        },
+                        {
+                          "line": 5
+                        }
+                      ],
+                      "values": {
+                        "goukei": 55,
+                        "x": 11
+                      },
+                      "explanation": "10を加え、xを11に更新する。次の条件判定はFalseとなる。"
+                    },
+                    {
+                      "label": "表示",
+                      "targets": [
+                        {
+                          "line": 6
+                        }
+                      ],
+                      "values": {
+                        "goukei": 55,
+                        "x": 11
+                      },
+                      "explanation": "繰り返しを終了し、合計55を表示する。"
+                    }
+                  ]
+                },
+                {
+                  "type": "table",
+                  "style": "trace",
+                  "headers": [
+                    "実行済み回数",
+                    "goukei",
+                    "x",
+                    "次の条件判定"
+                  ],
+                  "rows": [
+                    [
+                      "実行前",
+                      "0",
+                      "1",
+                      "True"
+                    ],
+                    [
+                      "1回目",
+                      "1",
+                      "2",
+                      "True"
+                    ],
+                    [
+                      "2回目",
+                      "3",
+                      "3",
+                      "True"
+                    ],
+                    [
+                      "3回目",
+                      "6",
+                      "4",
+                      "True"
+                    ],
+                    [
+                      "4回目",
+                      "10",
+                      "5",
+                      "True"
+                    ],
+                    [
+                      "5回目",
+                      "15",
+                      "6",
+                      "True"
+                    ],
+                    [
+                      "6回目",
+                      "21",
+                      "7",
+                      "True"
+                    ],
+                    [
+                      "7回目",
+                      "28",
+                      "8",
+                      "True"
+                    ],
+                    [
+                      "8回目",
+                      "36",
+                      "9",
+                      "True"
+                    ],
+                    [
+                      "9回目",
+                      "45",
+                      "10",
+                      "True"
+                    ],
+                    [
+                      "10回目",
+                      "55",
+                      "11",
+                      "False"
+                    ]
+                  ],
+                  "caption": "トレース表"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "繰り返し条件",
+                    "加算する整数",
+                    "合計"
+                  ],
+                  "rows": [
+                    [
+                      "x < 10",
+                      "1～9",
+                      "45"
+                    ],
+                    [
+                      "x <= 10",
+                      "1～10",
+                      "55"
+                    ],
+                    [
+                      "x <= 11",
+                      "1～11",
+                      "66"
+                    ],
+                    [
+                      "x >= 10",
+                      "なし",
+                      "0"
+                    ]
+                  ],
+                  "caption": "条件の比較"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則④：「具体例」を「一般的な処理」に置き換える",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "1から10までの合計を求める処理を、1から任意の正の整数nまでの合計を求める処理に変更してみよう。繰り返し条件に変数を使用することで、さまざまな入力値に対応できるプログラムになる。"
+                },
+                {
+                  "type": "code",
+                  "language": "pseudocode",
+                  "start_line": 1,
+                  "line_numbers": true,
+                  "indent_style": "scope",
+                  "indent_size": 4,
+                  "lines": [
+                    "n = 【外部からの入力】",
+                    "x = 1",
+                    "goukei = 0",
+                    "x <= n の間繰り返す:",
+                    "    goukei = goukei + x",
+                    "    x = x + 1",
+                    "表示する(goukei)"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION4｜この問題から学べること",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "複数の値の合計を求めるプログラムでは、初期化、繰り返しによる累積加算、集計結果の利用という3つの処理が基本となる。この処理パターンは、配列に格納された値の合計や平均値を求める問題にも利用できる。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "Score = [80, 65, 90, 75, 85]",
+                "total = 0",
+                "i を 0 から 4 まで 1 ずつ増やしながら繰り返す:",
+                "    total = total + Score[i]",
+                "表示する(total)"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "実行結果：395"
+            },
+            {
+              "type": "text",
+              "content": "加算する対象が整数から配列の要素に変わっただけで、基本的な考え方は同じである。"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,496 @@
+{
+  "version": 1,
+  "material_series": "preexam_2027_basic",
+  "material_code": "PB08",
+  "material_title": "複数の条件を組み合わせた判定",
+  "material_difficulty": 3,
+  "question": {
+    "text": "複数の条件を組み合わせた判定",
+    "hint": "問題文の「または」で結ばれた条件を一つのまとまりとして考えよう。そのまとまりと残りの条件をどのように結べばよいだろうか。",
+    "content_blocks": {
+      "version": 1,
+      "blocks": [
+        {
+          "type": "text",
+          "content": "ある大会では、A、B、Cの3チームの勝点を利用して、Aチームがリーグ戦を突破できるかどうかを判定する。\n各チームの勝点を、それぞれ変数a、b、cに代入する。勝点は0以上の整数とする。\nこの大会では、次の条件に従って判定する。\n【リーグ戦敗退となる条件】\n・AチームとBチームの勝点の差が1、またはAチームとCチームの勝点の差が1である。\n・さらに、BチームとCチームの勝点の差が2以上である。\n上記の2つの条件をともに満たす場合は「リーグ戦敗退」、それ以外の場合は「リーグ戦突破！」と表示する。\n例えば、各チームの勝点が次のような場合を考える。"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "headers": [
+            "チーム",
+            "勝点"
+          ],
+          "rows": [
+            [
+              "A",
+              5
+            ],
+            [
+              "B",
+              4
+            ],
+            [
+              "C",
+              7
+            ]
+          ],
+          "caption": "勝点の例"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "headers": [
+            "組合せ",
+            "差"
+          ],
+          "rows": [
+            [
+              "AとB",
+              1
+            ],
+            [
+              "AとC",
+              2
+            ],
+            [
+              "BとC",
+              3
+            ]
+          ],
+          "caption": "勝点の差"
+        },
+        {
+          "type": "text",
+          "content": "判定結果：リーグ戦敗退"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさんは、勝点の大小にかかわらず、2つの勝点の差を0以上の値として求めるために、関数「絶対値」を使用することにした。\n3組の勝点の差をそれぞれ求めた後、それらを利用して条件を判定する。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "# 3組の勝点の差を求める",
+            "n = 絶対値(a - b)",
+            "m = 絶対値({{blank:A}})",
+            "t = 絶対値(b - c)",
+            "もし (n == 1 {{blank:B}} m == 1) {{blank:C}} t >= 2 ならば:",
+            "    表示する(\"リーグ戦敗退\")",
+            "そうでなければ:",
+            "    表示する(\"リーグ戦突破！\")"
+          ],
+          "blanks": [
+            {
+              "id": "A",
+              "label": "ア",
+              "size": "medium"
+            },
+            {
+              "id": "B",
+              "label": "イ",
+              "size": "medium"
+            },
+            {
+              "id": "C",
+              "label": "ウ",
+              "size": "medium"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "なお、変数a、b、cには、各チームの勝点がすでに代入されているものとする。"
+        },
+        {
+          "type": "text",
+          "content": "絶対値(値)：引数として渡された値の絶対値を返す。\n例：絶対値(-5) は5を返す。"
+        },
+        {
+          "type": "text",
+          "content": "空欄ア～ウに入れるものとして最も適当なものを、それぞれの解答群から選べ。"
+        }
+      ]
+    }
+  },
+  "response_spec": {
+    "version": 1,
+    "blanks": [
+      {
+        "id": "A",
+        "label": "ア",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "B",
+        "label": "イ",
+        "answer_group_key": "G02"
+      },
+      {
+        "id": "C",
+        "label": "ウ",
+        "answer_group_key": "G02"
+      }
+    ]
+  },
+  "choices": [
+    {
+      "answer_group_key": "G01",
+      "option_key": "0",
+      "choice": "a",
+      "commentary": "Aチームの勝点そのものとなる。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "1",
+      "choice": "b",
+      "commentary": "Bチームの勝点そのものとなる。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "2",
+      "choice": "c",
+      "commentary": "Cチームの勝点そのものとなる。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "3",
+      "choice": "b - a",
+      "commentary": "AとBの勝点の差を求める式である。絶対値を求めるとnと同じ値になる。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "4",
+      "choice": "a - c",
+      "commentary": "AとCの勝点の差を求める式である。正解。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "0",
+      "choice": "and",
+      "commentary": "両方の条件を満たす場合にTrueとなる。ウの正解。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "1",
+      "choice": "or",
+      "commentary": "少なくとも一方の条件を満たす場合にTrueとなる。イの正解。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "2",
+      "choice": "not",
+      "commentary": "条件の真偽を反転させる演算子である。今回の空欄のように2つの条件を結ぶ用途には使用しない。"
+    }
+  ],
+  "answer": {
+    "correct_responses": {
+      "A": "4",
+      "B": "1",
+      "C": "0"
+    },
+    "content_blocks": {
+      "version": 1,
+      "explanation_layout": "four_principles",
+      "blocks": [
+        {
+          "type": "section",
+          "title": "SECTION1｜正解・重要ポイント",
+          "collapsible": false,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "ア：④／イ：①／ウ：⓪"
+            },
+            {
+              "type": "text",
+              "content": "複数の条件を組み合わせる場合は、どの条件同士を一つのまとまりとして扱うのかを考える。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "# 3組の勝点の差を求める",
+                "n = 絶対値(a - b)",
+                "m = 絶対値(a - c)",
+                "t = 絶対値(b - c)",
+                "もし (n == 1 or m == 1) and t >= 2 ならば:",
+                "    表示する(\"リーグ戦敗退\")",
+                "そうでなければ:",
+                "    表示する(\"リーグ戦突破！\")"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION2｜4原則に基づく解説",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "section",
+              "title": "原則①：何を解決したいのかをつかむ",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "3チームの勝点の差を利用して、リーグ戦を突破できるかどうかを判定したい。そのためには、まず3組の勝点の差を求め、その後に条件を判定する必要がある。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則②：「やろうとしていること」をコードから見つけよう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "問題文に記載された条件を一つずつコードと対応させる。ここで重要なのは、「または」で結ばれた2つの条件を一つのまとまりとして扱うことである。括弧を使うことで、orで結ばれた条件を一つのまとまりとして判定し、その結果と残りの条件をandで組み合わせることができる。"
+                },
+                {
+                  "type": "code_link",
+                  "title": "問題文の処理とコードの対応",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "# 3組の勝点の差を求める",
+                      "n = 絶対値(a - b)",
+                      "m = 絶対値(a - c)",
+                      "t = 絶対値(b - c)",
+                      "もし (n == 1 or m == 1) and t >= 2 ならば:",
+                      "    表示する(\"リーグ戦敗退\")",
+                      "そうでなければ:",
+                      "    表示する(\"リーグ戦突破！\")"
+                    ]
+                  },
+                  "items": [
+                    {
+                      "id": "p1",
+                      "label": "AとBの勝点の差",
+                      "targets": [
+                        {
+                          "line": 2
+                        }
+                      ],
+                      "explanation": "絶対値(a - b)"
+                    },
+                    {
+                      "id": "p2",
+                      "label": "AとCの勝点の差",
+                      "targets": [
+                        {
+                          "line": 3
+                        }
+                      ],
+                      "explanation": "絶対値(a - c)"
+                    },
+                    {
+                      "id": "p3",
+                      "label": "BとCの勝点の差",
+                      "targets": [
+                        {
+                          "line": 4
+                        }
+                      ],
+                      "explanation": "絶対値(b - c)"
+                    },
+                    {
+                      "id": "p4",
+                      "label": "AとB、またはAとCの差が1",
+                      "targets": [
+                        {
+                          "line": 5,
+                          "text": "(n == 1 or m == 1)"
+                        }
+                      ],
+                      "explanation": "(n == 1 or m == 1)"
+                    },
+                    {
+                      "id": "p5",
+                      "label": "さらにBとCの差が2以上",
+                      "targets": [
+                        {
+                          "line": 5,
+                          "text": "and t >= 2"
+                        }
+                      ],
+                      "explanation": "まとまりと t >= 2 をandで結ぶ。"
+                    }
+                  ]
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "問題文の表現",
+                    "対応するコード"
+                  ],
+                  "rows": [
+                    [
+                      "AとBの勝点の差",
+                      "絶対値(a - b)"
+                    ],
+                    [
+                      "AとCの勝点の差",
+                      "絶対値(a - c)"
+                    ],
+                    [
+                      "BとCの勝点の差",
+                      "絶対値(b - c)"
+                    ],
+                    [
+                      "AとBの勝点の差が1",
+                      "n == 1"
+                    ],
+                    [
+                      "AとCの勝点の差が1",
+                      "m == 1"
+                    ],
+                    [
+                      "または",
+                      "or"
+                    ],
+                    [
+                      "さらに、2つの条件をともに満たす",
+                      "and"
+                    ],
+                    [
+                      "BとCの勝点の差が2以上",
+                      "t >= 2"
+                    ]
+                  ],
+                  "caption": "文章とコードの対応"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則③：図やトレース表を書こう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "a = 5、b = 4、c = 7の場合について考える。3組の勝点の差を求め、それぞれの比較演算の結果をTrueまたはFalseに置き換えて考えよう。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "変数",
+                    "計算式",
+                    "計算結果"
+                  ],
+                  "rows": [
+                    [
+                      "n",
+                      "絶対値(5 - 4)",
+                      "1"
+                    ],
+                    [
+                      "m",
+                      "絶対値(5 - 7)",
+                      "2"
+                    ],
+                    [
+                      "t",
+                      "絶対値(4 - 7)",
+                      "3"
+                    ]
+                  ],
+                  "caption": "勝点の差"
+                },
+                {
+                  "type": "text",
+                  "content": "(1 == 1 or 2 == 1) and 3 >= 2\n(True or False) and True\nTrue and True\nTrue\nリーグ戦敗退"
+                },
+                {
+                  "type": "text",
+                  "content": "特に、a = 5、b = 4、c = 4の場合に注目しよう。同じ条件を使っていても、組み合わせ方によって結果が異なる。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "条件式",
+                    "判定結果"
+                  ],
+                  "rows": [
+                    [
+                      "(True or True) and False",
+                      "False"
+                    ],
+                    [
+                      "True or (True and False)",
+                      "True"
+                    ]
+                  ],
+                  "caption": "括弧の位置による比較"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則④：「具体例」を「一般的な処理」に置き換える",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "複雑な条件式を考えるときは、それぞれの条件を独立させて考える方法もある。一つ一つの条件を分けて考えることで、複雑な条件式も理解しやすくなる。"
+                },
+                {
+                  "type": "code",
+                  "language": "pseudocode",
+                  "start_line": 1,
+                  "line_numbers": true,
+                  "indent_style": "scope",
+                  "indent_size": 4,
+                  "lines": [
+                    "condition1 = n == 1",
+                    "condition2 = m == 1",
+                    "condition3 = t >= 2",
+                    "もし (condition1 or condition2) and condition3 ならば:",
+                    "    表示する(\"リーグ戦敗退\")",
+                    "そうでなければ:",
+                    "    表示する(\"リーグ戦突破！\")"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION4｜この問題から学べること",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "複雑な条件分岐では、次の順序で考えるとよい。\n1. 問題文から判定に必要な条件を抜き出す。\n2. それぞれの条件を比較演算子で表す。\n3. 条件同士の関係を論理演算子で表す。\n4. 必要に応じて括弧で条件をまとめる。\n5. 具体的な値を代入して、意図した判定になるか確認する。\nまた、2つの数値の大小にかかわらず、その差の大きさを求めたい場合には絶対値を利用する。"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

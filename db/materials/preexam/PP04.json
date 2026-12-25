@@ -1,0 +1,1809 @@
+{
+  "version": 1,
+  "material_series": "preexam_2027_practice",
+  "material_code": "PP04",
+  "material_title": "電子チケットの識別番号",
+  "material_difficulty": 4,
+  "question": {
+    "text": "電子チケットの識別番号",
+    "hint": "問1：識別番号の各桁が表す情報と、それぞれの番号の種類数に注目しよう。\n問2：商を求めると下位の桁を取り除くことができ、余りを求めると下位の桁を取得できる。\n問3：foundが一度1になった後、不一致となった場合にどのような値になるかを考えよう。\n問4：存在するかどうかを調べる処理と、存在する件数を調べる処理の違いに注目しよう。また、配列の添字と実際の番号の開始位置を確認しよう。",
+    "content_blocks": {
+      "version": 1,
+      "blocks": [
+        {
+          "type": "text",
+          "content": "あるイベント会場では、入場者の管理に電子チケットを利用している。\n電子チケットには、入場する時間帯や入場ゲートなどの情報が含まれており、受付では電子チケットの識別番号を読み取ることで、入場者に関する情報を確認することができる。\n情報Ⅰの授業でプログラミングを学んだソウタさんは、この電子チケットの仕組みに興味を持ち、識別番号から情報を取得したり、入場者の情報を検索したりするプログラムを作成することにした。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": "問1｜識別番号に含まれる情報を読み取る"
+        },
+        {
+          "type": "text",
+          "content": "このイベントでは、電子チケットの識別番号を5桁の整数で管理している。\n識別番号の各桁は、図1に示すように、入場時間帯、入場ゲート、受付番号の情報を表している。"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "headers": [
+            "入場時間帯",
+            "入場ゲート",
+            "受付番号"
+          ],
+          "rows": [
+            [
+              "2",
+              "3",
+              "047"
+            ]
+          ],
+          "caption": "図1：識別番号の構成例"
+        },
+        {
+          "type": "text",
+          "content": "入場時間帯と入場ゲートは、それぞれ表1、表2に示す番号で管理されている。"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "headers": [
+            "番号",
+            "入場時間帯"
+          ],
+          "rows": [
+            [
+              "1",
+              "10:00～11:00"
+            ],
+            [
+              "2",
+              "11:00～12:00"
+            ],
+            [
+              "3",
+              "12:00～13:00"
+            ],
+            [
+              "4",
+              "13:00～14:00"
+            ]
+          ],
+          "caption": "入場時間帯"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "headers": [
+            "番号",
+            "入場ゲート"
+          ],
+          "rows": [
+            [
+              "1",
+              "北ゲート"
+            ],
+            [
+              "2",
+              "東ゲート"
+            ],
+            [
+              "3",
+              "南ゲート"
+            ]
+          ],
+          "caption": "入場ゲート"
+        },
+        {
+          "type": "text",
+          "content": "受付番号には、1から999までの整数が使用される。ただし、識別番号の中では3桁で表現される。\n例えば、受付番号が47の場合には047と表現される。"
+        },
+        {
+          "type": "text",
+          "content": "識別番号が32086である電子チケットは、入場時間帯が{{blank:A}}であり、入場ゲートは{{blank:B}}である。\nまた、入場時間帯、入場ゲート、受付番号のすべての組合せを利用できるものとすると、異なる識別番号を最大で{{blank:C}}種類作成できる。",
+          "blanks": [
+            {
+              "id": "A",
+              "label": "ア",
+              "size": "medium"
+            },
+            {
+              "id": "B",
+              "label": "イ",
+              "size": "medium"
+            },
+            {
+              "id": "C",
+              "label": "ウ",
+              "size": "medium"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": "問2｜識別番号から情報を取得する"
+        },
+        {
+          "type": "text",
+          "content": "ソウタさんは、識別番号から入場時間帯、入場ゲート、受付番号を取得するプログラムについて、先生と会話した。"
+        },
+        {
+          "type": "text",
+          "content": "ソウタ：識別番号は整数として管理されているので、特定の桁の数字を取り出すことができれば、必要な情報を取得できそうです。\n先生：そうですね。整数の除算における商や余りを利用すれば、特定の桁の数字を取り出すことができます。\nソウタ：例えば、23047を1000で割った余りを求めれば、受付番号の47を取得できますね。"
+        },
+        {
+          "type": "text",
+          "content": "そこで、ソウタさんは、識別番号から情報を取得する図2のプログラムを作成した。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "ticket = 【外部からの入力】",
+            "time = ticket ÷ {{blank:D}}",
+            "gate = (ticket ÷ 1000) % {{blank:E}}",
+            "number = ticket % {{blank:F}}",
+            "表示する(time, gate, number)"
+          ],
+          "blanks": [
+            {
+              "id": "D",
+              "label": "エ",
+              "size": "medium"
+            },
+            {
+              "id": "E",
+              "label": "オ",
+              "size": "medium"
+            },
+            {
+              "id": "F",
+              "label": "カ",
+              "size": "medium"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "演算子÷は整数の除算における商を、%は余りを求める演算子である。"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": "識別番号の形式を確認する"
+        },
+        {
+          "type": "text",
+          "content": "ソウタさんは、入力された識別番号が、今回のイベントで定められた形式に従っているかどうかを確認する処理も追加することにした。\n識別番号の形式が正しいと判定するためには、次の条件をすべて満たす必要がある。\n・入場時間帯が1以上4以下である。\n・入場ゲートが1以上3以下である。\n・受付番号が1以上999以下である。\n入力される値は5桁の正の整数であるものとする。"
+        },
+        {
+          "type": "text",
+          "content": "ソウタさんは、図2の(05)行目を削除し、代わりに図3の処理を追加した。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 5,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "もし (time >= 1 and time <= 4) {{blank:G}} (gate >= 1 and gate <= 3) {{blank:G}} (number >= 1 and number <= 999) ならば:",
+            "    表示する(\"形式は正しい\")",
+            "そうでなければ:",
+            "    表示する(\"形式が正しくない\")"
+          ],
+          "blanks": [
+            {
+              "id": "G",
+              "label": "キ",
+              "size": "medium"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "次の識別番号のうち、図3の処理によって「形式は正しい」と表示されるものは{{blank:H}}である。",
+          "blanks": [
+            {
+              "id": "H",
+              "label": "ク",
+              "size": "medium"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": "問3｜発行済みの電子チケットを検索する"
+        },
+        {
+          "type": "text",
+          "content": "ソウタさんは、識別番号の形式を確認するだけでは、実際に発行された電子チケットであるかどうかを判断できないことに気が付いた。"
+        },
+        {
+          "type": "text",
+          "content": "ソウタ：形式が正しい識別番号であっても、実際には発行されていない電子チケットかもしれませんね。\n先生：そのとおりです。発行済みの識別番号を配列に格納しておき、入力された識別番号と一致するものが存在するかどうかを調べてみましょう。"
+        },
+        {
+          "type": "text",
+          "content": "そこで、ソウタさんは、発行済みの識別番号を配列Ticketsに格納することにした。\n今回は、表3に示す8件の電子チケットを使用してプログラムの動作を確認する。"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "headers": [
+            "添字",
+            "識別番号"
+          ],
+          "rows": [
+            [
+              "0",
+              "11012"
+            ],
+            [
+              "1",
+              "23047"
+            ],
+            [
+              "2",
+              "12035"
+            ],
+            [
+              "3",
+              "31072"
+            ],
+            [
+              "4",
+              "23081"
+            ],
+            [
+              "5",
+              "41026"
+            ],
+            [
+              "6",
+              "22053"
+            ],
+            [
+              "7",
+              "13064"
+            ]
+          ],
+          "caption": "発行済みの電子チケット"
+        },
+        {
+          "type": "text",
+          "content": "同じ識別番号が複数回発行されることはないものとする。"
+        },
+        {
+          "type": "text",
+          "content": "ソウタさんは、入力された識別番号が発行済みであるかどうかを調べるため、変数foundを用意した。\nfoundには、入力された識別番号と一致するものが見つかっていない場合には0を、一致するものが見つかった場合には1を格納する。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "Tickets = [11012, 23047, 12035, 31072, 23081, 41026, 22053, 13064]",
+            "ticket = 【外部からの入力】",
+            "found = {{blank:I}}",
+            "i を 0 から 要素数(Tickets) - 1 まで 1 ずつ増やしながら繰り返す:",
+            "    もし {{blank:J}} ならば:",
+            "        found = 1",
+            "もし found == 1 ならば:",
+            "    表示する(\"発行済み\")",
+            "そうでなければ:",
+            "    表示する(\"発行されていない\")"
+          ],
+          "blanks": [
+            {
+              "id": "I",
+              "label": "ケ",
+              "size": "medium"
+            },
+            {
+              "id": "J",
+              "label": "コ",
+              "size": "medium"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": "プログラムの修正"
+        },
+        {
+          "type": "text",
+          "content": "ソウタさんは、図4の(05)～(06)行目を次のように変更してプログラムを実行した。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 5,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "    もし Tickets[i] == ticket ならば:",
+            "        found = 1",
+            "    そうでなければ:",
+            "        found = 0"
+          ]
+        },
+        {
+          "type": "text",
+          "content": "ただし、繰り返し処理の後に行う判定と表示の処理は変更していない。"
+        },
+        {
+          "type": "text",
+          "content": "この変更後のプログラムに、次の識別番号をそれぞれ入力した。\n変更後のプログラムで「発行済み」と表示される識別番号は{{blank:K}}である。",
+          "blanks": [
+            {
+              "id": "K",
+              "label": "サ",
+              "size": "medium"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": "問4｜入場者数を集計する"
+        },
+        {
+          "type": "text",
+          "content": "ソウタさんは、発行済みの電子チケットの情報を利用して、入場時間帯と入場ゲートごとの発行件数を集計したいと考えた。\nまず、指定された入場時間帯と入場ゲートに該当する電子チケットの件数を求める関数を作成することにした。\nこの関数を件数取得()とし、その仕様を表4に示す。"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "headers": [
+            "項目",
+            "内容"
+          ],
+          "rows": [
+            [
+              "第1引数",
+              "発行済みの識別番号を格納した配列"
+            ],
+            [
+              "第2引数",
+              "集計対象の入場時間帯の番号"
+            ],
+            [
+              "第3引数",
+              "集計対象の入場ゲートの番号"
+            ],
+            [
+              "戻り値",
+              "両方の条件に該当する電子チケットの件数"
+            ]
+          ],
+          "caption": "関数「件数取得」の仕様"
+        },
+        {
+          "type": "text",
+          "content": "例：件数取得(Tickets, 2, 3) は2を返す。"
+        },
+        {
+          "type": "text",
+          "content": "関数件数取得()の処理を図6に示す。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "count = 0",
+            "i を 0 から 要素数(配列) - 1 まで 1 ずつ増やしながら繰り返す:",
+            "    time = 配列[i] ÷ 10000",
+            "    gate = (配列[i] ÷ 1000) % 10",
+            "    もし time == 対象時間帯 and gate == 対象ゲート ならば:",
+            "        count = {{blank:L}}",
+            "count を戻り値とする"
+          ],
+          "blanks": [
+            {
+              "id": "L",
+              "label": "シ",
+              "size": "medium"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": "すべての時間帯とゲートについて集計する"
+        },
+        {
+          "type": "text",
+          "content": "ソウタさんは、関数件数取得()を利用して、すべての入場時間帯と入場ゲートの組合せについて集計を行うことにした。\n集計結果は、4行3列の二次元配列Countに格納する。\nCount[t, g]には、入場時間帯の番号がt + 1、入場ゲートの番号がg + 1である電子チケットの件数を格納する。"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "headers": [
+            "添字",
+            "g=0",
+            "g=1",
+            "g=2"
+          ],
+          "rows": [
+            [
+              "t=0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "t=1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "t=2",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "t=3",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "caption": "図7：初期状態のCount"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "Count = [[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]]",
+            "t を 0 から 3 まで 1 ずつ増やしながら繰り返す:",
+            "    g を 0 から 2 まで 1 ずつ増やしながら繰り返す:",
+            "        Count[t, g] = 件数取得(Tickets, {{blank:M}}, {{blank:N}})",
+            "表示する(Count)"
+          ],
+          "blanks": [
+            {
+              "id": "M",
+              "label": "ス",
+              "size": "medium"
+            },
+            {
+              "id": "N",
+              "label": "セ",
+              "size": "medium"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "response_spec": {
+    "version": 1,
+    "blanks": [
+      {
+        "id": "A",
+        "label": "ア",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "B",
+        "label": "イ",
+        "answer_group_key": "G02"
+      },
+      {
+        "id": "C",
+        "label": "ウ",
+        "answer_group_key": "G03"
+      },
+      {
+        "id": "D",
+        "label": "エ",
+        "answer_group_key": "G04"
+      },
+      {
+        "id": "E",
+        "label": "オ",
+        "answer_group_key": "G04"
+      },
+      {
+        "id": "F",
+        "label": "カ",
+        "answer_group_key": "G04"
+      },
+      {
+        "id": "G",
+        "label": "キ",
+        "answer_group_key": "G05"
+      },
+      {
+        "id": "H",
+        "label": "ク",
+        "answer_group_key": "G06"
+      },
+      {
+        "id": "I",
+        "label": "ケ",
+        "answer_group_key": "G07"
+      },
+      {
+        "id": "J",
+        "label": "コ",
+        "answer_group_key": "G08"
+      },
+      {
+        "id": "K",
+        "label": "サ",
+        "answer_group_key": "G09"
+      },
+      {
+        "id": "L",
+        "label": "シ",
+        "answer_group_key": "G10"
+      },
+      {
+        "id": "M",
+        "label": "ス",
+        "answer_group_key": "G11"
+      },
+      {
+        "id": "N",
+        "label": "セ",
+        "answer_group_key": "G11"
+      }
+    ]
+  },
+  "choices": [
+    {
+      "answer_group_key": "G01",
+      "option_key": "0",
+      "choice": "10:00～11:00",
+      "commentary": "誤り。10:00～11:00は時間帯番号1である。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "1",
+      "choice": "11:00～12:00",
+      "commentary": "誤り。11:00～12:00は時間帯番号2である。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "2",
+      "choice": "12:00～13:00",
+      "commentary": "正しい。32086の最上位の桁は3であり、時間帯番号3は12:00～13:00である。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "3",
+      "choice": "13:00～14:00",
+      "commentary": "誤り。13:00～14:00は時間帯番号4である。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "0",
+      "choice": "北ゲート",
+      "commentary": "誤り。北ゲートの番号は1である。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "1",
+      "choice": "東ゲート",
+      "commentary": "正しい。32086の上から2桁目は2であり、東ゲートに対応する。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "2",
+      "choice": "南ゲート",
+      "commentary": "誤り。南ゲートの番号は3である。"
+    },
+    {
+      "answer_group_key": "G03",
+      "option_key": "0",
+      "choice": "3996",
+      "commentary": "誤り。3996は4×999の結果であり、ゲートの種類数が考慮されていない。"
+    },
+    {
+      "answer_group_key": "G03",
+      "option_key": "1",
+      "choice": "6993",
+      "commentary": "誤り。6993は(4+3)×999の結果である。時間帯とゲートの組合せは加算ではなく乗算で求める。"
+    },
+    {
+      "answer_group_key": "G03",
+      "option_key": "2",
+      "choice": "11988",
+      "commentary": "正しい。時間帯4種類、ゲート3種類、受付番号999種類なので4×3×999＝11988となる。"
+    },
+    {
+      "answer_group_key": "G03",
+      "option_key": "3",
+      "choice": "12000",
+      "commentary": "誤り。12000は受付番号000も利用できるとした場合の値である。"
+    },
+    {
+      "answer_group_key": "G03",
+      "option_key": "4",
+      "choice": "99999",
+      "commentary": "誤り。識別番号の各桁には使用できる番号の制限がある。"
+    },
+    {
+      "answer_group_key": "G04",
+      "option_key": "0",
+      "choice": "10",
+      "commentary": "空欄エ：誤り。10で割った商では下1桁しか取り除くことができない。\n空欄オ：正しい。1000で割った商の一の位を取得するには、10で割った余りを求めればよい。\n空欄カ：誤り。10で割った余りでは下1桁しか取得できない。"
+    },
+    {
+      "answer_group_key": "G04",
+      "option_key": "1",
+      "choice": "100",
+      "commentary": "空欄エ：誤り。100で割った商では下2桁しか取り除くことができない。\n空欄オ：誤り。100で割った余りでは上2桁の値がそのまま残る。\n空欄カ：誤り。100で割った余りでは下2桁しか取得できない。"
+    },
+    {
+      "answer_group_key": "G04",
+      "option_key": "2",
+      "choice": "1000",
+      "commentary": "空欄エ：誤り。1000で割った商では上2桁が残る。\n空欄オ：誤り。1000で割った余りでは上2桁の値がそのまま残る。\n空欄カ：正しい。1000で割った余りを求めると下3桁を取得できる。"
+    },
+    {
+      "answer_group_key": "G04",
+      "option_key": "3",
+      "choice": "10000",
+      "commentary": "空欄エ：正しい。10000で割った商を求めると最上位の桁を取得できる。\n空欄オ：誤り。10000で割った余りでは上2桁の値がそのまま残る。\n空欄カ：誤り。10000で割った余りにはゲート番号も含まれる。"
+    },
+    {
+      "answer_group_key": "G04",
+      "option_key": "4",
+      "choice": "100000",
+      "commentary": "空欄エ：誤り。5桁の整数を100000で割った商は0となる。\n空欄オ：誤り。100000で割った余りでは上2桁の値がそのまま残る。\n空欄カ：誤り。5桁の整数を100000で割った余りは識別番号そのものとなる。"
+    },
+    {
+      "answer_group_key": "G05",
+      "option_key": "0",
+      "choice": "and",
+      "commentary": "正しい。三つの条件をすべて満たす必要があるためandを利用する。"
+    },
+    {
+      "answer_group_key": "G05",
+      "option_key": "1",
+      "choice": "or",
+      "commentary": "誤り。orでは少なくとも一つの条件を満たせば成立してしまう。"
+    },
+    {
+      "answer_group_key": "G05",
+      "option_key": "2",
+      "choice": "==",
+      "commentary": "誤り。==は値が等しいかを比較する演算子であり、すべての条件を満たすことを表す演算子ではない。"
+    },
+    {
+      "answer_group_key": "G05",
+      "option_key": "3",
+      "choice": "!=",
+      "commentary": "誤り。!=は値が異なるかを比較する演算子であり、すべての条件を満たすことを表す演算子ではない。"
+    },
+    {
+      "answer_group_key": "G06",
+      "option_key": "0",
+      "choice": "14028",
+      "commentary": "誤り。時間帯1、ゲート4、受付番号28となる。ゲート番号4は使用できない。"
+    },
+    {
+      "answer_group_key": "G06",
+      "option_key": "1",
+      "choice": "23000",
+      "commentary": "誤り。時間帯2、ゲート3、受付番号0となる。受付番号0は使用できない。"
+    },
+    {
+      "answer_group_key": "G06",
+      "option_key": "2",
+      "choice": "31072",
+      "commentary": "正しい。時間帯3、ゲート1、受付番号72であり、すべての条件を満たす。"
+    },
+    {
+      "answer_group_key": "G06",
+      "option_key": "3",
+      "choice": "52015",
+      "commentary": "誤り。時間帯5、ゲート2、受付番号15となる。時間帯番号5は使用できない。"
+    },
+    {
+      "answer_group_key": "G06",
+      "option_key": "4",
+      "choice": "40123",
+      "commentary": "誤り。時間帯4、ゲート0、受付番号123となる。ゲート番号0は使用できない。"
+    },
+    {
+      "answer_group_key": "G07",
+      "option_key": "0",
+      "choice": "0",
+      "commentary": "正しい。検索開始時にはまだ一致する識別番号が見つかっていないため0とする。"
+    },
+    {
+      "answer_group_key": "G07",
+      "option_key": "1",
+      "choice": "1",
+      "commentary": "誤り。検索前から発見済みの状態となり、存在しない識別番号も発行済みと判定されてしまう。"
+    },
+    {
+      "answer_group_key": "G07",
+      "option_key": "2",
+      "choice": "-1",
+      "commentary": "誤り。今回の仕様では未発見の状態を0で表す。"
+    },
+    {
+      "answer_group_key": "G07",
+      "option_key": "3",
+      "choice": "ticket",
+      "commentary": "誤り。ticketは検索対象の識別番号であり、フラグの初期値ではない。"
+    },
+    {
+      "answer_group_key": "G08",
+      "option_key": "0",
+      "choice": "Tickets[i] != ticket",
+      "commentary": "誤り。一致しない場合にfoundを1にしてしまう。"
+    },
+    {
+      "answer_group_key": "G08",
+      "option_key": "1",
+      "choice": "Tickets[i] == ticket",
+      "commentary": "正しい。配列に格納された識別番号と入力された識別番号が一致するかを調べる。"
+    },
+    {
+      "answer_group_key": "G08",
+      "option_key": "2",
+      "choice": "i == ticket",
+      "commentary": "誤り。iは配列の添字であり、識別番号そのものではない。"
+    },
+    {
+      "answer_group_key": "G08",
+      "option_key": "3",
+      "choice": "Tickets[i] == found",
+      "commentary": "誤り。foundは発見状況を表す変数であり、検索対象の識別番号ではない。"
+    },
+    {
+      "answer_group_key": "G09",
+      "option_key": "0",
+      "choice": "11012",
+      "commentary": "誤り。添字0で一致するが、添字1以降の不一致によってfoundが0に戻る。"
+    },
+    {
+      "answer_group_key": "G09",
+      "option_key": "1",
+      "choice": "23047",
+      "commentary": "誤り。添字1で一致するが、添字2以降の不一致によってfoundが0に戻る。"
+    },
+    {
+      "answer_group_key": "G09",
+      "option_key": "2",
+      "choice": "31072",
+      "commentary": "誤り。添字3で一致するが、添字4以降の不一致によってfoundが0に戻る。"
+    },
+    {
+      "answer_group_key": "G09",
+      "option_key": "3",
+      "choice": "22053",
+      "commentary": "誤り。添字6で一致するが、添字7で不一致となりfoundが0に戻る。"
+    },
+    {
+      "answer_group_key": "G09",
+      "option_key": "4",
+      "choice": "13064",
+      "commentary": "正しい。最後の要素である添字7で一致するため、foundが1のまま繰り返し処理を終了する。"
+    },
+    {
+      "answer_group_key": "G10",
+      "option_key": "0",
+      "choice": "1",
+      "commentary": "誤り。一致するたびに1を代入するだけでは、複数のデータが存在する場合に正しい件数を取得できない。"
+    },
+    {
+      "answer_group_key": "G10",
+      "option_key": "1",
+      "choice": "count + 1",
+      "commentary": "正しい。一致するデータが見つかるたびにcountに1を加える。"
+    },
+    {
+      "answer_group_key": "G10",
+      "option_key": "2",
+      "choice": "i + 1",
+      "commentary": "誤り。i+1は調べている要素の位置に関する値であり、条件に一致した件数ではない。"
+    },
+    {
+      "answer_group_key": "G10",
+      "option_key": "3",
+      "choice": "count + i",
+      "commentary": "誤り。一致するたびに添字iを加算してしまう。"
+    },
+    {
+      "answer_group_key": "G10",
+      "option_key": "4",
+      "choice": "配列[i]",
+      "commentary": "誤り。配列[i]は識別番号そのものであり、件数ではない。"
+    },
+    {
+      "answer_group_key": "G11",
+      "option_key": "0",
+      "choice": "t",
+      "commentary": "空欄ス：誤り。tは0から始まるため、時間帯番号と一致しない。\n空欄セ：誤り。tは時間帯を表す添字である。"
+    },
+    {
+      "answer_group_key": "G11",
+      "option_key": "1",
+      "choice": "g",
+      "commentary": "空欄ス：誤り。gはゲートを表す添字である。\n空欄セ：誤り。gは0から始まるため、ゲート番号と一致しない。"
+    },
+    {
+      "answer_group_key": "G11",
+      "option_key": "2",
+      "choice": "t + 1",
+      "commentary": "空欄ス：正しい。添字tに1を加えることで、時間帯番号1～4に対応させることができる。\n空欄セ：誤り。t+1は時間帯番号を表す。"
+    },
+    {
+      "answer_group_key": "G11",
+      "option_key": "3",
+      "choice": "g + 1",
+      "commentary": "空欄ス：誤り。g+1はゲート番号を表す。\n空欄セ：正しい。添字gに1を加えることで、ゲート番号1～3に対応させることができる。"
+    },
+    {
+      "answer_group_key": "G11",
+      "option_key": "4",
+      "choice": "t - 1",
+      "commentary": "空欄ス：誤り。t-1では時間帯番号1～4に対応しない。\n空欄セ：誤り。t-1はゲート番号を表さない。"
+    },
+    {
+      "answer_group_key": "G11",
+      "option_key": "5",
+      "choice": "g - 1",
+      "commentary": "空欄ス：誤り。g-1は時間帯番号を表さない。\n空欄セ：誤り。g-1ではゲート番号1～3に対応しない。"
+    }
+  ],
+  "answer": {
+    "correct_responses": {
+      "A": "2",
+      "B": "1",
+      "C": "2",
+      "D": "3",
+      "E": "0",
+      "F": "2",
+      "G": "0",
+      "H": "2",
+      "I": "0",
+      "J": "1",
+      "K": "4",
+      "L": "1",
+      "M": "2",
+      "N": "3"
+    },
+    "content_blocks": {
+      "version": 1,
+      "explanation_layout": "four_principles",
+      "blocks": [
+        {
+          "type": "section",
+          "title": "SECTION1｜正解・重要ポイント",
+          "collapsible": false,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "正解：ア ②、イ ①、ウ ②、エ ③、オ ⓪、カ ②、キ ⓪、ク ②、ケ ⓪、コ ①、サ ④、シ ①、ス ②、セ ③"
+            },
+            {
+              "type": "text",
+              "content": "整数の商と余りを利用して、特定の桁の数字を取り出すことができる。"
+            },
+            {
+              "type": "text",
+              "content": "複数の条件をすべて満たす必要がある場合にはandを利用する。"
+            },
+            {
+              "type": "text",
+              "content": "フラグを利用することで、過去に条件を満たしたことがあるかどうかを記録できる。"
+            },
+            {
+              "type": "text",
+              "content": "存在の確認と件数の集計では、変数の更新方法が異なる。"
+            },
+            {
+              "type": "text",
+              "content": "配列の添字と、実際のデータを表す番号が一致するとは限らない。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "ticket = 【外部からの入力】",
+                "time = ticket ÷ 10000",
+                "gate = (ticket ÷ 1000) % 10",
+                "number = ticket % 1000",
+                "もし (time >= 1 and time <= 4) and (gate >= 1 and gate <= 3) and (number >= 1 and number <= 999) ならば:",
+                "    表示する(\"形式は正しい\")",
+                "そうでなければ:",
+                "    表示する(\"形式が正しくない\")"
+              ]
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "Tickets = [11012, 23047, 12035, 31072, 23081, 41026, 22053, 13064]",
+                "ticket = 【外部からの入力】",
+                "found = 0",
+                "i を 0 から 要素数(Tickets) - 1 まで 1 ずつ増やしながら繰り返す:",
+                "    もし Tickets[i] == ticket ならば:",
+                "        found = 1",
+                "もし found == 1 ならば:",
+                "    表示する(\"発行済み\")",
+                "そうでなければ:",
+                "    表示する(\"発行されていない\")"
+              ]
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "count = 0",
+                "i を 0 から 要素数(配列) - 1 まで 1 ずつ増やしながら繰り返す:",
+                "    time = 配列[i] ÷ 10000",
+                "    gate = (配列[i] ÷ 1000) % 10",
+                "    もし time == 対象時間帯 and gate == 対象ゲート ならば:",
+                "        count = count + 1",
+                "count を戻り値とする"
+              ]
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "Count = [[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]]",
+                "t を 0 から 3 まで 1 ずつ増やしながら繰り返す:",
+                "    g を 0 から 2 まで 1 ずつ増やしながら繰り返す:",
+                "        Count[t, g] = 件数取得(Tickets, t + 1, g + 1)",
+                "表示する(Count)"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "[[1, 1, 1], [0, 1, 2], [1, 0, 0], [1, 0, 0]]"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION2｜4原則に基づく解説",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "section",
+              "title": "原則①：何を解決したいのかをつかむ",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "今回の問題では、電子チケットの識別番号を利用して、入場者に関する情報を取得したり、発行状況を集計したりすることを目指している。ただし、それぞれの設問で行おうとしていることは異なる。"
+                },
+                {
+                  "type": "text",
+                  "content": "特に、問2と問3の違いに注目しよう。\n例えば、23048という識別番号は、今回のイベントで定められた形式に従っている。しかし、配列Ticketsに23048は格納されていない。"
+                },
+                {
+                  "type": "text",
+                  "content": "データの形式が正しいことと、実際に登録されているデータであることは別の問題である。\nこのように、何を確認するためのプログラムなのかを区別することが重要である。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則②：「やろうとしていること」をコードから見つけよう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "商と余りを利用して特定の桁を取り出す"
+                },
+                {
+                  "type": "text",
+                  "content": "識別番号23047から、それぞれの情報を取り出す方法を考えよう。\n10000で割った商を求めると、入場時間帯の2を取得できる。\n1000で割った商23を求め、さらに10で割った余りを求めると、入場ゲートの3を取得できる。\n1000で割った余りを求めると、受付番号の47を取得できる。"
+                },
+                {
+                  "type": "text",
+                  "content": "条件をすべて満たす必要がある"
+                },
+                {
+                  "type": "text",
+                  "content": "識別番号の形式を確認するためには、入場時間帯、入場ゲート、受付番号の三つの条件をすべて満たす必要がある。"
+                },
+                {
+                  "type": "text",
+                  "content": "orを利用すると、いずれか一つの条件を満たすだけで、形式が正しいと判定されてしまう。\n問題文の「すべて」「いずれか」「少なくとも一つ」といった表現は、条件式を考える際の重要な手掛かりになる。"
+                },
+                {
+                  "type": "text",
+                  "content": "問題文とコードを対応させる"
+                },
+                {
+                  "type": "text",
+                  "content": "問3では、発行済みの識別番号が存在するかどうかを調べている。\n問題文に示された処理が、プログラムのどの部分に対応しているかを確認しよう。"
+                },
+                {
+                  "type": "text",
+                  "content": "フラグとカウンタの違いを理解する"
+                },
+                {
+                  "type": "text",
+                  "content": "問3のfoundと問4のcountは、どちらも条件を満たした場合に更新される変数である。しかし、それぞれの役割は異なる。"
+                },
+                {
+                  "type": "text",
+                  "content": "フラグは存在するかどうかを記録するための変数であり、一度でも見つかればfound = 1とする。\nカウンタは存在する件数を記録するための変数であり、見つかるたびにcount = count + 1とする。\nこの二つの処理は、さまざまなプログラミング問題で利用される基本的な処理パターンである。"
+                },
+                {
+                  "type": "code_link",
+                  "title": "問題文の処理とコードの対応",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "Tickets = [11012, 23047, 12035, 31072, 23081, 41026, 22053, 13064]",
+                      "ticket = 【外部からの入力】",
+                      "found = 0",
+                      "i を 0 から 要素数(Tickets) - 1 まで 1 ずつ増やしながら繰り返す:",
+                      "    もし Tickets[i] == ticket ならば:",
+                      "        found = 1",
+                      "もし found == 1 ならば:",
+                      "    表示する(\"発行済み\")",
+                      "そうでなければ:",
+                      "    表示する(\"発行されていない\")"
+                    ]
+                  },
+                  "items": [
+                    {
+                      "id": "p1",
+                      "label": "発行済みの識別番号を用意する",
+                      "targets": [
+                        {
+                          "line": 1
+                        }
+                      ],
+                      "explanation": "配列Ticketsに発行済みの識別番号を格納する。"
+                    },
+                    {
+                      "id": "p2",
+                      "label": "調べたい識別番号を入力する",
+                      "targets": [
+                        {
+                          "line": 2
+                        }
+                      ],
+                      "explanation": "検索対象の識別番号を変数ticketに格納する。"
+                    },
+                    {
+                      "id": "p3",
+                      "label": "まだ見つかっていない状態にする",
+                      "targets": [
+                        {
+                          "line": 3
+                        }
+                      ],
+                      "explanation": "検索を開始する前にfoundを0に初期化する。"
+                    },
+                    {
+                      "id": "p4",
+                      "label": "すべての識別番号を順番に調べる",
+                      "targets": [
+                        {
+                          "line": 4
+                        }
+                      ],
+                      "explanation": "添字iを変化させながら配列を参照する。"
+                    },
+                    {
+                      "id": "p5",
+                      "label": "入力された識別番号と比較する",
+                      "targets": [
+                        {
+                          "line": 5
+                        }
+                      ],
+                      "explanation": "Tickets[i]とticketが一致するかを調べる。"
+                    },
+                    {
+                      "id": "p6",
+                      "label": "見つかったことを記録する",
+                      "targets": [
+                        {
+                          "line": 6
+                        }
+                      ],
+                      "explanation": "一致した場合だけfoundを1に更新する。"
+                    },
+                    {
+                      "id": "p7",
+                      "label": "検索結果を表示する",
+                      "targets": [
+                        {
+                          "line": 7
+                        },
+                        {
+                          "line": 8
+                        },
+                        {
+                          "line": 9
+                        },
+                        {
+                          "line": 10
+                        }
+                      ],
+                      "explanation": "繰り返し終了後のfoundによって表示内容を決定する。"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則③：図やトレース表を書こう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "フラグの変化を確認する"
+                },
+                {
+                  "type": "text",
+                  "content": "問3の変更前と変更後のプログラムを比較してみよう。入力された識別番号を23047とする。"
+                },
+                {
+                  "type": "code",
+                  "language": "pseudocode",
+                  "start_line": 1,
+                  "line_numbers": false,
+                  "indent_style": "scope",
+                  "indent_size": 4,
+                  "lines": [
+                    "もし Tickets[i] == ticket ならば:",
+                    "    found = 1"
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "一度一致する識別番号が見つかると、その後はfoundに1が格納されたままとなる。"
+                },
+                {
+                  "type": "code",
+                  "language": "pseudocode",
+                  "start_line": 1,
+                  "line_numbers": false,
+                  "indent_style": "scope",
+                  "indent_size": 4,
+                  "lines": [
+                    "もし Tickets[i] == ticket ならば:",
+                    "    found = 1",
+                    "そうでなければ:",
+                    "    found = 0"
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "一致する識別番号が見つかったにもかかわらず、次の繰り返し処理でfoundが0に戻ってしまう。"
+                },
+                {
+                  "type": "text",
+                  "content": "変更後のプログラムでは、最後に比較した識別番号との比較結果だけが残る。\nそのため、配列の最後の要素である13064を入力した場合にだけ「発行済み」と表示される。"
+                },
+                {
+                  "type": "text",
+                  "content": "条件に該当する件数を集計する"
+                },
+                {
+                  "type": "text",
+                  "content": "問4では、入場時間帯と入場ゲートの両方が一致する電子チケットの件数を調べている。\n例えば、入場時間帯2、入場ゲート3を集計対象とした場合について考えよう。"
+                },
+                {
+                  "type": "text",
+                  "content": "入場時間帯だけが一致していても、入場ゲートが一致していなければ集計の対象とはならない。\n両方の条件を満たした場合にだけcountに1を加える。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "i",
+                    "Tickets[i]",
+                    "一致するか",
+                    "found"
+                  ],
+                  "rows": [
+                    [
+                      "初期値",
+                      "―",
+                      "―",
+                      "0"
+                    ],
+                    [
+                      "0",
+                      "11012",
+                      "×",
+                      "0"
+                    ],
+                    [
+                      "1",
+                      "23047",
+                      "○",
+                      "1"
+                    ],
+                    [
+                      "2",
+                      "12035",
+                      "×",
+                      "1"
+                    ],
+                    [
+                      "3",
+                      "31072",
+                      "×",
+                      "1"
+                    ],
+                    [
+                      "4",
+                      "23081",
+                      "×",
+                      "1"
+                    ],
+                    [
+                      "5",
+                      "41026",
+                      "×",
+                      "1"
+                    ],
+                    [
+                      "6",
+                      "22053",
+                      "×",
+                      "1"
+                    ],
+                    [
+                      "7",
+                      "13064",
+                      "×",
+                      "1"
+                    ]
+                  ],
+                  "caption": "変更前のフラグの変化"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "i",
+                    "Tickets[i]",
+                    "一致するか",
+                    "found"
+                  ],
+                  "rows": [
+                    [
+                      "初期値",
+                      "―",
+                      "―",
+                      "0"
+                    ],
+                    [
+                      "0",
+                      "11012",
+                      "×",
+                      "0"
+                    ],
+                    [
+                      "1",
+                      "23047",
+                      "○",
+                      "1"
+                    ],
+                    [
+                      "2",
+                      "12035",
+                      "×",
+                      "0"
+                    ],
+                    [
+                      "3",
+                      "31072",
+                      "×",
+                      "0"
+                    ],
+                    [
+                      "4",
+                      "23081",
+                      "×",
+                      "0"
+                    ],
+                    [
+                      "5",
+                      "41026",
+                      "×",
+                      "0"
+                    ],
+                    [
+                      "6",
+                      "22053",
+                      "×",
+                      "0"
+                    ],
+                    [
+                      "7",
+                      "13064",
+                      "×",
+                      "0"
+                    ]
+                  ],
+                  "caption": "変更後のフラグの変化"
+                },
+                {
+                  "type": "step_trace",
+                  "title": "フラグを保持する探索",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "Tickets = [11012, 23047, 12035, 31072, 23081, 41026, 22053, 13064]",
+                      "ticket = 【外部からの入力】",
+                      "found = 0",
+                      "i を 0 から 要素数(Tickets) - 1 まで 1 ずつ増やしながら繰り返す:",
+                      "    もし Tickets[i] == ticket ならば:",
+                      "        found = 1",
+                      "もし found == 1 ならば:",
+                      "    表示する(\"発行済み\")",
+                      "そうでなければ:",
+                      "    表示する(\"発行されていない\")"
+                    ]
+                  },
+                  "variables": [
+                    {
+                      "id": "i",
+                      "label": "i"
+                    },
+                    {
+                      "id": "current",
+                      "label": "current"
+                    },
+                    {
+                      "id": "found",
+                      "label": "found"
+                    }
+                  ],
+                  "display": {
+                    "variables": true,
+                    "arrows": false,
+                    "trace_table": true,
+                    "compact": true,
+                    "trace_initial": false
+                  },
+                  "steps": [
+                    {
+                      "label": "実行前",
+                      "targets": [],
+                      "values": {
+                        "i": null,
+                        "current": null,
+                        "found": null
+                      },
+                      "explanation": "実行前。"
+                    },
+                    {
+                      "label": "初期化",
+                      "targets": [
+                        {
+                          "line": 1
+                        },
+                        {
+                          "line": 2
+                        },
+                        {
+                          "line": 3
+                        }
+                      ],
+                      "values": {
+                        "i": null,
+                        "current": null,
+                        "found": 0
+                      },
+                      "explanation": "23047を検索する。"
+                    },
+                    {
+                      "label": "添字0の識別番号",
+                      "targets": [
+                        {
+                          "line": 4
+                        },
+                        {
+                          "line": 5
+                        }
+                      ],
+                      "values": {
+                        "i": 0,
+                        "current": 11012,
+                        "found": 0
+                      },
+                      "explanation": "11012と23047を比較。foundは0。"
+                    },
+                    {
+                      "label": "添字1の識別番号",
+                      "targets": [
+                        {
+                          "line": 4
+                        },
+                        {
+                          "line": 5
+                        },
+                        {
+                          "line": 6
+                        }
+                      ],
+                      "values": {
+                        "i": 1,
+                        "current": 23047,
+                        "found": 1
+                      },
+                      "explanation": "23047と23047を比較。foundは1。"
+                    },
+                    {
+                      "label": "添字2の識別番号",
+                      "targets": [
+                        {
+                          "line": 4
+                        },
+                        {
+                          "line": 5
+                        }
+                      ],
+                      "values": {
+                        "i": 2,
+                        "current": 12035,
+                        "found": 1
+                      },
+                      "explanation": "12035と23047を比較。foundは1。"
+                    },
+                    {
+                      "label": "添字3の識別番号",
+                      "targets": [
+                        {
+                          "line": 4
+                        },
+                        {
+                          "line": 5
+                        }
+                      ],
+                      "values": {
+                        "i": 3,
+                        "current": 31072,
+                        "found": 1
+                      },
+                      "explanation": "31072と23047を比較。foundは1。"
+                    },
+                    {
+                      "label": "添字4の識別番号",
+                      "targets": [
+                        {
+                          "line": 4
+                        },
+                        {
+                          "line": 5
+                        }
+                      ],
+                      "values": {
+                        "i": 4,
+                        "current": 23081,
+                        "found": 1
+                      },
+                      "explanation": "23081と23047を比較。foundは1。"
+                    },
+                    {
+                      "label": "添字5の識別番号",
+                      "targets": [
+                        {
+                          "line": 4
+                        },
+                        {
+                          "line": 5
+                        }
+                      ],
+                      "values": {
+                        "i": 5,
+                        "current": 41026,
+                        "found": 1
+                      },
+                      "explanation": "41026と23047を比較。foundは1。"
+                    },
+                    {
+                      "label": "添字6の識別番号",
+                      "targets": [
+                        {
+                          "line": 4
+                        },
+                        {
+                          "line": 5
+                        }
+                      ],
+                      "values": {
+                        "i": 6,
+                        "current": 22053,
+                        "found": 1
+                      },
+                      "explanation": "22053と23047を比較。foundは1。"
+                    },
+                    {
+                      "label": "添字7の識別番号",
+                      "targets": [
+                        {
+                          "line": 4
+                        },
+                        {
+                          "line": 5
+                        }
+                      ],
+                      "values": {
+                        "i": 7,
+                        "current": 13064,
+                        "found": 1
+                      },
+                      "explanation": "13064と23047を比較。foundは1。"
+                    },
+                    {
+                      "label": "発行状況を表示",
+                      "targets": [
+                        {
+                          "line": 7
+                        },
+                        {
+                          "line": 8
+                        }
+                      ],
+                      "values": {
+                        "i": 7,
+                        "current": 13064,
+                        "found": 1
+                      },
+                      "explanation": "発行済みと表示する。"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則④：「具体例」を「一般的な処理」に置き換える",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "同じ処理が繰り返されていることに気付く"
+                },
+                {
+                  "type": "text",
+                  "content": "すべての入場時間帯と入場ゲートの組合せについて集計するためには、関数件数取得()を12回利用すればよい。\nまず、繰り返し処理を使わずに書いてみよう。"
+                },
+                {
+                  "type": "code",
+                  "language": "pseudocode",
+                  "start_line": 1,
+                  "line_numbers": false,
+                  "indent_style": "scope",
+                  "indent_size": 4,
+                  "lines": [
+                    "Count[0, 0] = 件数取得(Tickets, 1, 1)",
+                    "Count[0, 1] = 件数取得(Tickets, 1, 2)",
+                    "Count[0, 2] = 件数取得(Tickets, 1, 3)",
+                    "Count[1, 0] = 件数取得(Tickets, 2, 1)",
+                    "Count[1, 1] = 件数取得(Tickets, 2, 2)",
+                    "Count[1, 2] = 件数取得(Tickets, 2, 3)",
+                    "Count[2, 0] = 件数取得(Tickets, 3, 1)",
+                    "Count[2, 1] = 件数取得(Tickets, 3, 2)",
+                    "Count[2, 2] = 件数取得(Tickets, 3, 3)",
+                    "Count[3, 0] = 件数取得(Tickets, 4, 1)",
+                    "Count[3, 1] = 件数取得(Tickets, 4, 2)",
+                    "Count[3, 2] = 件数取得(Tickets, 4, 3)"
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "ここで注目したいのは、配列の添字と関数に渡す引数の関係である。"
+                },
+                {
+                  "type": "text",
+                  "content": "配列の添字は0から始まるが、入場時間帯と入場ゲートの番号は1から始まる。\nそのため、それぞれの添字に1を加えた値を関数に渡す必要がある。"
+                },
+                {
+                  "type": "text",
+                  "content": "二重ループに置き換える"
+                },
+                {
+                  "type": "text",
+                  "content": "入場時間帯を表す添字をt、入場ゲートを表す添字をgとすると、先ほどの12行は次のように一般化できる。"
+                },
+                {
+                  "type": "code",
+                  "language": "pseudocode",
+                  "start_line": 1,
+                  "line_numbers": false,
+                  "indent_style": "scope",
+                  "indent_size": 4,
+                  "lines": [
+                    "t を 0 から 3 まで 1 ずつ増やしながら繰り返す:",
+                    "    g を 0 から 2 まで 1 ずつ増やしながら繰り返す:",
+                    "        Count[t, g] = 件数取得(Tickets, t + 1, g + 1)"
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "実質的には三重ループになっている"
+                },
+                {
+                  "type": "text",
+                  "content": "ここで、さらに関数件数取得()の内部の処理に注目してみよう。\n関数の内部では、発行済みの識別番号を一つずつ調べるための繰り返し処理が行われている。"
+                },
+                {
+                  "type": "text",
+                  "content": "外側のループtは4回、内側のループgは各tについて3回、関数内のループiは関数の呼出しごとに8回実行される。\nしたがって、識別番号を調べる処理は4×3×8＝96回行われる。"
+                },
+                {
+                  "type": "text",
+                  "content": "プログラムの見た目は二重ループであるが、関数の内部にも繰り返し処理が存在するため、実質的には三重ループと同じ構造になっている。\n関数を利用したプログラムでは、関数の内部でどのような処理が行われているのかについても考える必要がある。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION4｜この問題から学べること",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "探索処理の三つの基本パターン"
+            },
+            {
+              "type": "text",
+              "content": "条件を満たすデータを探索するプログラムには、存在の確認、件数の集計、該当データの抽出という基本的な処理パターンがある。"
+            },
+            {
+              "type": "text",
+              "content": "例えば、入場時間帯2、入場ゲート3の電子チケットについて調べた場合、存在確認では1、件数の集計では2、データの抽出では23047と23081を取得する。"
+            },
+            {
+              "type": "text",
+              "content": "何を取得したいのかによって、使用する変数や更新方法が変わる。"
+            },
+            {
+              "type": "text",
+              "content": "より効率の良い集計方法を考える"
+            },
+            {
+              "type": "text",
+              "content": "問4では、時間帯とゲートの組合せを一つずつ変化させ、そのたびにすべての識別番号を調べていた。\nしかし、識別番号には、入場時間帯と入場ゲートの情報が含まれている。\nそのため、識別番号を一つずつ調べ、その識別番号がどの集計先に該当するのかを判断する方法でも、同じ結果を取得できる。"
+            },
+            {
+              "type": "text",
+              "content": "例えば、識別番号23047について考えてみよう。時間帯は2、ゲートは3であるため、それぞれ1を引いた値を添字として利用する。Count[1, 2]に1を加えればよい。"
+            },
+            {
+              "type": "text",
+              "content": "この考え方を利用すると、次のようなプログラムを作成できる。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "Count = [[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]]",
+                "i を 0 から 要素数(Tickets) - 1 まで 1 ずつ増やしながら繰り返す:",
+                "    time = Tickets[i] ÷ 10000",
+                "    gate = (Tickets[i] ÷ 1000) % 10",
+                "    Count[time - 1, gate - 1] = Count[time - 1, gate - 1] + 1",
+                "表示する(Count)"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "配列Ticketsに格納されている識別番号は、すべて正しい形式であるものとする。"
+            },
+            {
+              "type": "text",
+              "content": "[[1, 1, 1], [0, 1, 2], [1, 0, 0], [1, 0, 0]]"
+            },
+            {
+              "type": "text",
+              "content": "二つの集計方法を比較する"
+            },
+            {
+              "type": "text",
+              "content": "組合せごとに集計する方法では、4×3×8＝96回、識別番号ごとに集計する方法では8回、識別番号を調べる。\n識別番号を調べる回数は12分の1となり、約91.7%削減できる。"
+            },
+            {
+              "type": "text",
+              "content": "同じ結果を取得するプログラムであっても、処理方法を工夫することで、必要な処理回数を減らすことができる。\nなお、識別番号を調べる回数が12分の1になることは、プログラム全体の実行時間が必ず12分の1になることを意味するわけではない。"
+            },
+            {
+              "type": "table",
+              "style": "standard",
+              "headers": [
+                "目的",
+                "使用する変数",
+                "更新処理"
+              ],
+              "rows": [
+                [
+                  "存在するか",
+                  "フラグ",
+                  "found = 1"
+                ],
+                [
+                  "何件存在するか",
+                  "カウンタ",
+                  "count = count + 1"
+                ],
+                [
+                  "どのデータが該当するか",
+                  "配列",
+                  "該当するデータを追加する"
+                ]
+              ],
+              "caption": "探索処理の三つの基本パターン"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

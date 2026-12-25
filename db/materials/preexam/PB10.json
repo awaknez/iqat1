@@ -1,0 +1,391 @@
+{
+  "version": 1,
+  "material_series": "preexam_2027_basic",
+  "material_code": "PB10",
+  "material_title": "ポイント還元の計算",
+  "material_difficulty": 2,
+  "question": {
+    "text": "ポイント還元の計算",
+    "content_blocks": {
+      "version": 1,
+      "blocks": [
+        {
+          "type": "text",
+          "content": "ハルトさんは、ECサイトで買い物をした際に付与されるポイントを計算するプログラムを作成することにした。\nこのECサイトでは、購入金額に応じて次の表のようにポイントが付与される。"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "caption": "購入金額とポイント還元率",
+          "headers": [
+            "購入金額（税・送料込み）",
+            "ポイント還元率"
+          ],
+          "rows": [
+            [
+              "999円以下",
+              "3%"
+            ],
+            [
+              "1,000円以上",
+              "5%"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "ただし、購入金額は0以上の整数とし、付与されるポイントの小数点以下は切り捨てるものとする。\n例えば、購入金額が850円の場合、計算されるポイントは25.5となるため、実際に付与されるポイントは25ポイントである。\nハルトさんは、次の手順でポイントを求めることにした。\n1. 購入金額に応じた還元率を用いて、ポイントを計算する。\n2. 計算されたポイントの小数点以下を切り捨てる。\n3. 実際に付与されるポイントを表示する。\nこの手順に従って、次のプログラムを作成した。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "# 購入金額を代入する変数",
+            "amount = 【外部からの入力】",
+            "# ポイントを代入する変数",
+            "point = 0",
+            "もし amount <= 999 ならば:",
+            "    point = amount * 0.03",
+            "そうでなければ:",
+            "    point = amount * 0.05",
+            "point = 小数点以下切り捨て({{blank:A}})",
+            "表示する(point)"
+          ],
+          "blanks": [
+            {
+              "id": "A",
+              "label": "ア"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "小数点以下切り捨て(値)：引数として渡された値の小数点以下を切り捨て、整数値を返す。例えば、小数点以下切り捨て(3.14)は3を返す。"
+        },
+        {
+          "type": "text",
+          "content": "空欄アに入れるものとして最も適当なものを、次の解答群から選べ。"
+        }
+      ]
+    }
+  },
+  "response_spec": {
+    "version": 1,
+    "blanks": [
+      {
+        "id": "A",
+        "label": "ア",
+        "answer_group_key": "G01"
+      }
+    ]
+  },
+  "choices": [
+    {
+      "answer_group_key": "G01",
+      "option_key": "0",
+      "choice": "amount",
+      "commentary": "購入金額そのものを切り捨てることになる。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "1",
+      "choice": "point",
+      "commentary": "計算済みのポイントを切り捨てる。正解。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "2",
+      "choice": "1000",
+      "commentary": "購入金額に関係なく1000ポイントとなる。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "3",
+      "choice": "999",
+      "commentary": "購入金額に関係なく999ポイントとなる。"
+    }
+  ],
+  "answer": {
+    "answer": "ア①",
+    "correct_responses": {
+      "A": "1"
+    },
+    "content_blocks": {
+      "version": 1,
+      "blocks": [
+        {
+          "type": "section",
+          "title": "SECTION1｜正解・重要ポイント",
+          "collapsible": false,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "正解は①pointである。ポイントの計算結果は変数pointに代入されている。そのため、小数点以下を切り捨てる関数にはpointを引数として渡せばよい。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 9,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "point = 小数点以下切り捨て(point)"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION2｜4原則に基づく解説",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "section",
+              "title": "原則①：何を解決したいのかをつかむ",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "購入金額を入力し、還元率に応じて計算した後、整数に変換したポイントを表示することが目的である。"
+                },
+                {
+                  "type": "text",
+                  "content": "入力：購入金額850円 → 還元率に応じた計算：850×0.03=25.5 → 小数点以下の切り捨て：25.5→25 → 出力：25ポイント"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則②：「やろうとしていること」をコードから見つけよう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "問題文に記載されている処理と実際のコードを対応させてみよう。文章をタップすると対応するコードが強調される。"
+                },
+                {
+                  "type": "code_link",
+                  "title": "問題文の処理とコードの対応",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "# 購入金額を代入する変数",
+                      "amount = 【外部からの入力】",
+                      "# ポイントを代入する変数",
+                      "point = 0",
+                      "もし amount <= 999 ならば:",
+                      "    point = amount * 0.03",
+                      "そうでなければ:",
+                      "    point = amount * 0.05",
+                      "point = 小数点以下切り捨て(point)",
+                      "表示する(point)"
+                    ]
+                  },
+                  "items": [
+                    {
+                      "id": "p30",
+                      "label": "購入金額を入力する",
+                      "targets": [
+                        {
+                          "line": 2
+                        }
+                      ],
+                      "explanation": "入力された購入金額をamountに代入する。"
+                    },
+                    {
+                      "id": "p31",
+                      "label": "購入金額に応じた還元率を用いてポイントを計算する",
+                      "targets": [
+                        {
+                          "line": 5
+                        },
+                        {
+                          "line": 6
+                        },
+                        {
+                          "line": 7
+                        },
+                        {
+                          "line": 8
+                        }
+                      ],
+                      "explanation": "購入金額が999円以下なら3%、それ以外なら5%で計算し、pointに代入する。"
+                    },
+                    {
+                      "id": "p32",
+                      "label": "計算されたポイントの小数点以下を切り捨てる",
+                      "targets": [
+                        {
+                          "line": 9
+                        }
+                      ],
+                      "explanation": "pointを関数に渡し、返された整数値を再びpointに代入する。"
+                    },
+                    {
+                      "id": "p33",
+                      "label": "実際に付与されるポイントを表示する",
+                      "targets": [
+                        {
+                          "line": 10
+                        }
+                      ],
+                      "explanation": "切り捨て処理が終了した後のpointを表示する。"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "特に注目したいのは09行目である。同じ変数名が左辺と右辺に書かれていても問題はない。右辺の処理を行った後、その結果を左辺の変数に代入する。"
+                },
+                {
+                  "type": "text",
+                  "content": "左辺のpoint：関数が返した値を代入する場所。右辺のpoint：計算済みのポイントを関数に渡す。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則③：図やトレース表を書こう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "購入金額を変更し、ポイントがどのように計算されるか確認してみよう。特に、条件が切り替わる境目の値に注目しよう。条件分岐のあるプログラムでは、条件が切り替わる境目の値を代入して確認することも重要である。"
+                },
+                {
+                  "type": "table",
+                  "style": "trace",
+                  "caption": "850円の場合のトレース表",
+                  "headers": [
+                    "処理",
+                    "amount",
+                    "point"
+                  ],
+                  "rows": [
+                    [
+                      "初期設定後",
+                      "850",
+                      "0"
+                    ],
+                    [
+                      "06行目：計算",
+                      "850",
+                      "25.5"
+                    ],
+                    [
+                      "09行目：切り捨て",
+                      "850",
+                      "25"
+                    ]
+                  ]
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "caption": "境界値確認表",
+                  "headers": [
+                    "購入金額",
+                    "還元率",
+                    "計算結果",
+                    "付与ポイント"
+                  ],
+                  "rows": [
+                    [
+                      "998円",
+                      "3%",
+                      "29.94",
+                      "29"
+                    ],
+                    [
+                      "999円",
+                      "3%",
+                      "29.97",
+                      "29"
+                    ],
+                    [
+                      "1000円",
+                      "5%",
+                      "50",
+                      "50"
+                    ],
+                    [
+                      "1001円",
+                      "5%",
+                      "50.05",
+                      "50"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則④：「具体例」を「一般的な処理」に置き換える",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "計算結果を同じ変数に再代入する処理は、変数 = 関数名(変数)と一般化できる。例えば、変数に代入されている値を絶対値に変換したい場合にも利用できる。"
+                },
+                {
+                  "type": "code",
+                  "language": "pseudocode",
+                  "start_line": 1,
+                  "line_numbers": true,
+                  "indent_style": "scope",
+                  "indent_size": 4,
+                  "lines": [
+                    "value = -5",
+                    "value = 絶対値(value)",
+                    "表示する(value)"
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "実行結果：5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION4｜この問題から学べること",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "条件分岐の中で計算した結果を、条件分岐の外側で利用することができる。今回のプログラムでは、小数点以下を切り捨てる処理を条件分岐の外側に記述している。共通する処理をまとめることで、コードの重複を減らし、修正もしやすくなる。"
+            },
+            {
+              "type": "text",
+              "content": "共通処理をまとめない場合：条件判定 → 3%または5%で計算 → 各分岐で切り捨て → 合流 → 表示。"
+            },
+            {
+              "type": "text",
+              "content": "共通処理をまとめる場合：条件判定 → 3%または5%で計算 → 合流 → 切り捨て → 表示。"
+            }
+          ]
+        }
+      ],
+      "explanation_layout": "four_principles"
+    }
+  }
+}

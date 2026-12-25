@@ -1,0 +1,645 @@
+{
+  "version": 1,
+  "material_series": "preexam_2027_basic",
+  "material_code": "PB24",
+  "material_title": "月の日数を求める",
+  "material_difficulty": 3,
+  "question": {
+    "text": "月の日数を求める",
+    "hint": "2月の場合と、それ以外の場合に分けて考えよう。また、配列Daysの添字は0から始まることに注意しよう。",
+    "content_blocks": {
+      "version": 1,
+      "blocks": [
+        {
+          "type": "text",
+          "content": "ハルトさんは、西暦と月を入力すると、その月の日数を表示するプログラムを作成することにした。\n各月の日数は、次の表のとおりである。"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "headers": [
+            "月",
+            "日数"
+          ],
+          "rows": [
+            [
+              "1月",
+              "31"
+            ],
+            [
+              "2月",
+              "28または29"
+            ],
+            [
+              "3月",
+              "31"
+            ],
+            [
+              "4月",
+              "30"
+            ],
+            [
+              "5月",
+              "31"
+            ],
+            [
+              "6月",
+              "30"
+            ],
+            [
+              "7月",
+              "31"
+            ],
+            [
+              "8月",
+              "31"
+            ],
+            [
+              "9月",
+              "30"
+            ],
+            [
+              "10月",
+              "31"
+            ],
+            [
+              "11月",
+              "30"
+            ],
+            [
+              "12月",
+              "31"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "2月の日数は、うるう年の場合は29日、うるう年ではない場合は28日となる。\nなお、うるう年となるのは、次のいずれかの条件を満たす年である。\n・西暦が4の倍数であり、100の倍数ではない年\n・西暦が400の倍数である年"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさんは、月の日数を求める方法について、先生と話をしている。\nハルトさん：1月から12月まで、それぞれの月について条件分岐を作れば、日数を求められそうです。\n先生：そうですね。ただ、すべての月について条件分岐を作る必要はあるでしょうか。例えば、配列を利用することはできませんか。\nハルトさん：なるほど。各月の日数を配列に格納しておけば、月に対応する要素を取得するだけで日数を求められますね。\n先生：そのとおりです。ただし、2月については注意が必要ですよ。\nハルトさん：2月だけは年によって日数が変わるので、うるう年かどうかを判定する必要がありますね。"
+        },
+        {
+          "type": "text",
+          "content": "そこで、ハルトさんは、平年における各月の日数を配列Daysに格納し、次の手順で処理を行うことにした。\n①西暦と月を入力する。\n②入力された月が2月であるかどうかを判定する。\n③2月の場合は、うるう年であるかどうかを判定し、日数を決定する。\n④2月以外の場合は、配列Daysから対応する月の日数を取得する。\n⑤求めた日数を表示する。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "year = 【外部からの入力】",
+            "month = 【外部からの入力】",
+            "Days = [31, {{blank:B}}, 31, {{blank:C}}, 31, 30, 31, 31, 30, 31, 30, 31]",
+            "days_in_month = 0",
+            "もし month == 2 ならば:",
+            "    もし {{blank:A}} ならば:",
+            "        days_in_month = {{blank:E}}",
+            "    そうでなければ:",
+            "        days_in_month = {{blank:D}}",
+            "そうでなければ:",
+            "    days_in_month = Days[month - 1]",
+            "表示する(days_in_month, \"日\")"
+          ],
+          "blanks": [
+            {
+              "id": "B",
+              "label": "イ",
+              "size": "medium"
+            },
+            {
+              "id": "C",
+              "label": "ウ",
+              "size": "medium"
+            },
+            {
+              "id": "A",
+              "label": "ア",
+              "size": "medium"
+            },
+            {
+              "id": "E",
+              "label": "オ",
+              "size": "medium"
+            },
+            {
+              "id": "D",
+              "label": "エ",
+              "size": "medium"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "入力する西暦は正の整数、月は1以上12以下の整数とする。"
+        },
+        {
+          "type": "text",
+          "content": "プログラムの空欄ア～オに入れるものとして最も適当なものを、それぞれの解答群から選べ。"
+        }
+      ]
+    }
+  },
+  "response_spec": {
+    "version": 1,
+    "blanks": [
+      {
+        "id": "A",
+        "label": "ア",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "B",
+        "label": "イ",
+        "answer_group_key": "G02"
+      },
+      {
+        "id": "C",
+        "label": "ウ",
+        "answer_group_key": "G02"
+      },
+      {
+        "id": "D",
+        "label": "エ",
+        "answer_group_key": "G02"
+      },
+      {
+        "id": "E",
+        "label": "オ",
+        "answer_group_key": "G02"
+      }
+    ]
+  },
+  "choices": [
+    {
+      "answer_group_key": "G01",
+      "option_key": "0",
+      "choice": "(year % 4 == 0 or year % 100 != 0) or year % 400 == 0",
+      "commentary": "2025年のような4の倍数ではない年も、うるう年と判定してしまう。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "1",
+      "choice": "(year % 4 == 0 and year % 100 == 0) or year % 400 == 0",
+      "commentary": "2024年を平年、2100年をうるう年と誤って判定してしまう。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "2",
+      "choice": "(year % 4 == 0 and year % 100 != 0) and year % 400 == 0",
+      "commentary": "100の倍数ではないことと400の倍数であることを同時に要求しているため、条件が成立しない。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "3",
+      "choice": "(year % 4 == 0 and year % 100 != 0) or year % 400 == 0",
+      "commentary": "うるう年となる二つの条件を正しく表している。正解。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "0",
+      "choice": "28",
+      "commentary": "平年における2月の日数なので28。正解は⓪。 うるう年ではない場合の2月の日数なので28。正解は⓪。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "1",
+      "choice": "29",
+      "commentary": "うるう年の場合の2月の日数なので29。正解は①。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "2",
+      "choice": "30",
+      "commentary": "4月の日数なので30。正解は②。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "3",
+      "choice": "31",
+      "commentary": "31日は今回の空欄が示す2月・4月の日数ではない。"
+    }
+  ],
+  "answer": {
+    "correct_responses": {
+      "A": "3",
+      "B": "0",
+      "C": "2",
+      "D": "0",
+      "E": "1"
+    },
+    "content_blocks": {
+      "version": 1,
+      "explanation_layout": "four_principles",
+      "blocks": [
+        {
+          "type": "section",
+          "title": "SECTION1｜正解・重要ポイント",
+          "collapsible": false,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "ア：③／イ：⓪／ウ：②／エ：⓪／オ：①"
+            },
+            {
+              "type": "text",
+              "content": "配列を利用することで、月ごとに条件分岐を作成する必要がなくなる。ただし、2月のように特別な処理が必要となる場合は、条件分岐を組み合わせて処理を行う。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "year = 【外部からの入力】",
+                "month = 【外部からの入力】",
+                "Days = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]",
+                "days_in_month = 0",
+                "もし month == 2 ならば:",
+                "    もし (year % 4 == 0 and year % 100 != 0) or year % 400 == 0 ならば:",
+                "        days_in_month = 29",
+                "    そうでなければ:",
+                "        days_in_month = 28",
+                "そうでなければ:",
+                "    days_in_month = Days[month - 1]",
+                "表示する(days_in_month, \"日\")"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION2｜4原則に基づく解説",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "section",
+              "title": "原則①：何を解決したいのかをつかむ",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "今回のプログラムの目的は、入力された西暦と月から、その月の日数を求めることである。ここで、月を二つのグループに分けて考えてみよう。"
+                },
+                {
+                  "type": "text",
+                  "content": "2月以外：年によって日数が変化しない。配列から日数を取得する。\n2月：年によって日数が変化する。うるう年の判定が必要となる。28日または29日に分岐する。"
+                },
+                {
+                  "type": "text",
+                  "content": "すべての月についてうるう年の判定を行う必要はない。2月の場合だけ、特別な処理を行えばよい。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則②：「やろうとしていること」をコードから見つけよう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "問題文に書かれている処理を、完成コードから探してみよう。"
+                },
+                {
+                  "type": "code_link",
+                  "title": "問題文の処理とコードの対応",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "year = 【外部からの入力】",
+                      "month = 【外部からの入力】",
+                      "Days = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]",
+                      "days_in_month = 0",
+                      "もし month == 2 ならば:",
+                      "    もし (year % 4 == 0 and year % 100 != 0) or year % 400 == 0 ならば:",
+                      "        days_in_month = 29",
+                      "    そうでなければ:",
+                      "        days_in_month = 28",
+                      "そうでなければ:",
+                      "    days_in_month = Days[month - 1]",
+                      "表示する(days_in_month, \"日\")"
+                    ]
+                  },
+                  "items": [
+                    {
+                      "id": "p1",
+                      "label": "西暦と月を入力する",
+                      "targets": [
+                        {
+                          "line": 1
+                        },
+                        {
+                          "line": 2
+                        }
+                      ],
+                      "explanation": "西暦と月を入力する処理を確認する。"
+                    },
+                    {
+                      "id": "p2",
+                      "label": "平年の各月の日数を配列に格納する",
+                      "targets": [
+                        {
+                          "line": 3
+                        }
+                      ],
+                      "explanation": "平年の各月の日数を配列に格納する処理を確認する。"
+                    },
+                    {
+                      "id": "p3",
+                      "label": "2月であるかどうかを判定する",
+                      "targets": [
+                        {
+                          "line": 5
+                        }
+                      ],
+                      "explanation": "2月であるかどうかを判定する処理を確認する。"
+                    },
+                    {
+                      "id": "p4",
+                      "label": "うるう年であるかどうかを判定する",
+                      "targets": [
+                        {
+                          "line": 6
+                        }
+                      ],
+                      "explanation": "うるう年であるかどうかを判定する処理を確認する。"
+                    },
+                    {
+                      "id": "p5",
+                      "label": "うるう年の場合は29日とする",
+                      "targets": [
+                        {
+                          "line": 7
+                        }
+                      ],
+                      "explanation": "うるう年の場合は29日とする処理を確認する。"
+                    },
+                    {
+                      "id": "p6",
+                      "label": "平年の場合は28日とする",
+                      "targets": [
+                        {
+                          "line": 8
+                        },
+                        {
+                          "line": 9
+                        }
+                      ],
+                      "explanation": "平年の場合は28日とする処理を確認する。"
+                    },
+                    {
+                      "id": "p7",
+                      "label": "2月以外の場合は配列から日数を取得する",
+                      "targets": [
+                        {
+                          "line": 10
+                        },
+                        {
+                          "line": 11
+                        }
+                      ],
+                      "explanation": "2月以外の場合は配列から日数を取得する処理を確認する。"
+                    },
+                    {
+                      "id": "p8",
+                      "label": "求めた日数を表示する",
+                      "targets": [
+                        {
+                          "line": 12
+                        }
+                      ],
+                      "explanation": "求めた日数を表示する処理を確認する。"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "05行目と06行目では、異なる目的の条件判定が行われている。05行目は入力された月についての判定であり、06行目は入力された西暦についての判定である。そして、06行目の条件判定は、05行目の条件が成立した場合にだけ行われる。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則③：図やトレース表を書こう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "月と配列の添字の関係を確認しよう。配列Daysの添字は0から始まるが、月は1から始まる。例えば、4月の日数を取得するためには、添字3を指定する必要がある。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "0",
+                    "1",
+                    "2",
+                    "3",
+                    "4",
+                    "5",
+                    "6",
+                    "7",
+                    "8",
+                    "9",
+                    "10",
+                    "11"
+                  ],
+                  "rows": [
+                    [
+                      31,
+                      28,
+                      31,
+                      30,
+                      31,
+                      30,
+                      31,
+                      31,
+                      30,
+                      31,
+                      30,
+                      31
+                    ]
+                  ],
+                  "caption": "Days",
+                  "highlights": [
+                    {
+                      "row": 0,
+                      "column": 3,
+                      "variant": "focus"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "月を変更すると、対応する配列の要素も変化する。入力された値をそのまま添字として利用できるとは限らない。"
+                },
+                {
+                  "type": "text",
+                  "content": "条件分岐の構造を確認しよう。"
+                },
+                {
+                  "type": "text",
+                  "content": "西暦と月を入力→2月か→True：うるう年か→True：29日／False：28日。2月か→False：Days[month - 1]から取得。各処理の終了後、日数を表示する。"
+                },
+                {
+                  "type": "text",
+                  "content": "2月以外の場合は、うるう年の判定を行わずに配列から日数を取得する。"
+                },
+                {
+                  "type": "text",
+                  "content": "西暦と月の組合せごとの実行結果を比較してみよう。特に、2100年4月、2100年2月、2000年2月の三つを比較してみよう。同じ西暦でも、入力された月によって実行される処理が異なる。"
+                },
+                {
+                  "type": "text",
+                  "content": "トレース表にまとめよう。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "year",
+                    "month",
+                    "2月か",
+                    "うるう年か",
+                    "days_in_month"
+                  ],
+                  "rows": [
+                    [
+                      "2100",
+                      "4",
+                      "False",
+                      "―",
+                      "30"
+                    ],
+                    [
+                      "2100",
+                      "2",
+                      "True",
+                      "False",
+                      "28"
+                    ],
+                    [
+                      "2000",
+                      "2",
+                      "True",
+                      "True",
+                      "29"
+                    ],
+                    [
+                      "2024",
+                      "2",
+                      "True",
+                      "True",
+                      "29"
+                    ],
+                    [
+                      "2025",
+                      "2",
+                      "True",
+                      "False",
+                      "28"
+                    ],
+                    [
+                      "2025",
+                      "12",
+                      "False",
+                      "―",
+                      "31"
+                    ]
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "「―」は、うるう年の判定を行わないことを表す。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則④：「具体例」を「一般的な処理」に置き換える",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "今回のプログラムでは、2月の場合と、それ以外の場合で処理を分けている。しかし、配列Daysには、すでに平年の2月の日数である28が格納されている。そこで、まず配列から日数を取得し、2月であり、かつうるう年の場合だけ29日に変更する方法も考えられる。"
+                },
+                {
+                  "type": "text",
+                  "content": "配列から日数を取得→2月であり、かつうるう年か→True：29日に変更する／False：変更しない→日数を表示する。"
+                },
+                {
+                  "type": "code",
+                  "language": "pseudocode",
+                  "start_line": 1,
+                  "line_numbers": true,
+                  "indent_style": "scope",
+                  "indent_size": 4,
+                  "lines": [
+                    "year = 【外部からの入力】",
+                    "month = 【外部からの入力】",
+                    "Days = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]",
+                    "days_in_month = Days[month - 1]",
+                    "もし month == 2 ならば:",
+                    "    もし (year % 4 == 0 and year % 100 != 0) or year % 400 == 0 ならば:",
+                    "        days_in_month = 29",
+                    "表示する(days_in_month, \"日\")"
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "このプログラムでは、最初に基本となる値を取得し、特別な条件を満たした場合にだけ、その値を変更している。このような書き方も、さまざまなプログラムに応用することができる。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION4｜この問題から学べること",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "通常の処理と、特別な処理を分けて考えよう。例えば、商品の送料を計算するプログラムを考えてみる。通常は地域ごとに送料が決まっているが、購入金額が5000円以上の場合は送料無料となる。この場合、地域ごとの送料を配列に格納しておき、特別な条件を満たした場合に送料を変更する方法が考えられる。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "postage = Postage[area]",
+                "もし amount >= 5000 ならば:",
+                "    postage = 0"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "areaには、地域に対応する有効な添字が代入されているものとする。今回の月の日数を求めるプログラムと、基本的な考え方は同じである。"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

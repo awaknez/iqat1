@@ -1,0 +1,511 @@
+{
+  "version": 1,
+  "material_series": "preexam_2027_basic",
+  "material_code": "PB23",
+  "material_title": "うるう年の判定",
+  "material_difficulty": 3,
+  "question": {
+    "text": "うるう年の判定",
+    "hint": "03行目の条件が成立した場合、うるう年ではないと表示されることに注目しよう。",
+    "content_blocks": {
+      "version": 1,
+      "blocks": [
+        {
+          "type": "text",
+          "content": "ハルトさんは、西暦を入力すると、その年がうるう年（閏年）であるかどうかを判定するプログラムを作成することにした。\nグレゴリオ暦では、うるう年は次の規則によって決められている。\n・西暦が4の倍数である年は、原則としてうるう年となる。\n・ただし、西暦が100の倍数である年は、原則としてうるう年とはならない。\n・さらに、西暦が400の倍数である年は、うるう年となる。\n例えば、2024年は4の倍数であり、100の倍数ではないため、うるう年となる。一方、2100年は4の倍数であるが、100の倍数でもあり、400の倍数ではないため、うるう年とはならない。"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさんは、これらの規則をどのようにプログラムで表現すればよいのかを先生に相談した。\nハルトさん：まず、4の倍数であるかどうかを判定すればよいですね。\n先生：そうですね。4の倍数ではない年は、その時点でうるう年ではないと判断できます。\nハルトさん：では、4の倍数である場合について、100の倍数と400の倍数であるかどうかを調べればよいのですね。\n先生：はい。4の倍数であっても、うるう年とはならない場合について考えてみましょう。"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさんは、次の手順で判定を行うことにした。\n①西暦が4の倍数であるかどうかを判定する。\n②4の倍数である場合は、うるう年とならない例外に該当するかどうかを判定する。\n③判定結果に応じて、うるう年であるかどうかを表示する。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "year = 【外部からの入力】",
+            "もし year % 4 == 0 ならば:",
+            "    もし year {{blank:A}} {{blank:B}} == 0 and year % {{blank:C}} != 0 ならば:",
+            "        表示する(\"うるう年ではありません\")",
+            "    そうでなければ:",
+            "        表示する(\"うるう年です\")",
+            "そうでなければ:",
+            "    表示する(\"うるう年ではありません\")"
+          ],
+          "blanks": [
+            {
+              "id": "A",
+              "label": "ア",
+              "size": "medium"
+            },
+            {
+              "id": "B",
+              "label": "イ",
+              "size": "medium"
+            },
+            {
+              "id": "C",
+              "label": "ウ",
+              "size": "medium"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "入力する西暦は正の整数とする。"
+        },
+        {
+          "type": "text",
+          "content": "空欄ア～ウに入れるものとして最も適当なものを、次の解答群からそれぞれ選べ。"
+        }
+      ]
+    }
+  },
+  "response_spec": {
+    "version": 1,
+    "blanks": [
+      {
+        "id": "A",
+        "label": "ア",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "B",
+        "label": "イ",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "C",
+        "label": "ウ",
+        "answer_group_key": "G01"
+      }
+    ]
+  },
+  "choices": [
+    {
+      "answer_group_key": "G01",
+      "option_key": "0",
+      "choice": "0",
+      "commentary": "余りとの比較には使用するが、今回の除数には適さない。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "1",
+      "choice": "4",
+      "commentary": "最初の条件分岐ですでに判定している。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "2",
+      "choice": "100",
+      "commentary": "うるう年とならない例外を判定するために使用する。イの正解。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "3",
+      "choice": "400",
+      "commentary": "例外の中からうるう年となる年を除外するために使用する。ウの正解。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "4",
+      "choice": "+",
+      "commentary": "加算を行う演算子。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "5",
+      "choice": "-",
+      "commentary": "減算を行う演算子。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "6",
+      "choice": "*",
+      "commentary": "乗算を行う演算子。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "7",
+      "choice": "÷",
+      "commentary": "整数除算の商を求める演算子。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "8",
+      "choice": "%",
+      "commentary": "除算したときの余りを求める演算子。アの正解。"
+    }
+  ],
+  "answer": {
+    "correct_responses": {
+      "A": "8",
+      "B": "2",
+      "C": "3"
+    },
+    "content_blocks": {
+      "version": 1,
+      "explanation_layout": "four_principles",
+      "blocks": [
+        {
+          "type": "section",
+          "title": "SECTION1｜正解・重要ポイント",
+          "collapsible": false,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "ア：⑧／イ：②／ウ：③"
+            },
+            {
+              "type": "text",
+              "content": "複雑な条件分岐では、条件を一つずつ整理する。また、どの条件が成立した場合に、その処理へ進むのかを考えることが大切である。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "year = 【外部からの入力】",
+                "もし year % 4 == 0 ならば:",
+                "    もし year % 100 == 0 and year % 400 != 0 ならば:",
+                "        表示する(\"うるう年ではありません\")",
+                "    そうでなければ:",
+                "        表示する(\"うるう年です\")",
+                "そうでなければ:",
+                "    表示する(\"うるう年ではありません\")"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION2｜4原則に基づく解説",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "section",
+              "title": "原則①：何を解決したいのかをつかむ",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "今回の目的は、入力された西暦がうるう年であるかどうかを判定することである。まずは、問題文に示された三つの規則を図に整理してみよう。"
+                },
+                {
+                  "type": "text",
+                  "content": "100の倍数は、必ず4の倍数でもある。また、400の倍数は、必ず100の倍数でもある。このような条件同士の関係を理解することが、今回の問題を解くための第一歩となる。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則②：「やろうとしていること」をコードから見つけよう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "問題文に書かれている条件や処理を、完成コードから探してみよう。"
+                },
+                {
+                  "type": "code_link",
+                  "title": "問題文の処理とコードの対応",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "year = 【外部からの入力】",
+                      "もし year % 4 == 0 ならば:",
+                      "    もし year % 100 == 0 and year % 400 != 0 ならば:",
+                      "        表示する(\"うるう年ではありません\")",
+                      "    そうでなければ:",
+                      "        表示する(\"うるう年です\")",
+                      "そうでなければ:",
+                      "    表示する(\"うるう年ではありません\")"
+                    ]
+                  },
+                  "items": [
+                    {
+                      "id": "p1",
+                      "label": "4の倍数であるかどうかを判定する",
+                      "targets": [
+                        {
+                          "line": 2
+                        }
+                      ],
+                      "explanation": "year % 4 == 0"
+                    },
+                    {
+                      "id": "p2",
+                      "label": "100の倍数であることを判定する",
+                      "targets": [
+                        {
+                          "line": 3
+                        }
+                      ],
+                      "explanation": "year % 100 == 0"
+                    },
+                    {
+                      "id": "p3",
+                      "label": "400の倍数ではないことを判定する",
+                      "targets": [
+                        {
+                          "line": 3
+                        }
+                      ],
+                      "explanation": "year % 400 != 0"
+                    },
+                    {
+                      "id": "p4",
+                      "label": "うるう年とならない例外を判定する",
+                      "targets": [
+                        {
+                          "line": 3
+                        },
+                        {
+                          "line": 4
+                        }
+                      ],
+                      "explanation": "うるう年とならない例外を判定する処理を確認する。"
+                    },
+                    {
+                      "id": "p5",
+                      "label": "例外に該当しない4の倍数はうるう年とする",
+                      "targets": [
+                        {
+                          "line": 5
+                        },
+                        {
+                          "line": 6
+                        }
+                      ],
+                      "explanation": "例外に該当しない4の倍数はうるう年とする処理を確認する。"
+                    },
+                    {
+                      "id": "p6",
+                      "label": "4の倍数ではない場合は平年とする",
+                      "targets": [
+                        {
+                          "line": 7
+                        },
+                        {
+                          "line": 8
+                        }
+                      ],
+                      "explanation": "4の倍数ではない場合は平年とする処理を確認する。"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "03行目の条件式は、うるう年であるかどうかを直接判定しているのではない。4の倍数であるにもかかわらず、うるう年とはならない条件を判定している。条件式を読むときには、その条件が成立した場合に、どのような処理が行われるのかまで確認しよう。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則③：図やトレース表を書こう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "処理の流れを整理しよう。"
+                },
+                {
+                  "type": "text",
+                  "content": "西暦を入力→4の倍数であるか→False：平年／True：100の倍数であり、かつ400の倍数ではないか→True：平年／False：うるう年。"
+                },
+                {
+                  "type": "text",
+                  "content": "異なる西暦の実行結果を比較してみよう。特に、2024年、2100年、2000年の違いを確認しよう。"
+                },
+                {
+                  "type": "text",
+                  "content": "トレース表にまとめよう。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "西暦",
+                    "4で割った余り",
+                    "100で割った余り",
+                    "400で割った余り"
+                  ],
+                  "rows": [
+                    [
+                      "2025",
+                      "1",
+                      "25",
+                      "25"
+                    ],
+                    [
+                      "2024",
+                      "0",
+                      "24",
+                      "24"
+                    ],
+                    [
+                      "2100",
+                      "0",
+                      "0",
+                      "100"
+                    ],
+                    [
+                      "2000",
+                      "0",
+                      "0",
+                      "0"
+                    ]
+                  ]
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "西暦",
+                    "02行目",
+                    "03行目",
+                    "実行行",
+                    "判定"
+                  ],
+                  "rows": [
+                    [
+                      "2025",
+                      "False",
+                      "―",
+                      "08",
+                      "平年"
+                    ],
+                    [
+                      "2024",
+                      "True",
+                      "False",
+                      "06",
+                      "うるう年"
+                    ],
+                    [
+                      "2100",
+                      "True",
+                      "True",
+                      "04",
+                      "平年"
+                    ],
+                    [
+                      "2000",
+                      "True",
+                      "False",
+                      "06",
+                      "うるう年"
+                    ]
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "「―」は、03行目の条件が判定されないことを表す。剰余計算表は条件を比較するための補助資料であり、すべての剰余計算が実際に実行されることを示すものではない。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則④：「具体例」を「一般的な処理」に置き換える",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "うるう年となる条件を、一つの条件式として表現する方法を考えてみよう。うるう年となるのは、次の二つの場合である。"
+                },
+                {
+                  "type": "text",
+                  "content": "条件A：4の倍数であり、かつ100の倍数ではない。\n条件B：400の倍数である。\n条件Aまたは条件Bが成立する場合は、うるう年となる。"
+                },
+                {
+                  "type": "code",
+                  "language": "pseudocode",
+                  "start_line": 1,
+                  "line_numbers": false,
+                  "indent_style": "scope",
+                  "indent_size": 4,
+                  "lines": [
+                    "(year % 4 == 0 and year % 100 != 0) or year % 400 == 0"
+                  ]
+                },
+                {
+                  "type": "code",
+                  "language": "pseudocode",
+                  "start_line": 1,
+                  "line_numbers": true,
+                  "indent_style": "scope",
+                  "indent_size": 4,
+                  "lines": [
+                    "year = 【外部からの入力】",
+                    "もし (year % 4 == 0 and year % 100 != 0) or year % 400 == 0 ならば:",
+                    "    表示する(\"うるう年です\")",
+                    "そうでなければ:",
+                    "    表示する(\"うるう年ではありません\")"
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "同じ目的を達成するプログラムでも、複数の書き方が存在する。条件分岐を入れ子にする方法と、論理演算子を使って一つの条件式にまとめる方法の両方を理解しておこう。この条件式は、次のNo.24でも利用する。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION4｜この問題から学べること",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "複雑な条件式を読み解くときは、一度、条件ごとに分けて考えてみよう。例えば、条件式の判定結果を変数に代入することもできる。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "a = year % 4 == 0",
+                "b = year % 100 != 0",
+                "c = year % 400 == 0",
+                "もし (a and b) or c ならば:",
+                "    表示する(\"うるう年です\")",
+                "そうでなければ:",
+                "    表示する(\"うるう年ではありません\")"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "変数a、b、cにはTrueまたはFalseが代入される。条件式が複雑な場合は、それぞれの条件の判定結果を整理してから、andやorによる判定を考えるとよい。"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

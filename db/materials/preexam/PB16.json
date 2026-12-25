@@ -1,0 +1,1020 @@
+{
+  "version": 1,
+  "material_series": "preexam_2027_basic",
+  "material_code": "PB16",
+  "material_title": "共分散の計算",
+  "material_difficulty": 4,
+  "question": {
+    "text": "共分散の計算",
+    "hint": "プログラムを平均値を求める処理、平均値との差の積を合計する処理、合計値をデータの個数で割る処理に分けて考えてみよう。",
+    "content_blocks": {
+      "version": 1,
+      "blocks": [
+        {
+          "type": "text",
+          "content": "ハルトさんは、二つのデータの関係性を調べるため、共分散を求めるプログラムを作成することにした。\n共分散とは、二つの変量の関係性を表す指標の一つである。\n今回は、次の二つの変量X、Yについて共分散を求める。"
+        },
+        {
+          "type": "text",
+          "content": "共分散には正、0に近い値、負の場合がある。共分散が0であることは二つの変量に関係がないことを意味するわけではない。また、共分散の大きさは変量の単位や尺度に依存する。"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "headers": [
+            "データ番号",
+            "X",
+            "Y"
+          ],
+          "rows": [
+            [
+              "0",
+              "10",
+              "20"
+            ],
+            [
+              "1",
+              "20",
+              "25"
+            ],
+            [
+              "2",
+              "30",
+              "35"
+            ],
+            [
+              "3",
+              "40",
+              "45"
+            ],
+            [
+              "4",
+              "50",
+              "50"
+            ]
+          ],
+          "caption": "変量X・Yのデータ"
+        },
+        {
+          "type": "text",
+          "content": "共分散は、次の手順で求めることができる。\n手順1：XとYのそれぞれの平均値を求める。\n手順2：各データについて、Xの値からXの平均値を引いた値と、Yの値からYの平均値を引いた値を掛け合わせる。\n手順3：手順2で求めた値をすべて足し合わせる。\n手順4：手順3で求めた合計値をデータの個数で割る。"
+        },
+        {
+          "type": "text",
+          "content": "データの個数をn、XとYの平均値をそれぞれx̄、ȳとすると、共分散は次の式で求められる。"
+        },
+        {
+          "type": "text",
+          "content": "共分散 = Σ（i = 0 ～ n − 1）[(xᵢ − x̄)(yᵢ − ȳ)] / n"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさんは、平均値を求める処理について先生に相談した。"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさん：平均値を求めるには、すべてのデータを足し合わせてから、データの個数で割ればよいですね。\n先生：そうですね。ただし、それぞれのデータをデータの個数で割った値を足し合わせても、同じ平均値を求めることができますよ。\nハルトさん：では、今回はそれぞれのデータをデータの個数で割り、その値を順番に足し合わせる方法を使ってみます。"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさんは、これらの手順をもとに次のプログラムを作成した。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "Hairetsu_X = [10, 20, 30, 40, 50]",
+            "Hairetsu_Y = [20, 25, 35, 45, 50]",
+            "# 共分散を求めるために必要な変数",
+            "sum = 0",
+            "heikin_x = 0",
+            "heikin_y = 0",
+            "n = 要素数(Hairetsu_X)",
+            "t = 0",
+            "t < n の間繰り返す:",
+            "    heikin_x = {{blank:A}} + Hairetsu_X[t] / n",
+            "    heikin_y = {{blank:B}} + Hairetsu_Y[t] / n",
+            "    t = t + 1",
+            "r = 0",
+            "r < n の間繰り返す:",
+            "    sum = sum + (Hairetsu_X[r] - heikin_x) * (Hairetsu_Y[r] - heikin_y)",
+            "    r = r + 1",
+            "covariance = sum / {{blank:C}}",
+            "表示する(covariance)"
+          ],
+          "blanks": [
+            {
+              "id": "A",
+              "label": "ア",
+              "size": "medium"
+            },
+            {
+              "id": "B",
+              "label": "イ",
+              "size": "medium"
+            },
+            {
+              "id": "C",
+              "label": "ウ",
+              "size": "medium"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "配列Hairetsu_XとHairetsu_Yの同じ添字に格納されている値は、互いに対応するデータとする。演算子/は通常の除算を表す。"
+        },
+        {
+          "type": "text",
+          "content": "空欄ア～ウに入れるものとして最も適当なものを、次の解答群からそれぞれ選べ。"
+        }
+      ]
+    }
+  },
+  "response_spec": {
+    "version": 1,
+    "blanks": [
+      {
+        "id": "A",
+        "label": "ア",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "B",
+        "label": "イ",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "C",
+        "label": "ウ",
+        "answer_group_key": "G01"
+      }
+    ]
+  },
+  "choices": [
+    {
+      "answer_group_key": "G01",
+      "option_key": "0",
+      "choice": "0",
+      "commentary": "0を使用すると、それまでの計算結果を利用できない。また、分母に使用することもできない。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "1",
+      "choice": "1",
+      "commentary": "1はそれまでの計算結果を表す変数ではなく、今回の共分散の分母にも適さない。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "2",
+      "choice": "sum",
+      "commentary": "sumは平均値ではなく、平均値との差の積を合計するための変数である。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "3",
+      "choice": "heikin_x",
+      "commentary": "heikin_xはXの平均値を求めるための累積加算に使用する変数である。空欄アの正解。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "4",
+      "choice": "heikin_y",
+      "commentary": "heikin_yはYの平均値を求めるための累積加算に使用する変数である。空欄イの正解。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "5",
+      "choice": "n",
+      "commentary": "nはデータの個数を表す。平均値との差の積の合計をnで割ることで、今回定義された共分散が求められる。空欄ウの正解。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "6",
+      "choice": "t",
+      "commentary": "tは平均値を求める繰り返し処理で使用する変数である。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "7",
+      "choice": "r",
+      "commentary": "rは平均値との差の積を求める繰り返し処理で使用する変数である。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "8",
+      "choice": "n - 1",
+      "commentary": "n - 1を分母とする計算方法もあるが、今回の問題で示された共分散の計算方法とは異なる。"
+    }
+  ],
+  "answer": {
+    "correct_responses": {
+      "A": "3",
+      "B": "4",
+      "C": "5"
+    },
+    "content_blocks": {
+      "version": 1,
+      "explanation_layout": "four_principles",
+      "blocks": [
+        {
+          "type": "section",
+          "title": "SECTION1｜正解・重要ポイント",
+          "collapsible": false,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "ア：③ heikin_x／イ：④ heikin_y／ウ：⑤ n"
+            },
+            {
+              "type": "text",
+              "content": "複雑な計算を行うプログラムでは、計算全体をいくつかの処理に分け、それぞれの処理がどのコードに対応しているのかを考えよう。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "Hairetsu_X = [10, 20, 30, 40, 50]",
+                "Hairetsu_Y = [20, 25, 35, 45, 50]",
+                "# 共分散を求めるために必要な変数",
+                "sum = 0",
+                "heikin_x = 0",
+                "heikin_y = 0",
+                "n = 要素数(Hairetsu_X)",
+                "t = 0",
+                "t < n の間繰り返す:",
+                "    heikin_x = heikin_x + Hairetsu_X[t] / n",
+                "    heikin_y = heikin_y + Hairetsu_Y[t] / n",
+                "    t = t + 1",
+                "r = 0",
+                "r < n の間繰り返す:",
+                "    sum = sum + (Hairetsu_X[r] - heikin_x) * (Hairetsu_Y[r] - heikin_y)",
+                "    r = r + 1",
+                "covariance = sum / n",
+                "表示する(covariance)"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "実行結果：160"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION2｜4原則に基づく解説",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "section",
+              "title": "原則①：何を解決したいのかをつかむ",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "今回の目的は、二つの配列に格納されたデータから共分散を求めることである。まず、プログラム全体を大きく三つの処理に分けて考えよう。\n処理①：平均値を求める。\n処理②：平均値との差の積を合計する。\n処理③：データの個数で割る。\n一見すると複雑なプログラムでも、処理の目的ごとに分けることで、読み解きやすくなる。"
+                },
+                {
+                  "type": "text",
+                  "content": "処理①：平均値 X = 30、Y = 35 → 処理②：sum = 800 → 処理③：800 / 5 = 160"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則②：「やろうとしていること」をコードから見つけよう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "今回は、問題文に示されている手順とコードを対応させて考える。特に15行目には、平均値との差を掛け合わせる処理と、計算結果を足し合わせる処理の二つが含まれている。このように、一つのコード行に複数の処理が含まれている場合もある。"
+                },
+                {
+                  "type": "code_link",
+                  "title": "問題文の処理とコードの対応",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "Hairetsu_X = [10, 20, 30, 40, 50]",
+                      "Hairetsu_Y = [20, 25, 35, 45, 50]",
+                      "# 共分散を求めるために必要な変数",
+                      "sum = 0",
+                      "heikin_x = 0",
+                      "heikin_y = 0",
+                      "n = 要素数(Hairetsu_X)",
+                      "t = 0",
+                      "t < n の間繰り返す:",
+                      "    heikin_x = heikin_x + Hairetsu_X[t] / n",
+                      "    heikin_y = heikin_y + Hairetsu_Y[t] / n",
+                      "    t = t + 1",
+                      "r = 0",
+                      "r < n の間繰り返す:",
+                      "    sum = sum + (Hairetsu_X[r] - heikin_x) * (Hairetsu_Y[r] - heikin_y)",
+                      "    r = r + 1",
+                      "covariance = sum / n",
+                      "表示する(covariance)"
+                    ]
+                  },
+                  "items": [
+                    {
+                      "id": "p1",
+                      "label": "データの個数を取得する",
+                      "targets": [
+                        {
+                          "line": 7
+                        }
+                      ],
+                      "explanation": "要素数をnに代入する。"
+                    },
+                    {
+                      "id": "p2",
+                      "label": "XとYのそれぞれの平均値を求める",
+                      "targets": [
+                        {
+                          "line": 8
+                        },
+                        {
+                          "line": 9
+                        },
+                        {
+                          "line": 10
+                        },
+                        {
+                          "line": 11
+                        },
+                        {
+                          "line": 12
+                        }
+                      ],
+                      "explanation": "各データをnで割った結果を累積加算する。"
+                    },
+                    {
+                      "id": "p3",
+                      "label": "各データから平均値を引き、その値を掛け合わせる",
+                      "targets": [
+                        {
+                          "line": 15,
+                          "text": "(Hairetsu_X[r] - heikin_x) * (Hairetsu_Y[r] - heikin_y)"
+                        }
+                      ],
+                      "explanation": "平均との差の積を求める。"
+                    },
+                    {
+                      "id": "p4",
+                      "label": "求めた値をすべて足し合わせる",
+                      "targets": [
+                        {
+                          "line": 13
+                        },
+                        {
+                          "line": 14
+                        },
+                        {
+                          "line": 15
+                        },
+                        {
+                          "line": 16
+                        }
+                      ],
+                      "explanation": "sumに平均との差の積を累積加算する。"
+                    },
+                    {
+                      "id": "p5",
+                      "label": "合計値をデータの個数で割る",
+                      "targets": [
+                        {
+                          "line": 17
+                        }
+                      ],
+                      "explanation": "分母nで割る。"
+                    },
+                    {
+                      "id": "p6",
+                      "label": "共分散を表示する",
+                      "targets": [
+                        {
+                          "line": 18
+                        }
+                      ],
+                      "explanation": "covarianceを表示する。"
+                    }
+                  ]
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "問題文の処理",
+                    "対応コード"
+                  ],
+                  "rows": [
+                    [
+                      "データの個数を取得する",
+                      "07行目"
+                    ],
+                    [
+                      "XとYのそれぞれの平均値を求める",
+                      "08～12行目"
+                    ],
+                    [
+                      "各データから平均値を引き、その値を掛け合わせる",
+                      "15行目の積の部分"
+                    ],
+                    [
+                      "求めた値をすべて足し合わせる",
+                      "13～16行目"
+                    ],
+                    [
+                      "合計値をデータの個数で割る",
+                      "17行目"
+                    ],
+                    [
+                      "共分散を表示する",
+                      "18行目"
+                    ]
+                  ],
+                  "caption": "処理と対応コード"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則③：図やトレース表を書こう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "通常の平均値の求め方と、今回のプログラムで使用している平均値の求め方を比較しよう。各データをデータの個数で割った値を足し合わせても、同じ平均値を求めることができる。この計算を繰り返し処理で表現しているのが09～12行目である。"
+                },
+                {
+                  "type": "text",
+                  "content": "(10 + 20 + 30 + 40 + 50) / 5 = 30\n10 / 5 + 20 / 5 + 30 / 5 + 40 / 5 + 50 / 5 = 2 + 4 + 6 + 8 + 10 = 30"
+                },
+                {
+                  "type": "table",
+                  "style": "trace",
+                  "headers": [
+                    "t",
+                    "X[t] / n",
+                    "heikin_x",
+                    "Y[t] / n",
+                    "heikin_y"
+                  ],
+                  "rows": [
+                    [
+                      "初期値",
+                      "―",
+                      "0",
+                      "―",
+                      "0"
+                    ],
+                    [
+                      "0",
+                      "2",
+                      "2",
+                      "4",
+                      "4"
+                    ],
+                    [
+                      "1",
+                      "4",
+                      "6",
+                      "5",
+                      "9"
+                    ],
+                    [
+                      "2",
+                      "6",
+                      "12",
+                      "7",
+                      "16"
+                    ],
+                    [
+                      "3",
+                      "8",
+                      "20",
+                      "9",
+                      "25"
+                    ],
+                    [
+                      "4",
+                      "10",
+                      "30",
+                      "10",
+                      "35"
+                    ]
+                  ],
+                  "caption": "平均値の計算"
+                },
+                {
+                  "type": "text",
+                  "content": "Xの平均値は30、Yの平均値は35となる。"
+                },
+                {
+                  "type": "text",
+                  "content": "例えば、添字0のデータについて考えてみよう。Xの値10から平均値30を引くと-20、Yの値20から平均値35を引くと-15となる。これらを掛け合わせると300となる。同じ処理を配列のすべての要素について行う。"
+                },
+                {
+                  "type": "text",
+                  "content": "(10 − 30) × (20 − 35) = (−20) × (−15) = 300"
+                },
+                {
+                  "type": "table",
+                  "style": "trace",
+                  "headers": [
+                    "r",
+                    "X[r]",
+                    "Y[r]",
+                    "Xの差",
+                    "Yの差",
+                    "差の積",
+                    "sum"
+                  ],
+                  "rows": [
+                    [
+                      "0",
+                      "10",
+                      "20",
+                      "-20",
+                      "-15",
+                      "300",
+                      "300"
+                    ],
+                    [
+                      "1",
+                      "20",
+                      "25",
+                      "-10",
+                      "-10",
+                      "100",
+                      "400"
+                    ],
+                    [
+                      "2",
+                      "30",
+                      "35",
+                      "0",
+                      "0",
+                      "0",
+                      "400"
+                    ],
+                    [
+                      "3",
+                      "40",
+                      "45",
+                      "10",
+                      "10",
+                      "100",
+                      "500"
+                    ],
+                    [
+                      "4",
+                      "50",
+                      "50",
+                      "20",
+                      "15",
+                      "300",
+                      "800"
+                    ]
+                  ],
+                  "caption": "平均との差の積の合計"
+                },
+                {
+                  "type": "text",
+                  "content": "平均値との差の積をすべて足し合わせた結果は800である。この値をデータの個数5で割ることで共分散が求められる。"
+                },
+                {
+                  "type": "text",
+                  "content": "800 / 5 = 160"
+                },
+                {
+                  "type": "step_trace",
+                  "title": "平均値と共分散を求める処理",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "Hairetsu_X = [10, 20, 30, 40, 50]",
+                      "Hairetsu_Y = [20, 25, 35, 45, 50]",
+                      "# 共分散を求めるために必要な変数",
+                      "sum = 0",
+                      "heikin_x = 0",
+                      "heikin_y = 0",
+                      "n = 要素数(Hairetsu_X)",
+                      "t = 0",
+                      "t < n の間繰り返す:",
+                      "    heikin_x = heikin_x + Hairetsu_X[t] / n",
+                      "    heikin_y = heikin_y + Hairetsu_Y[t] / n",
+                      "    t = t + 1",
+                      "r = 0",
+                      "r < n の間繰り返す:",
+                      "    sum = sum + (Hairetsu_X[r] - heikin_x) * (Hairetsu_Y[r] - heikin_y)",
+                      "    r = r + 1",
+                      "covariance = sum / n",
+                      "表示する(covariance)"
+                    ]
+                  },
+                  "variables": [
+                    {
+                      "id": "heikin_x",
+                      "label": "heikin_x"
+                    },
+                    {
+                      "id": "heikin_y",
+                      "label": "heikin_y"
+                    },
+                    {
+                      "id": "t",
+                      "label": "t"
+                    },
+                    {
+                      "id": "r",
+                      "label": "r"
+                    },
+                    {
+                      "id": "sum",
+                      "label": "sum"
+                    }
+                  ],
+                  "display": {
+                    "variables": true,
+                    "arrows": false,
+                    "trace_table": true,
+                    "compact": true,
+                    "trace_initial": false
+                  },
+                  "steps": [
+                    {
+                      "label": "平均値計算前",
+                      "targets": [],
+                      "values": {
+                        "heikin_x": 0,
+                        "heikin_y": 0,
+                        "t": 0,
+                        "r": null,
+                        "sum": 0
+                      },
+                      "explanation": "初期化後の状態。"
+                    },
+                    {
+                      "label": "平均値の計算：t = 0",
+                      "targets": [
+                        {
+                          "line": 9
+                        },
+                        {
+                          "line": 10
+                        },
+                        {
+                          "line": 11
+                        },
+                        {
+                          "line": 12
+                        }
+                      ],
+                      "values": {
+                        "heikin_x": 2.0,
+                        "heikin_y": 4.0,
+                        "t": 1,
+                        "r": null,
+                        "sum": 0
+                      },
+                      "explanation": "X[0] / 5とY[0] / 5をそれぞれ加算する。"
+                    },
+                    {
+                      "label": "平均値の計算：t = 1",
+                      "targets": [
+                        {
+                          "line": 9
+                        },
+                        {
+                          "line": 10
+                        },
+                        {
+                          "line": 11
+                        },
+                        {
+                          "line": 12
+                        }
+                      ],
+                      "values": {
+                        "heikin_x": 6.0,
+                        "heikin_y": 9.0,
+                        "t": 2,
+                        "r": null,
+                        "sum": 0
+                      },
+                      "explanation": "X[1] / 5とY[1] / 5をそれぞれ加算する。"
+                    },
+                    {
+                      "label": "平均値の計算：t = 2",
+                      "targets": [
+                        {
+                          "line": 9
+                        },
+                        {
+                          "line": 10
+                        },
+                        {
+                          "line": 11
+                        },
+                        {
+                          "line": 12
+                        }
+                      ],
+                      "values": {
+                        "heikin_x": 12.0,
+                        "heikin_y": 16.0,
+                        "t": 3,
+                        "r": null,
+                        "sum": 0
+                      },
+                      "explanation": "X[2] / 5とY[2] / 5をそれぞれ加算する。"
+                    },
+                    {
+                      "label": "平均値の計算：t = 3",
+                      "targets": [
+                        {
+                          "line": 9
+                        },
+                        {
+                          "line": 10
+                        },
+                        {
+                          "line": 11
+                        },
+                        {
+                          "line": 12
+                        }
+                      ],
+                      "values": {
+                        "heikin_x": 20.0,
+                        "heikin_y": 25.0,
+                        "t": 4,
+                        "r": null,
+                        "sum": 0
+                      },
+                      "explanation": "X[3] / 5とY[3] / 5をそれぞれ加算する。"
+                    },
+                    {
+                      "label": "平均値の計算：t = 4",
+                      "targets": [
+                        {
+                          "line": 9
+                        },
+                        {
+                          "line": 10
+                        },
+                        {
+                          "line": 11
+                        },
+                        {
+                          "line": 12
+                        }
+                      ],
+                      "values": {
+                        "heikin_x": 30.0,
+                        "heikin_y": 35.0,
+                        "t": 5,
+                        "r": null,
+                        "sum": 0
+                      },
+                      "explanation": "X[4] / 5とY[4] / 5をそれぞれ加算する。"
+                    },
+                    {
+                      "label": "差の積を合計：r = 0",
+                      "targets": [
+                        {
+                          "line": 13
+                        },
+                        {
+                          "line": 14
+                        },
+                        {
+                          "line": 15
+                        },
+                        {
+                          "line": 16
+                        }
+                      ],
+                      "values": {
+                        "heikin_x": 30.0,
+                        "heikin_y": 35.0,
+                        "t": 5,
+                        "r": 1,
+                        "sum": 300.0
+                      },
+                      "explanation": "平均との差の積を加え、sumは300となる。"
+                    },
+                    {
+                      "label": "差の積を合計：r = 1",
+                      "targets": [
+                        {
+                          "line": 14
+                        },
+                        {
+                          "line": 15
+                        },
+                        {
+                          "line": 16
+                        }
+                      ],
+                      "values": {
+                        "heikin_x": 30.0,
+                        "heikin_y": 35.0,
+                        "t": 5,
+                        "r": 2,
+                        "sum": 400.0
+                      },
+                      "explanation": "平均との差の積を加え、sumは400となる。"
+                    },
+                    {
+                      "label": "差の積を合計：r = 2",
+                      "targets": [
+                        {
+                          "line": 14
+                        },
+                        {
+                          "line": 15
+                        },
+                        {
+                          "line": 16
+                        }
+                      ],
+                      "values": {
+                        "heikin_x": 30.0,
+                        "heikin_y": 35.0,
+                        "t": 5,
+                        "r": 3,
+                        "sum": 400.0
+                      },
+                      "explanation": "平均との差の積を加え、sumは400となる。"
+                    },
+                    {
+                      "label": "差の積を合計：r = 3",
+                      "targets": [
+                        {
+                          "line": 14
+                        },
+                        {
+                          "line": 15
+                        },
+                        {
+                          "line": 16
+                        }
+                      ],
+                      "values": {
+                        "heikin_x": 30.0,
+                        "heikin_y": 35.0,
+                        "t": 5,
+                        "r": 4,
+                        "sum": 500.0
+                      },
+                      "explanation": "平均との差の積を加え、sumは500となる。"
+                    },
+                    {
+                      "label": "差の積を合計：r = 4",
+                      "targets": [
+                        {
+                          "line": 14
+                        },
+                        {
+                          "line": 15
+                        },
+                        {
+                          "line": 16
+                        }
+                      ],
+                      "values": {
+                        "heikin_x": 30.0,
+                        "heikin_y": 35.0,
+                        "t": 5,
+                        "r": 5,
+                        "sum": 800.0
+                      },
+                      "explanation": "平均との差の積を加え、sumは800となる。"
+                    },
+                    {
+                      "label": "共分散を表示",
+                      "targets": [
+                        {
+                          "line": 17
+                        },
+                        {
+                          "line": 18
+                        }
+                      ],
+                      "values": {
+                        "heikin_x": 30.0,
+                        "heikin_y": 35.0,
+                        "t": 5,
+                        "r": 5,
+                        "sum": 800.0
+                      },
+                      "explanation": "800 / 5 = 160を表示する。"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則④：「具体例」を「一般的な処理」に置き換える",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "今回のプログラムでは、XとYのデータがそれぞれ5個であった。しかし、繰り返し条件や平均値を求める計算に直接5を使用しているわけではない。n = 要素数(Hairetsu_X)としているため、二つの配列の要素数が等しく、1個以上であれば、データの個数が変化しても同じ処理を利用できる。"
+                },
+                {
+                  "type": "code",
+                  "language": "pseudocode",
+                  "start_line": 1,
+                  "line_numbers": true,
+                  "indent_style": "scope",
+                  "indent_size": 4,
+                  "lines": [
+                    "total = 0",
+                    "i を 0 から n - 1 まで 1 ずつ増やしながら繰り返す:",
+                    "    total = total + 【各データを利用した計算】",
+                    "result = total / n"
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "各データについて計算を行い、その結果を累積加算してから要素数で割るという処理は、平均値や分散などを求める場合にも利用できる。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION4｜この問題から学べること",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "数式をプログラムに置き換える"
+            },
+            {
+              "type": "text",
+              "content": "数式をそのまま一つのコードに置き換える必要はない。数式のそれぞれの部分が何を意味しているのかを考え、基本的な処理に分解することが大切である。"
+            },
+            {
+              "type": "table",
+              "style": "standard",
+              "headers": [
+                "数式の要素",
+                "コードでの表現"
+              ],
+              "rows": [
+                [
+                  "平均値",
+                  "変数に記録する"
+                ],
+                [
+                  "Σ（総和）",
+                  "繰り返しと累積加算"
+                ],
+                [
+                  "各データ",
+                  "配列と添字"
+                ],
+                [
+                  "分母のn",
+                  "配列の要素数"
+                ]
+              ],
+              "caption": "数式とコードの対応"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

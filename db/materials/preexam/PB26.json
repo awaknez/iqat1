@@ -1,0 +1,886 @@
+{
+  "version": 1,
+  "material_series": "preexam_2027_basic",
+  "material_code": "PB26",
+  "material_title": "分銅の組合せ",
+  "material_difficulty": 4,
+  "question": {
+    "text": "分銅の組合せ",
+    "hint": "変数kosuには何を累積しているのか、変数restには何を保持しているのかを区別して考えよう。問2では、処理の結果が後続のコードで使用されているかに注目しよう。",
+    "content_blocks": {
+      "version": 1,
+      "blocks": [
+        {
+          "type": "text",
+          "content": "ハルトさんは、ある物体の重さを測るために必要となる分銅の個数を求めるプログラムを作成することにした。\n使用できる分銅は、100g、50g、25g、10g、5g、1gの6種類である。\nなお、それぞれの分銅は必要な個数だけ使用できるものとし、分銅は物体とは反対側にのみ置くものとする。"
+        },
+        {
+          "type": "text",
+          "content": "例えば、300gの物体を測る場合、100gの分銅を3個使用すればよい。\nまた、19gの物体を測る場合は、10gの分銅を1個、5gの分銅を1個、1gの分銅を4個使用することで、合計6個の分銅で測ることができる。\nハルトさんは、できるだけ少ない個数の分銅で物体の重さを測る方法について、先生と話をしている。"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさん：まずは、最も重い100gの分銅を何個使用できるかを調べればよさそうですね。"
+        },
+        {
+          "type": "text",
+          "content": "先生：そうですね。例えば、338gの物体を測る場合、100gの分銅は何個使用できますか。"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさん：338を100で割った商は3なので、3個使用できます。残りは38gですね。"
+        },
+        {
+          "type": "text",
+          "content": "先生：では、残りの38gについて、次に重い50gの分銅を何個使用できるかを調べてみましょう。"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさん：38を50で割った商は0なので、50gの分銅は使用しません。残りの重さも38gのままです。"
+        },
+        {
+          "type": "text",
+          "content": "先生：そのように、残りの重さを更新しながら、順番に調べていけばよいですね。"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさんは、この方法を次の手順で実装することにした。\n①物体の重さを入力する。\n②分銅の重い順に、使用する分銅の個数を求める。\n③求めた個数を、それまでに使用した分銅の個数に加える。\n④まだ測ることができていない残りの重さを求める。\n⑤すべての種類の分銅について調べた後、使用する分銅の総数を表示する。"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさんは、まず繰り返し構文を使用せずにプログラムを作成した。\n変数kosuは使用する分銅の総数、変数restは残りの重さを表す。"
+        },
+        {
+          "type": "text",
+          "content": "ソースコード1"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "# 使用する分銅の総数の初期化",
+            "kosu = 0",
+            "# 物体の重さを入力する",
+            "weight = 【外部からの入力】",
+            "# 100gの分銅について調べる",
+            "kosu = weight ÷ 100",
+            "rest = weight % 100",
+            "kosu = {{blank:A}} + (rest ÷ 50)",
+            "rest = rest % 50",
+            "kosu = {{blank:A}} + (rest ÷ 25)",
+            "rest = {{blank:B}} % 25",
+            "kosu = {{blank:A}} + (rest ÷ 10)",
+            "rest = {{blank:B}} % 10",
+            "kosu = {{blank:A}} + (rest ÷ 5)",
+            "rest = {{blank:B}} % 5",
+            "kosu = {{blank:A}} + (rest ÷ 1)",
+            "rest = rest % 1",
+            "表示する(\"必要な分銅の数は\", kosu, \"個です\")"
+          ],
+          "blanks": [
+            {
+              "id": "A",
+              "label": "ア",
+              "size": "medium"
+            },
+            {
+              "id": "B",
+              "label": "イ",
+              "size": "medium"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "入力する物体の重さは正の整数とする。また、÷は整数除算の商、%は余りを求める演算子とする。"
+        },
+        {
+          "type": "text",
+          "content": "空欄ア、イに入れるものとして最も適当なものを、次の解答群からそれぞれ選べ。"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさんは、ソースコード1を見直し、削除しても実行結果に影響しない処理があることに気付いた。"
+        },
+        {
+          "type": "text",
+          "content": "次の⓪～③のうち、削除しても最終的に表示される分銅の総数が変化しないものを一つ選べ。"
+        },
+        {
+          "type": "text",
+          "content": "削除できる処理：{{blank:C}}",
+          "blanks": [
+            {
+              "id": "C",
+              "label": "ウ",
+              "size": "medium"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "response_spec": {
+    "version": 1,
+    "blanks": [
+      {
+        "id": "A",
+        "label": "ア",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "B",
+        "label": "イ",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "C",
+        "label": "ウ",
+        "answer_group_key": "G02"
+      }
+    ]
+  },
+  "choices": [
+    {
+      "answer_group_key": "G01",
+      "option_key": "0",
+      "choice": "kosu",
+      "commentary": "kosuはそれまでに使用した分銅の総数である。空欄アの正解。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "1",
+      "choice": "kosu + weight",
+      "commentary": "分銅の個数に物体の最初の重さを加えており、求めたい値とは異なる。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "2",
+      "choice": "kosu + rest",
+      "commentary": "分銅の個数に残りの重さを加えており、求めたい値とは異なる。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "3",
+      "choice": "weight",
+      "commentary": "weightは最初に入力された物体の重さであり、累積した個数でも残りの重さでもない。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "4",
+      "choice": "weight + rest",
+      "commentary": "最初の重さと残りの重さの合計であり、求めたい値とは異なる。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "5",
+      "choice": "rest",
+      "commentary": "restはまだ測ることができていない重さである。空欄イの正解。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "6",
+      "choice": "kosu + 1",
+      "commentary": "分銅の総数に余分な1を加えている。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "7",
+      "choice": "rest + 1",
+      "commentary": "残りの重さに余分な1を加えている。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "8",
+      "choice": "weight + 1",
+      "commentary": "最初の重さに余分な1を加えている。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "0",
+      "choice": "07行目：rest = weight % 100",
+      "commentary": "誤り。100gの分銅を使用した後の残りの重さを求める処理である。削除すると08行目で使用するrestが初期化されない。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "1",
+      "choice": "13行目：rest = rest % 10",
+      "commentary": "誤り。10gの分銅を使用した後の残りの重さを求める処理である。削除すると5gの分銅の個数を正しく求められない場合がある。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "2",
+      "choice": "17行目：rest = rest % 1",
+      "commentary": "正解。どの整数を1で割っても余りは0となる。さらに、17行目以降では変数restを使用していない。そのため、削除しても最終的に表示される分銅の総数は変化しない。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "3",
+      "choice": "16行目：kosu = kosu + (rest ÷ 1)",
+      "commentary": "誤り。1gの分銅の個数を総数に加える処理である。削除すると1gの分銅が必要な場合に総数が正しく求められない。"
+    }
+  ],
+  "answer": {
+    "correct_responses": {
+      "A": "0",
+      "B": "5",
+      "C": "2"
+    },
+    "content_blocks": {
+      "version": 1,
+      "explanation_layout": "four_principles",
+      "blocks": [
+        {
+          "type": "section",
+          "title": "SECTION1｜正解・重要ポイント",
+          "collapsible": false,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "問1：ア＝⓪、イ＝⑤／問2：②"
+            },
+            {
+              "type": "text",
+              "content": "整数除算の商を使用して分銅の個数を求め、剰余を使用して残りの重さを求める。また、同じような処理が繰り返されている場合には、その共通点に注目することで、繰り返し構文を利用したプログラムへ発展させることができる。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "# 使用する分銅の総数の初期化",
+                "kosu = 0",
+                "# 物体の重さを入力する",
+                "weight = 【外部からの入力】",
+                "# 100gの分銅について調べる",
+                "kosu = weight ÷ 100",
+                "rest = weight % 100",
+                "kosu = kosu + (rest ÷ 50)",
+                "rest = rest % 50",
+                "kosu = kosu + (rest ÷ 25)",
+                "rest = rest % 25",
+                "kosu = kosu + (rest ÷ 10)",
+                "rest = rest % 10",
+                "kosu = kosu + (rest ÷ 5)",
+                "rest = rest % 5",
+                "kosu = kosu + (rest ÷ 1)",
+                "rest = rest % 1",
+                "表示する(\"必要な分銅の数は\", kosu, \"個です\")"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION2｜4原則に基づく解説",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "section",
+              "title": "原則①：何を解決したいのかをつかむ",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "今回の目的は、物体の重さと同じ重さになるように分銅を組み合わせ、その個数を求めることである。例えば、338gの物体の場合は次のような組合せになる。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "分銅（g）",
+                    "個数"
+                  ],
+                  "rows": [
+                    [
+                      100,
+                      3
+                    ],
+                    [
+                      50,
+                      0
+                    ],
+                    [
+                      25,
+                      1
+                    ],
+                    [
+                      10,
+                      1
+                    ],
+                    [
+                      5,
+                      0
+                    ],
+                    [
+                      1,
+                      3
+                    ]
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "合計重量338g、総数8個。"
+                },
+                {
+                  "type": "text",
+                  "content": "最初の重さ338gだけでなく、分銅を使用するたびに変化する残りの重さにも注目することが重要である。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則②：「やろうとしていること」をコードから見つけよう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "code_link",
+                  "title": "問題文の処理とコードの対応",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "# 使用する分銅の総数の初期化",
+                      "kosu = 0",
+                      "# 物体の重さを入力する",
+                      "weight = 【外部からの入力】",
+                      "# 100gの分銅について調べる",
+                      "kosu = weight ÷ 100",
+                      "rest = weight % 100",
+                      "kosu = kosu + (rest ÷ 50)",
+                      "rest = rest % 50",
+                      "kosu = kosu + (rest ÷ 25)",
+                      "rest = rest % 25",
+                      "kosu = kosu + (rest ÷ 10)",
+                      "rest = rest % 10",
+                      "kosu = kosu + (rest ÷ 5)",
+                      "rest = rest % 5",
+                      "kosu = kosu + (rest ÷ 1)",
+                      "rest = rest % 1",
+                      "表示する(\"必要な分銅の数は\", kosu, \"個です\")"
+                    ]
+                  },
+                  "items": [
+                    {
+                      "id": "p1",
+                      "label": "使用する分銅の総数を初期化する",
+                      "targets": [
+                        {
+                          "line": 2
+                        }
+                      ],
+                      "explanation": "kosuの初期値を0とする。"
+                    },
+                    {
+                      "id": "p2",
+                      "label": "物体の重さを入力する",
+                      "targets": [
+                        {
+                          "line": 4
+                        }
+                      ],
+                      "explanation": "weightに入力値を代入する。"
+                    },
+                    {
+                      "id": "p3",
+                      "label": "使用する分銅の個数を求める",
+                      "targets": [
+                        {
+                          "line": 6
+                        },
+                        {
+                          "line": 8
+                        },
+                        {
+                          "line": 10
+                        },
+                        {
+                          "line": 12
+                        },
+                        {
+                          "line": 14
+                        },
+                        {
+                          "line": 16
+                        }
+                      ],
+                      "explanation": "整数除算の部分を確認する。"
+                    },
+                    {
+                      "id": "p4",
+                      "label": "それまでの分銅の総数に加える",
+                      "targets": [
+                        {
+                          "line": 8
+                        },
+                        {
+                          "line": 10
+                        },
+                        {
+                          "line": 12
+                        },
+                        {
+                          "line": 14
+                        },
+                        {
+                          "line": 16
+                        }
+                      ],
+                      "explanation": "kosuに新たに使用する個数を加え、再代入する。"
+                    },
+                    {
+                      "id": "p5",
+                      "label": "残りの重さを求める",
+                      "targets": [
+                        {
+                          "line": 7
+                        },
+                        {
+                          "line": 9
+                        },
+                        {
+                          "line": 11
+                        },
+                        {
+                          "line": 13
+                        },
+                        {
+                          "line": 15
+                        },
+                        {
+                          "line": 17
+                        }
+                      ],
+                      "explanation": "剰余を求める処理が共通している。"
+                    },
+                    {
+                      "id": "p6",
+                      "label": "分銅の総数を表示する",
+                      "targets": [
+                        {
+                          "line": 18
+                        }
+                      ],
+                      "explanation": "最後にkosuを表示する。"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "今回、注目したいのは、同じ目的の処理がコード内の複数の場所に存在していることである。分銅の個数を求める処理は、割る数は異なっているものの、いずれも整数除算を行っている。"
+                },
+                {
+                  "type": "code",
+                  "language": "pseudocode",
+                  "start_line": 1,
+                  "line_numbers": false,
+                  "indent_style": "scope",
+                  "indent_size": 4,
+                  "lines": [
+                    "weight ÷ 100",
+                    "rest ÷ 50",
+                    "rest ÷ 25",
+                    "rest ÷ 10",
+                    "rest ÷ 5",
+                    "rest ÷ 1"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則③：図やトレース表を書こう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "商と余りの役割を理解する。338gの物体について、100gの分銅を何個使用できるかを考える。"
+                },
+                {
+                  "type": "text",
+                  "content": "分銅の個数と残りの重さの変化を確認する。338gを例に、重い分銅から順に処理していく様子を確認する。"
+                },
+                {
+                  "type": "text",
+                  "content": "トレース表にまとめる。物体の重さを338gとした場合、各変数の値は次のように変化する。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "分銅",
+                    "処理前の重さ",
+                    "商",
+                    "kosu",
+                    "rest"
+                  ],
+                  "rows": [
+                    [
+                      "100",
+                      "338",
+                      "3",
+                      "3",
+                      "38"
+                    ],
+                    [
+                      "50",
+                      "38",
+                      "0",
+                      "3",
+                      "38"
+                    ],
+                    [
+                      "25",
+                      "38",
+                      "1",
+                      "4",
+                      "13"
+                    ],
+                    [
+                      "10",
+                      "13",
+                      "1",
+                      "5",
+                      "3"
+                    ],
+                    [
+                      "5",
+                      "3",
+                      "0",
+                      "5",
+                      "3"
+                    ],
+                    [
+                      "1",
+                      "3",
+                      "3",
+                      "8",
+                      "0"
+                    ]
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "変数kosuは、それまでに使用した分銅の個数を保持している。一方、変数restは、次の分銅について調べるために必要となる重さを保持している。この二つの変数の役割を区別して考えることが重要である。"
+                },
+                {
+                  "type": "step_trace",
+                  "title": "338gの分銅の個数を求める",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "# 使用する分銅の総数の初期化",
+                      "kosu = 0",
+                      "# 物体の重さを入力する",
+                      "weight = 【外部からの入力】",
+                      "# 100gの分銅について調べる",
+                      "kosu = weight ÷ 100",
+                      "rest = weight % 100",
+                      "kosu = kosu + (rest ÷ 50)",
+                      "rest = rest % 50",
+                      "kosu = kosu + (rest ÷ 25)",
+                      "rest = rest % 25",
+                      "kosu = kosu + (rest ÷ 10)",
+                      "rest = rest % 10",
+                      "kosu = kosu + (rest ÷ 5)",
+                      "rest = rest % 5",
+                      "kosu = kosu + (rest ÷ 1)",
+                      "rest = rest % 1",
+                      "表示する(\"必要な分銅の数は\", kosu, \"個です\")"
+                    ]
+                  },
+                  "variables": [
+                    {
+                      "id": "kosu",
+                      "label": "kosu"
+                    },
+                    {
+                      "id": "rest",
+                      "label": "rest"
+                    }
+                  ],
+                  "display": {
+                    "variables": true,
+                    "arrows": false,
+                    "trace_table": true,
+                    "compact": true,
+                    "trace_initial": false
+                  },
+                  "steps": [
+                    {
+                      "label": "初期状態",
+                      "targets": [],
+                      "values": {
+                        "kosu": 0,
+                        "rest": null
+                      },
+                      "explanation": "338gを入力する。"
+                    },
+                    {
+                      "label": "100gの分銅",
+                      "targets": [
+                        {
+                          "line": 6
+                        },
+                        {
+                          "line": 7
+                        }
+                      ],
+                      "values": {
+                        "kosu": 3,
+                        "rest": 38
+                      },
+                      "explanation": "338 ÷ 100の商は3。総数は3個、残りは38g。"
+                    },
+                    {
+                      "label": "50gの分銅",
+                      "targets": [
+                        {
+                          "line": 8
+                        },
+                        {
+                          "line": 9
+                        }
+                      ],
+                      "values": {
+                        "kosu": 3,
+                        "rest": 38
+                      },
+                      "explanation": "38 ÷ 50の商は0。総数は3個、残りは38g。"
+                    },
+                    {
+                      "label": "25gの分銅",
+                      "targets": [
+                        {
+                          "line": 10
+                        },
+                        {
+                          "line": 11
+                        }
+                      ],
+                      "values": {
+                        "kosu": 4,
+                        "rest": 13
+                      },
+                      "explanation": "38 ÷ 25の商は1。総数は4個、残りは13g。"
+                    },
+                    {
+                      "label": "10gの分銅",
+                      "targets": [
+                        {
+                          "line": 12
+                        },
+                        {
+                          "line": 13
+                        }
+                      ],
+                      "values": {
+                        "kosu": 5,
+                        "rest": 3
+                      },
+                      "explanation": "13 ÷ 10の商は1。総数は5個、残りは3g。"
+                    },
+                    {
+                      "label": "5gの分銅",
+                      "targets": [
+                        {
+                          "line": 14
+                        },
+                        {
+                          "line": 15
+                        }
+                      ],
+                      "values": {
+                        "kosu": 5,
+                        "rest": 3
+                      },
+                      "explanation": "3 ÷ 5の商は0。総数は5個、残りは3g。"
+                    },
+                    {
+                      "label": "1gの分銅",
+                      "targets": [
+                        {
+                          "line": 16
+                        },
+                        {
+                          "line": 17
+                        }
+                      ],
+                      "values": {
+                        "kosu": 8,
+                        "rest": 0
+                      },
+                      "explanation": "3 ÷ 1の商は3。総数は8個、残りは0g。"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則④：「具体例」を「一般的な処理」に置き換える",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "共通する処理を見つける。50g、25g、10gの分銅について調べる処理を比較してみよう。"
+                },
+                {
+                  "type": "code",
+                  "language": "pseudocode",
+                  "start_line": 1,
+                  "line_numbers": false,
+                  "indent_style": "scope",
+                  "indent_size": 4,
+                  "lines": [
+                    "kosu = kosu + (rest ÷ 50)",
+                    "rest = rest % 50"
+                  ]
+                },
+                {
+                  "type": "code",
+                  "language": "pseudocode",
+                  "start_line": 1,
+                  "line_numbers": false,
+                  "indent_style": "scope",
+                  "indent_size": 4,
+                  "lines": [
+                    "kosu = kosu + (rest ÷ 25)",
+                    "rest = rest % 25"
+                  ]
+                },
+                {
+                  "type": "code",
+                  "language": "pseudocode",
+                  "start_line": 1,
+                  "line_numbers": false,
+                  "indent_style": "scope",
+                  "indent_size": 4,
+                  "lines": [
+                    "kosu = kosu + (rest ÷ 10)",
+                    "rest = rest % 10"
+                  ]
+                },
+                {
+                  "type": "code",
+                  "language": "pseudocode",
+                  "start_line": 1,
+                  "line_numbers": false,
+                  "indent_style": "scope",
+                  "indent_size": 4,
+                  "lines": [
+                    "kosu = kosu + (rest ÷ w)",
+                    "rest = rest % w"
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "分銅の重さだけが異なっていることが分かる。そこで、分銅の重さを変数wに置き換えることで、共通する処理として表現することができる。"
+                },
+                {
+                  "type": "text",
+                  "content": "配列を利用する。分銅の重さを配列Weightsに格納する。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "0",
+                    "1",
+                    "2",
+                    "3",
+                    "4",
+                    "5"
+                  ],
+                  "rows": [
+                    [
+                      100,
+                      50,
+                      25,
+                      10,
+                      5,
+                      1
+                    ]
+                  ],
+                  "caption": "Weights"
+                },
+                {
+                  "type": "text",
+                  "content": "インデックスループに置き換える。"
+                },
+                {
+                  "type": "code",
+                  "language": "pseudocode",
+                  "start_line": 1,
+                  "line_numbers": true,
+                  "indent_style": "scope",
+                  "indent_size": 4,
+                  "lines": [
+                    "Weights = [100, 50, 25, 10, 5, 1]",
+                    "kosu = 0",
+                    "rest = 【外部からの入力】",
+                    "i を 0 から 要素数(Weights) - 1 まで 1 ずつ増やしながら繰り返す:",
+                    "    w = Weights[i]",
+                    "    kosu = kosu + (rest ÷ w)",
+                    "    rest = rest % w",
+                    "表示する(\"必要な分銅の数は\", kosu, \"個です\")"
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "最初のプログラムでは、分銅の種類ごとに処理を記述していた。しかし、配列と繰り返しを組み合わせることで、共通する処理を一つにまとめることができた。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION4｜この問題から学べること",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "今回のように、その時点で最も都合のよい選択を繰り返して解を求める方法を、貪欲法（グリーディ法）という。ただし、貪欲法によって必ず最適な結果が得られるとは限らない。"
+            },
+            {
+              "type": "text",
+              "content": "使用できる分銅が4g、3g、1gの3種類であり、6gの物体を測る場合を考えてみよう。"
+            },
+            {
+              "type": "text",
+              "content": "重い順に選ぶ場合：4g＋1g＋1g＝6g、合計3個。\n最少の組合せ：3g＋3g＝6g、合計2個。"
+            },
+            {
+              "type": "text",
+              "content": "この場合、重い分銅から選ぶ方法では、最少の個数を求めることができない。今回の問題で用いた分銅の種類では重い順に選ぶ方法で最少の個数を求められるが、分銅の種類を変更する場合は、同じ方法が適切であるかを確認する必要がある。アルゴリズムを利用するときは、処理の方法だけでなく、その方法が適用できる条件にも注目しよう。"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

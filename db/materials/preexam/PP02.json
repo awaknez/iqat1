@@ -1,0 +1,1824 @@
+{
+  "version": 1,
+  "material_series": "preexam_2027_practice",
+  "material_code": "PP02",
+  "material_title": "配送トラックの積載計画",
+  "material_difficulty": 4,
+  "question": {
+    "text": "配送トラックの積載計画",
+    "hint": "積載できる条件と最大にしたい値を区別しよう。繰り返しの回数を考える際には、0も一つの値として数えよう。",
+    "content_blocks": {
+      "version": 1,
+      "blocks": [
+        {
+          "type": "text",
+          "content": "ある配送会社では、配送トラックを利用して複数の荷物を配送している。配送する荷物の種類によって、重さや必要となる積載スペース、配送によって得られる収入が異なる。\n情報Ⅰの授業でプログラミングを学んだユウタさんは、トラックの積載条件を満たしながら、配送によって得られる収入を最大にする荷物の組合せを求めるプログラムを作成することにした。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": "問1｜トラックの積載条件を考える"
+        },
+        {
+          "type": "text",
+          "content": "配送会社では、A、B、Cの3種類の荷物を取り扱っている。表1は、それぞれの荷物1個当たりの重さ、必要となる積載スペース、配送収入をまとめたものである。"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "headers": [
+            "荷物",
+            "重さ（kg）",
+            "必要スペース（区画）",
+            "配送収入（円）"
+          ],
+          "rows": [
+            [
+              "A",
+              "40",
+              "2",
+              "1200"
+            ],
+            [
+              "B",
+              "20",
+              "3",
+              "1000"
+            ],
+            [
+              "C",
+              "30",
+              "1",
+              "800"
+            ]
+          ],
+          "caption": "表1"
+        },
+        {
+          "type": "text",
+          "content": "今回使用するトラックには、最大200kgの荷物を積載することができる。また、荷物を積載するためのスペースは12区画分である。\nなお、荷物の配置や形状は考慮せず、必要となる区画数の合計によって積載できるかどうかを判断するものとする。"
+        },
+        {
+          "type": "text",
+          "content": "ユウタ：配送収入を増やすためには、できるだけ多くの荷物を積載すればよいのでしょうか。\n先生：荷物によって配送収入が異なるので、荷物の個数が多ければ収入も多くなるとは限りません。また、重さと積載スペースの両方を考慮する必要があります。\nユウタ：重さの条件を満たしていても、スペースが足りなければ積載できないということですね。\n先生：そのとおりです。まずは、いくつかの組合せについて考えてみましょう。"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "headers": [
+            "積載計画",
+            "Aの個数",
+            "Bの個数",
+            "Cの個数"
+          ],
+          "rows": [
+            [
+              "計画1",
+              "3",
+              "2",
+              "0"
+            ],
+            [
+              "計画2",
+              "4",
+              "0",
+              "2"
+            ],
+            [
+              "計画3",
+              "1",
+              "4",
+              "0"
+            ],
+            [
+              "計画4",
+              "2",
+              "1",
+              "3"
+            ]
+          ],
+          "caption": "表2"
+        },
+        {
+          "type": "text",
+          "content": "計画4における荷物の重さの合計は{{blank:A}}kg、必要となる積載スペースの合計は{{blank:B}}区画である。\nまた、表2の4種類の積載計画のうち、重さと積載スペースの両方の条件を満たし、最も配送収入が多くなるものは{{blank:C}}である。",
+          "blanks": [
+            {
+              "id": "A",
+              "label": "ア",
+              "size": "medium"
+            },
+            {
+              "id": "B",
+              "label": "イ",
+              "size": "medium"
+            },
+            {
+              "id": "C",
+              "label": "ウ",
+              "size": "medium"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": "問2｜積載できるかどうかを判定する"
+        },
+        {
+          "type": "text",
+          "content": "ユウタさんは、荷物の個数を入力すると、積載できるかどうかを判定し、積載できる場合には配送収入を表示するプログラムを作成することにした。"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "headers": [
+            "変数",
+            "格納する値"
+          ],
+          "rows": [
+            [
+              "a",
+              "荷物Aの個数"
+            ],
+            [
+              "b",
+              "荷物Bの個数"
+            ],
+            [
+              "c",
+              "荷物Cの個数"
+            ],
+            [
+              "weight",
+              "荷物の重さの合計"
+            ],
+            [
+              "space",
+              "必要となる区画数の合計"
+            ],
+            [
+              "income",
+              "配送収入の合計"
+            ]
+          ],
+          "caption": "表3"
+        },
+        {
+          "type": "text",
+          "content": "入力される荷物の個数はすべて0以上の整数とする。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "a = 【外部からの入力】",
+            "b = 【外部からの入力】",
+            "c = 【外部からの入力】",
+            "weight = 40 * a + 20 * b + 30 * c",
+            "space = {{blank:D}}",
+            "もし weight <= 200 {{blank:E}} space <= 12 ならば:",
+            "    income = {{blank:F}}",
+            "    表示する(\"配送収入は\", income, \"円\")",
+            "そうでなければ:",
+            "    表示する(\"積載できません\")"
+          ],
+          "blanks": [
+            {
+              "id": "D",
+              "label": "エ",
+              "size": "medium"
+            },
+            {
+              "id": "E",
+              "label": "オ",
+              "size": "medium"
+            },
+            {
+              "id": "F",
+              "label": "カ",
+              "size": "medium"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": "問3｜配送収入が最大となる組合せを求める"
+        },
+        {
+          "type": "text",
+          "content": "ユウタさんは、図2のプログラムを利用することで、ある組合せについて積載できるかどうかを判定できるようになった。\nしかし、配送収入が最大となる組合せを見つけるためには、荷物の個数を何度も変更しながら調べる必要がある。"
+        },
+        {
+          "type": "text",
+          "content": "ユウタ：荷物の個数を一つずつ入力して調べるのは大変ですね。すべての組合せを自動的に調べることはできないでしょうか。\n先生：繰り返し処理を組み合わせることで実現できます。ただし、繰り返しの範囲を決める必要がありますね。\nユウタ：例えば荷物Aだけを積載する場合には、重さと積載スペースの両方の条件を考えれば、積載できる最大の個数が分かりますね。"
+        },
+        {
+          "type": "text",
+          "content": "荷物Aだけを積載する場合、重さの条件からは最大5個、積載スペースの条件からは最大6個まで積載できる。\nしたがって、荷物Aの個数については0個から5個まで調べればよい。\n同様に、荷物Bの個数については0個から{{blank:G}}個まで、荷物Cの個数については0個から{{blank:H}}個まで調べればよい。なお、積載可能な組合せを漏れなく調べられる範囲のうち、最も狭い範囲を求めるものとする。",
+          "blanks": [
+            {
+              "id": "G",
+              "label": "キ",
+              "size": "medium"
+            },
+            {
+              "id": "H",
+              "label": "ク",
+              "size": "medium"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "変数max_incomeには、これまでに調べた積載可能な組合せの中で、最も大きな配送収入を格納する。\nまた、配列Bestには、そのときの荷物A、B、Cの個数を順番に格納する。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "max_income = 0",
+            "Best = [0, 0, 0]",
+            "a を 0 から 5 まで 1 ずつ増やしながら繰り返す:",
+            "    b を 0 から {{blank:G}} まで 1 ずつ増やしながら繰り返す:",
+            "        c を 0 から {{blank:H}} まで 1 ずつ増やしながら繰り返す:",
+            "            weight = 40 * a + 20 * b + 30 * c",
+            "            space = 2 * a + 3 * b + c",
+            "            もし weight <= 200 and space <= 12 ならば:",
+            "                income = 1200 * a + 1000 * b + 800 * c",
+            "                もし {{blank:I}} ならば:",
+            "                    max_income = income",
+            "                    Best = {{blank:J}}",
+            "表示する(\"最大の配送収入は\", max_income, \"円\")",
+            "表示する(\"荷物の個数は\", Best)"
+          ],
+          "blanks": [
+            {
+              "id": "G",
+              "label": "キ",
+              "size": "medium"
+            },
+            {
+              "id": "H",
+              "label": "ク",
+              "size": "medium"
+            },
+            {
+              "id": "I",
+              "label": "ケ",
+              "size": "medium"
+            },
+            {
+              "id": "J",
+              "label": "コ",
+              "size": "medium"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "図4のプログラムにおいて、(06)行目の重さの計算が行われる回数は{{blank:K}}回である。",
+          "blanks": [
+            {
+              "id": "K",
+              "label": "サ",
+              "size": "medium"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": "問4｜在庫数の制約を追加する"
+        },
+        {
+          "type": "text",
+          "content": "これまでのプログラムでは、配送する荷物は十分な個数が用意されているものとして考えていた。\nしかし、実際には、その日に配送できる荷物の個数には限りがある。\nある日の荷物の在庫数は、表4のとおりであった。"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "headers": [
+            "荷物",
+            "在庫数"
+          ],
+          "rows": [
+            [
+              "A",
+              "2"
+            ],
+            [
+              "B",
+              "4"
+            ],
+            [
+              "C",
+              "6"
+            ]
+          ],
+          "caption": "在庫数"
+        },
+        {
+          "type": "text",
+          "content": "ユウタさんは、在庫数を超える組合せについては、重さや積載スペースの条件を満たしていたとしても、比較の対象としないようにプログラムを改良することにした。\n図4のプログラムの(03)～(05)行目を変更する方法もあるが、今回は繰り返しの範囲は変更せず、(08)行目の条件式を変更することにした。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 8,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "            もし weight <= 200 and space <= 12 and {{blank:L}} ならば:"
+          ],
+          "blanks": [
+            {
+              "id": "L",
+              "label": "シ",
+              "size": "medium"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "改良したプログラムを実行したところ、最大の配送収入を得られる組合せは{{blank:M}}となった。",
+          "blanks": [
+            {
+              "id": "M",
+              "label": "ス",
+              "size": "medium"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "response_spec": {
+    "version": 1,
+    "blanks": [
+      {
+        "id": "A",
+        "label": "ア",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "B",
+        "label": "イ",
+        "answer_group_key": "G02"
+      },
+      {
+        "id": "C",
+        "label": "ウ",
+        "answer_group_key": "G03"
+      },
+      {
+        "id": "D",
+        "label": "エ",
+        "answer_group_key": "G04"
+      },
+      {
+        "id": "E",
+        "label": "オ",
+        "answer_group_key": "G05"
+      },
+      {
+        "id": "F",
+        "label": "カ",
+        "answer_group_key": "G06"
+      },
+      {
+        "id": "G",
+        "label": "キ",
+        "answer_group_key": "G07"
+      },
+      {
+        "id": "H",
+        "label": "ク",
+        "answer_group_key": "G07"
+      },
+      {
+        "id": "I",
+        "label": "ケ",
+        "answer_group_key": "G08"
+      },
+      {
+        "id": "J",
+        "label": "コ",
+        "answer_group_key": "G09"
+      },
+      {
+        "id": "K",
+        "label": "サ",
+        "answer_group_key": "G10"
+      },
+      {
+        "id": "L",
+        "label": "シ",
+        "answer_group_key": "G11"
+      },
+      {
+        "id": "M",
+        "label": "ス",
+        "answer_group_key": "G12"
+      }
+    ]
+  },
+  "choices": [
+    {
+      "answer_group_key": "G01",
+      "option_key": "0",
+      "choice": "150",
+      "commentary": "150kgではない。各荷物の重さと個数を掛けて合計する必要がある。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "1",
+      "choice": "170",
+      "commentary": "170kgではない。正しく計算すると190kgとなる。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "2",
+      "choice": "180",
+      "commentary": "180kgではない。正しく計算すると190kgとなる。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "3",
+      "choice": "190",
+      "commentary": "正解。40×2+20×1+30×3=190kgとなる。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "4",
+      "choice": "210",
+      "commentary": "210kgではない。正しく計算すると190kgとなる。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "0",
+      "choice": "6",
+      "commentary": "6は荷物の合計個数であり、必要な区画数ではない。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "1",
+      "choice": "8",
+      "commentary": "8区画ではない。各荷物の必要区画数と個数を掛けて合計する。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "2",
+      "choice": "9",
+      "commentary": "9区画ではない。正しく計算すると10区画となる。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "3",
+      "choice": "10",
+      "commentary": "正解。2×2+3×1+1×3=10区画となる。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "4",
+      "choice": "12",
+      "commentary": "12区画は積載スペースの上限であり、計画4で必要となる区画数ではない。"
+    },
+    {
+      "answer_group_key": "G03",
+      "option_key": "0",
+      "choice": "計画1",
+      "commentary": "積載可能だが、配送収入5600円は計画4より少ない。"
+    },
+    {
+      "answer_group_key": "G03",
+      "option_key": "1",
+      "choice": "計画2",
+      "commentary": "配送収入は6400円だが、重さが220kgとなり重量制限を超えている。"
+    },
+    {
+      "answer_group_key": "G03",
+      "option_key": "2",
+      "choice": "計画3",
+      "commentary": "必要スペースが14区画となり積載スペースの制限を超えている。"
+    },
+    {
+      "answer_group_key": "G03",
+      "option_key": "3",
+      "choice": "計画4",
+      "commentary": "正解。積載可能な計画の中で配送収入5800円が最大となる。"
+    },
+    {
+      "answer_group_key": "G04",
+      "option_key": "0",
+      "choice": "a + b + c",
+      "commentary": "荷物の個数の合計を求めている。"
+    },
+    {
+      "answer_group_key": "G04",
+      "option_key": "1",
+      "choice": "2 * a + 3 * b + c",
+      "commentary": "正解。各荷物の必要区画数と個数を掛けて合計している。"
+    },
+    {
+      "answer_group_key": "G04",
+      "option_key": "2",
+      "choice": "2 * a + b + 3 * c",
+      "commentary": "BとCの必要区画数が入れ替わっている。"
+    },
+    {
+      "answer_group_key": "G04",
+      "option_key": "3",
+      "choice": "40 * a + 20 * b + 30 * c",
+      "commentary": "重さの合計を求めている。"
+    },
+    {
+      "answer_group_key": "G05",
+      "option_key": "0",
+      "choice": "and",
+      "commentary": "正解。andは両方の条件を満たす場合に真となる。"
+    },
+    {
+      "answer_group_key": "G05",
+      "option_key": "1",
+      "choice": "or",
+      "commentary": "orでは一方の条件だけを満たす組合せも積載可能と判定される。"
+    },
+    {
+      "answer_group_key": "G06",
+      "option_key": "0",
+      "choice": "1200 + 1000 + 800",
+      "commentary": "各荷物の個数が考慮されていない。"
+    },
+    {
+      "answer_group_key": "G06",
+      "option_key": "1",
+      "choice": "1200 * a + 1000 * b + 800 * c",
+      "commentary": "正解。各荷物の配送収入と個数を掛けて合計している。"
+    },
+    {
+      "answer_group_key": "G06",
+      "option_key": "2",
+      "choice": "1200 * a + 800 * b + 1000 * c",
+      "commentary": "BとCの配送収入が入れ替わっている。"
+    },
+    {
+      "answer_group_key": "G06",
+      "option_key": "3",
+      "choice": "1200 * (a + b + c)",
+      "commentary": "すべての荷物を1個1200円として計算している。"
+    },
+    {
+      "answer_group_key": "G07",
+      "option_key": "0",
+      "choice": "3",
+      "commentary": "空欄キ：上限を3個にすると、Bを4個積載できる組合せを調べ損なう。\n空欄ク：上限を3個にすると、積載可能な組合せを調べ損なう。"
+    },
+    {
+      "answer_group_key": "G07",
+      "option_key": "1",
+      "choice": "4",
+      "commentary": "空欄キ：正解。重さによる上限10個とスペースによる上限4個のうち、小さい方の4個を採用する。\n空欄ク：上限を4個にすると、積載可能な組合せを調べ損なう。"
+    },
+    {
+      "answer_group_key": "G07",
+      "option_key": "2",
+      "choice": "5",
+      "commentary": "空欄キ：5個ではスペースが15区画となる。積載できない個数まで調べることになる。\n空欄ク：上限を5個にすると、Cを6個積載する組合せを調べ損なう。"
+    },
+    {
+      "answer_group_key": "G07",
+      "option_key": "3",
+      "choice": "6",
+      "commentary": "空欄キ：6個ではスペースが18区画となる。\n空欄ク：正解。重さによる上限6個とスペースによる上限12個のうち、小さい方の6個を採用する。"
+    },
+    {
+      "answer_group_key": "G07",
+      "option_key": "4",
+      "choice": "10",
+      "commentary": "空欄キ：10個は重量条件だけを考慮した上限である。\n空欄ク：10個では重さが300kgとなり重量制限を超える。"
+    },
+    {
+      "answer_group_key": "G07",
+      "option_key": "5",
+      "choice": "12",
+      "commentary": "空欄キ：12個では重量条件とスペース条件の両方を超える。\n空欄ク：12個はスペース条件だけを考慮した上限である。"
+    },
+    {
+      "answer_group_key": "G08",
+      "option_key": "0",
+      "choice": "income < max_income",
+      "commentary": "小さい値を保存する条件となる。今回の初期値0では正の配送収入による更新が行われない。"
+    },
+    {
+      "answer_group_key": "G08",
+      "option_key": "1",
+      "choice": "income > max_income",
+      "commentary": "正解。今回の配送収入が保存している最大値を上回る場合に更新する。"
+    },
+    {
+      "answer_group_key": "G08",
+      "option_key": "2",
+      "choice": "weight > max_income",
+      "commentary": "重さと配送収入という異なる種類の値を比較している。"
+    },
+    {
+      "answer_group_key": "G08",
+      "option_key": "3",
+      "choice": "space > max_income",
+      "commentary": "区画数と配送収入という異なる種類の値を比較している。"
+    },
+    {
+      "answer_group_key": "G09",
+      "option_key": "0",
+      "choice": "[a, b, c]",
+      "commentary": "正解。現在の荷物A、B、Cの個数を順番に保存する。"
+    },
+    {
+      "answer_group_key": "G09",
+      "option_key": "1",
+      "choice": "[c, b, a]",
+      "commentary": "AとCの個数が逆の位置に保存される。"
+    },
+    {
+      "answer_group_key": "G09",
+      "option_key": "2",
+      "choice": "[weight, space, income]",
+      "commentary": "荷物の個数ではなく、計算結果を保存している。"
+    },
+    {
+      "answer_group_key": "G09",
+      "option_key": "3",
+      "choice": "[Best[0] + a, Best[1] + b, Best[2] + c]",
+      "commentary": "以前の組合せに現在の個数を加えてしまう。"
+    },
+    {
+      "answer_group_key": "G10",
+      "option_key": "0",
+      "choice": "30",
+      "commentary": "30回ではない。三つの変数が取る値の種類をすべて掛ける必要がある。"
+    },
+    {
+      "answer_group_key": "G10",
+      "option_key": "1",
+      "choice": "90",
+      "commentary": "90回ではない。0を含めた各変数の値の種類を確認しよう。"
+    },
+    {
+      "answer_group_key": "G10",
+      "option_key": "2",
+      "choice": "120",
+      "commentary": "120回ではない。正しく計算すると210回となる。"
+    },
+    {
+      "answer_group_key": "G10",
+      "option_key": "3",
+      "choice": "180",
+      "commentary": "180回ではない。正しく計算すると210回となる。"
+    },
+    {
+      "answer_group_key": "G10",
+      "option_key": "4",
+      "choice": "210",
+      "commentary": "正解。6×5×7=210回となる。積載できない組合せについても重さの計算は行われる。"
+    },
+    {
+      "answer_group_key": "G11",
+      "option_key": "0",
+      "choice": "a + b + c <= 12",
+      "commentary": "合計個数の条件であり、種類ごとの在庫数を判定できない。"
+    },
+    {
+      "answer_group_key": "G11",
+      "option_key": "1",
+      "choice": "(a <= 2 or b <= 4 or c <= 6)",
+      "commentary": "いずれか一つの在庫条件を満たせば真となってしまう。"
+    },
+    {
+      "answer_group_key": "G11",
+      "option_key": "2",
+      "choice": "(a <= 2 and b <= 4 and c <= 6)",
+      "commentary": "正解。すべての荷物の個数が、それぞれの在庫数以下であることを判定する。"
+    },
+    {
+      "answer_group_key": "G11",
+      "option_key": "3",
+      "choice": "(a >= 2 and b >= 4 and c >= 6)",
+      "commentary": "不等号の向きが逆になっている。"
+    },
+    {
+      "answer_group_key": "G12",
+      "option_key": "0",
+      "choice": "A：2個、B：2個、C：2個",
+      "commentary": "積載可能だが、配送収入6000円は最大ではない。"
+    },
+    {
+      "answer_group_key": "G12",
+      "option_key": "1",
+      "choice": "A：2個、B：1個、C：3個",
+      "commentary": "積載可能だが、配送収入5800円は最大ではない。"
+    },
+    {
+      "answer_group_key": "G12",
+      "option_key": "2",
+      "choice": "A：1個、B：2個、C：4個",
+      "commentary": "正解。重さ200kg、必要スペース12区画、配送収入6400円となる。在庫制限を含むすべての条件を満たす組合せの中で最大である。"
+    },
+    {
+      "answer_group_key": "G12",
+      "option_key": "3",
+      "choice": "A：2個、B：2個、C：3個",
+      "commentary": "配送収入は6800円だが、重さ210kg、必要スペース13区画となり、両方の積載条件を超える。"
+    },
+    {
+      "answer_group_key": "G12",
+      "option_key": "4",
+      "choice": "A：2個、B：0個、C：4個",
+      "commentary": "積載可能だが、配送収入5600円は最大ではない。"
+    }
+  ],
+  "answer": {
+    "correct_responses": {
+      "A": "3",
+      "B": "3",
+      "C": "3",
+      "D": "1",
+      "E": "0",
+      "F": "1",
+      "G": "1",
+      "H": "3",
+      "I": "1",
+      "J": "0",
+      "K": "4",
+      "L": "2",
+      "M": "2"
+    },
+    "content_blocks": {
+      "version": 1,
+      "explanation_layout": "four_principles",
+      "blocks": [
+        {
+          "type": "section",
+          "title": "SECTION1｜正解・重要ポイント",
+          "collapsible": false,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "正解：ア ③、イ ③、ウ ③、エ ①、オ ⓪、カ ①、キ ①、ク ③、ケ ①、コ ⓪、サ ④、シ ②、ス ②"
+            },
+            {
+              "type": "text",
+              "content": "複数の条件をすべて満たす場合にはandを利用する。\n繰り返し処理を入れ子にすることで、複数の変数の組合せを調べられる。\n最大値を取得する前に、そのデータが比較対象として適切かどうかを判定する。\n最大値を更新する際に、その値を得られた組合せも保存する。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "a = 【外部からの入力】",
+                "b = 【外部からの入力】",
+                "c = 【外部からの入力】",
+                "weight = 40 * a + 20 * b + 30 * c",
+                "space = 2 * a + 3 * b + c",
+                "もし weight <= 200 and space <= 12 ならば:",
+                "    income = 1200 * a + 1000 * b + 800 * c",
+                "    表示する(\"配送収入は\", income, \"円\")",
+                "そうでなければ:",
+                "    表示する(\"積載できません\")"
+              ]
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "max_income = 0",
+                "Best = [0, 0, 0]",
+                "a を 0 から 5 まで 1 ずつ増やしながら繰り返す:",
+                "    b を 0 から 4 まで 1 ずつ増やしながら繰り返す:",
+                "        c を 0 から 6 まで 1 ずつ増やしながら繰り返す:",
+                "            weight = 40 * a + 20 * b + 30 * c",
+                "            space = 2 * a + 3 * b + c",
+                "            もし weight <= 200 and space <= 12 ならば:",
+                "                income = 1200 * a + 1000 * b + 800 * c",
+                "                もし income > max_income ならば:",
+                "                    max_income = income",
+                "                    Best = [a, b, c]",
+                "表示する(\"最大の配送収入は\", max_income, \"円\")",
+                "表示する(\"荷物の個数は\", Best)"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "問3の完成コードの(08)行目を次のコードに置き換える。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 8,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "            もし weight <= 200 and space <= 12 and (a <= 2 and b <= 4 and c <= 6) ならば:"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION2｜4原則に基づく解説",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "section",
+              "title": "原則①：何を解決したいのかをつかむ",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "今回の問題では、単純にトラックに多くの荷物を積載することを目指しているわけではない。\n積載条件を満たす組合せの中から、配送収入が最大となる組合せを見つけることが目的である。\n満たさなければならない条件と、最大にしたい値を区別しよう。\nこのように、一定の条件のもとで最も望ましい結果を求める問題を最適化問題という。"
+                },
+                {
+                  "type": "text",
+                  "content": "すべての組合せ→制約条件による絞り込み→配送収入の計算・比較→最適な組合せの取得"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "項目",
+                    "今回の問題"
+                  ],
+                  "rows": [
+                    [
+                      "制約条件",
+                      "重さ・積載スペース"
+                    ],
+                    [
+                      "最大にしたい値",
+                      "配送収入"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則②：「やろうとしていること」をコードから見つけよう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "まずは具体的な組合せについて考える。計画4では、Aが2個、Bが1個、Cが3個である。\n重さは40×2+20×1+30×3=190kg、必要スペースは2×2+3×1+1×3=10区画、配送収入は1200×2+1000×1+800×3=5800円となる。\n具体的な計算における荷物の個数を変数に置き換えれば、問2のプログラムとなる。"
+                },
+                {
+                  "type": "code",
+                  "language": "pseudocode",
+                  "start_line": 1,
+                  "line_numbers": false,
+                  "indent_style": "scope",
+                  "indent_size": 4,
+                  "lines": [
+                    "weight = 40 * a + 20 * b + 30 * c",
+                    "space = 2 * a + 3 * b + c",
+                    "income = 1200 * a + 1000 * b + 800 * c"
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "今回のトラックには、重さと積載スペースという二つの制約条件がある。両方の条件を満たさなければならないためandを利用する。orを使用すると、どちらか一方の条件を満たすだけで積載可能と判定してしまう。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "重量条件",
+                    "スペース条件",
+                    "積載可能"
+                  ],
+                  "rows": [
+                    [
+                      "真",
+                      "真",
+                      "真"
+                    ],
+                    [
+                      "真",
+                      "偽",
+                      "偽"
+                    ],
+                    [
+                      "偽",
+                      "真",
+                      "偽"
+                    ],
+                    [
+                      "偽",
+                      "偽",
+                      "偽"
+                    ]
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "問題文の処理内容とコードの対応関係を確認する。"
+                },
+                {
+                  "type": "code_link",
+                  "title": "問題文の処理とコードの対応",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "max_income = 0",
+                      "Best = [0, 0, 0]",
+                      "a を 0 から 5 まで 1 ずつ増やしながら繰り返す:",
+                      "    b を 0 から 4 まで 1 ずつ増やしながら繰り返す:",
+                      "        c を 0 から 6 まで 1 ずつ増やしながら繰り返す:",
+                      "            weight = 40 * a + 20 * b + 30 * c",
+                      "            space = 2 * a + 3 * b + c",
+                      "            もし weight <= 200 and space <= 12 ならば:",
+                      "                income = 1200 * a + 1000 * b + 800 * c",
+                      "                もし income > max_income ならば:",
+                      "                    max_income = income",
+                      "                    Best = [a, b, c]",
+                      "表示する(\"最大の配送収入は\", max_income, \"円\")",
+                      "表示する(\"荷物の個数は\", Best)"
+                    ]
+                  },
+                  "items": [
+                    {
+                      "id": "p1",
+                      "label": "最大値と組合せの保存場所を用意する",
+                      "targets": [
+                        {
+                          "line": 1
+                        },
+                        {
+                          "line": 2
+                        }
+                      ],
+                      "explanation": "最大値は0、組合せを格納する配列も0で初期化する。"
+                    },
+                    {
+                      "id": "p2",
+                      "label": "荷物A・B・Cの個数を変化させる",
+                      "targets": [
+                        {
+                          "line": 3
+                        },
+                        {
+                          "line": 4
+                        },
+                        {
+                          "line": 5
+                        }
+                      ],
+                      "explanation": "a、b、cの組合せを入れ子のループで漏れなく調べる。"
+                    },
+                    {
+                      "id": "p3",
+                      "label": "重さと必要スペースを計算する",
+                      "targets": [
+                        {
+                          "line": 6
+                        },
+                        {
+                          "line": 7
+                        }
+                      ],
+                      "explanation": "現在の組合せについて重量・区画数をそれぞれ計算する。"
+                    },
+                    {
+                      "id": "p4",
+                      "label": "両方の積載条件を満たすか判定する",
+                      "targets": [
+                        {
+                          "line": 8
+                        }
+                      ],
+                      "explanation": "重量が200以下かつ区画数が12以下の場合に限り積載できる。"
+                    },
+                    {
+                      "id": "p5",
+                      "label": "配送収入を計算する",
+                      "targets": [
+                        {
+                          "line": 9
+                        }
+                      ],
+                      "explanation": "各荷物の個数に1個当たりの収入を掛けて合計する。"
+                    },
+                    {
+                      "id": "p6",
+                      "label": "これまでの最大値と比較する",
+                      "targets": [
+                        {
+                          "line": 10
+                        }
+                      ],
+                      "explanation": "積載可能な組合せの配送収入が保存済みの最大値を超えるか調べる。"
+                    },
+                    {
+                      "id": "p7",
+                      "label": "最大値と組合せを更新する",
+                      "targets": [
+                        {
+                          "line": 11
+                        },
+                        {
+                          "line": 12
+                        }
+                      ],
+                      "explanation": "より大きな収入が見つかったら最大値と組合せを同時に保存する。"
+                    },
+                    {
+                      "id": "p8",
+                      "label": "最終結果を表示する",
+                      "targets": [
+                        {
+                          "line": 13
+                        },
+                        {
+                          "line": 14
+                        }
+                      ],
+                      "explanation": "全探索が終了したら最大収入と対応する個数を表示する。"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "たとえ配送収入が非常に多くなる組合せであっても、積載できなければ意味がない。そのため、最大値との比較を行う前に積載条件を満たしているかどうかを判定している。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則③：図やトレース表を書こう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "問1の4種類の積載計画を比較する。配送収入だけを比較すると計画2が最も多い。しかし、計画2は最大積載重量を超えている。したがって、積載可能な計画1と計画4を比較し、計画4を選択する。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "計画",
+                    "重さ",
+                    "区画数",
+                    "配送収入",
+                    "積載"
+                  ],
+                  "rows": [
+                    [
+                      "1",
+                      "160",
+                      "12",
+                      "5600",
+                      "○"
+                    ],
+                    [
+                      "2",
+                      "220",
+                      "10",
+                      "6400",
+                      "×"
+                    ],
+                    [
+                      "3",
+                      "120",
+                      "14",
+                      "5200",
+                      "×"
+                    ],
+                    [
+                      "4",
+                      "190",
+                      "10",
+                      "5800",
+                      "○"
+                    ]
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "最も内側の繰り返し処理が終了するまで、その外側の変数は変化しない。a、b、cをそれぞれ0から1まで変化させる簡易モデルで、三重ループの仕組みを確認する。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "処理回数",
+                    "a",
+                    "b",
+                    "c"
+                  ],
+                  "rows": [
+                    [
+                      "1",
+                      "0",
+                      "0",
+                      "0"
+                    ],
+                    [
+                      "2",
+                      "0",
+                      "0",
+                      "1"
+                    ],
+                    [
+                      "3",
+                      "0",
+                      "1",
+                      "0"
+                    ],
+                    [
+                      "4",
+                      "0",
+                      "1",
+                      "1"
+                    ],
+                    [
+                      "5",
+                      "1",
+                      "0",
+                      "0"
+                    ],
+                    [
+                      "6",
+                      "1",
+                      "0",
+                      "1"
+                    ],
+                    [
+                      "7",
+                      "1",
+                      "1",
+                      "0"
+                    ],
+                    [
+                      "8",
+                      "1",
+                      "1",
+                      "1"
+                    ]
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "実際の問題ではaが6種類、bが5種類、cが7種類の値を取る。したがって重さの計算回数は6×5×7=210回となる。0から5までの繰り返しは5回ではなく6回であることに注意しよう。"
+                },
+                {
+                  "type": "text",
+                  "content": "荷物の個数を実際に変更し、重さ、必要スペース、配送収入の関係を確認する。"
+                },
+                {
+                  "type": "text",
+                  "content": "210通りすべてをトレース表に書く必要はない。最大値がどのような条件で更新されるのかを理解するためには、特徴的な処理を抜き出して考える方法もある。"
+                },
+                {
+                  "type": "text",
+                  "content": "在庫制限なし：max_income=6400、Best=[1, 2, 4]\n在庫制限あり：max_income=6400、Best=[1, 2, 4]"
+                },
+                {
+                  "type": "step_trace",
+                  "title": "最大値を更新する場面だけを追跡",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "max_income = 0",
+                      "Best = [0, 0, 0]",
+                      "a を 0 から 5 まで 1 ずつ増やしながら繰り返す:",
+                      "    b を 0 から 4 まで 1 ずつ増やしながら繰り返す:",
+                      "        c を 0 から 6 まで 1 ずつ増やしながら繰り返す:",
+                      "            weight = 40 * a + 20 * b + 30 * c",
+                      "            space = 2 * a + 3 * b + c",
+                      "            もし weight <= 200 and space <= 12 ならば:",
+                      "                income = 1200 * a + 1000 * b + 800 * c",
+                      "                もし income > max_income ならば:",
+                      "                    max_income = income",
+                      "                    Best = [a, b, c]",
+                      "表示する(\"最大の配送収入は\", max_income, \"円\")",
+                      "表示する(\"荷物の個数は\", Best)"
+                    ]
+                  },
+                  "variables": [
+                    {
+                      "id": "a",
+                      "label": "a"
+                    },
+                    {
+                      "id": "b",
+                      "label": "b"
+                    },
+                    {
+                      "id": "c",
+                      "label": "c"
+                    },
+                    {
+                      "id": "max_income",
+                      "label": "max_income"
+                    },
+                    {
+                      "id": "Best",
+                      "label": "Best"
+                    }
+                  ],
+                  "display": {
+                    "variables": true,
+                    "arrows": false,
+                    "trace_table": true,
+                    "compact": true,
+                    "trace_initial": false
+                  },
+                  "steps": [
+                    {
+                      "label": "実行前",
+                      "targets": [],
+                      "values": {
+                        "a": null,
+                        "b": null,
+                        "c": null,
+                        "max_income": null,
+                        "Best": null
+                      },
+                      "explanation": "計算開始前。"
+                    },
+                    {
+                      "label": "初期化",
+                      "targets": [
+                        {
+                          "line": 1
+                        },
+                        {
+                          "line": 2
+                        }
+                      ],
+                      "values": {
+                        "a": null,
+                        "b": null,
+                        "c": null,
+                        "max_income": 0,
+                        "Best": "[0, 0, 0]"
+                      },
+                      "explanation": "最大値と組合せを初期化する。"
+                    },
+                    {
+                      "label": "最大値を更新：[0, 0, 1]",
+                      "targets": [
+                        {
+                          "line": 6
+                        },
+                        {
+                          "line": 7
+                        },
+                        {
+                          "line": 8
+                        },
+                        {
+                          "line": 9
+                        },
+                        {
+                          "line": 10
+                        },
+                        {
+                          "line": 11
+                        },
+                        {
+                          "line": 12
+                        }
+                      ],
+                      "values": {
+                        "a": 0,
+                        "b": 0,
+                        "c": 1,
+                        "max_income": 800,
+                        "Best": "[0, 0, 1]"
+                      },
+                      "explanation": "重さ30kg、1区画。収入800円となる。"
+                    },
+                    {
+                      "label": "最大値を更新：[0, 0, 2]",
+                      "targets": [
+                        {
+                          "line": 6
+                        },
+                        {
+                          "line": 7
+                        },
+                        {
+                          "line": 8
+                        },
+                        {
+                          "line": 9
+                        },
+                        {
+                          "line": 10
+                        },
+                        {
+                          "line": 11
+                        },
+                        {
+                          "line": 12
+                        }
+                      ],
+                      "values": {
+                        "a": 0,
+                        "b": 0,
+                        "c": 2,
+                        "max_income": 1600,
+                        "Best": "[0, 0, 2]"
+                      },
+                      "explanation": "重さ60kg、2区画。収入1600円となる。"
+                    },
+                    {
+                      "label": "最大値を更新：[0, 0, 3]",
+                      "targets": [
+                        {
+                          "line": 6
+                        },
+                        {
+                          "line": 7
+                        },
+                        {
+                          "line": 8
+                        },
+                        {
+                          "line": 9
+                        },
+                        {
+                          "line": 10
+                        },
+                        {
+                          "line": 11
+                        },
+                        {
+                          "line": 12
+                        }
+                      ],
+                      "values": {
+                        "a": 0,
+                        "b": 0,
+                        "c": 3,
+                        "max_income": 2400,
+                        "Best": "[0, 0, 3]"
+                      },
+                      "explanation": "重さ90kg、3区画。収入2400円となる。"
+                    },
+                    {
+                      "label": "最大値を更新：[0, 0, 4]",
+                      "targets": [
+                        {
+                          "line": 6
+                        },
+                        {
+                          "line": 7
+                        },
+                        {
+                          "line": 8
+                        },
+                        {
+                          "line": 9
+                        },
+                        {
+                          "line": 10
+                        },
+                        {
+                          "line": 11
+                        },
+                        {
+                          "line": 12
+                        }
+                      ],
+                      "values": {
+                        "a": 0,
+                        "b": 0,
+                        "c": 4,
+                        "max_income": 3200,
+                        "Best": "[0, 0, 4]"
+                      },
+                      "explanation": "重さ120kg、4区画。収入3200円となる。"
+                    },
+                    {
+                      "label": "最大値を更新：[0, 0, 5]",
+                      "targets": [
+                        {
+                          "line": 6
+                        },
+                        {
+                          "line": 7
+                        },
+                        {
+                          "line": 8
+                        },
+                        {
+                          "line": 9
+                        },
+                        {
+                          "line": 10
+                        },
+                        {
+                          "line": 11
+                        },
+                        {
+                          "line": 12
+                        }
+                      ],
+                      "values": {
+                        "a": 0,
+                        "b": 0,
+                        "c": 5,
+                        "max_income": 4000,
+                        "Best": "[0, 0, 5]"
+                      },
+                      "explanation": "重さ150kg、5区画。収入4000円となる。"
+                    },
+                    {
+                      "label": "最大値を更新：[0, 0, 6]",
+                      "targets": [
+                        {
+                          "line": 6
+                        },
+                        {
+                          "line": 7
+                        },
+                        {
+                          "line": 8
+                        },
+                        {
+                          "line": 9
+                        },
+                        {
+                          "line": 10
+                        },
+                        {
+                          "line": 11
+                        },
+                        {
+                          "line": 12
+                        }
+                      ],
+                      "values": {
+                        "a": 0,
+                        "b": 0,
+                        "c": 6,
+                        "max_income": 4800,
+                        "Best": "[0, 0, 6]"
+                      },
+                      "explanation": "重さ180kg、6区画。収入4800円となる。"
+                    },
+                    {
+                      "label": "最大値を更新：[0, 1, 5]",
+                      "targets": [
+                        {
+                          "line": 6
+                        },
+                        {
+                          "line": 7
+                        },
+                        {
+                          "line": 8
+                        },
+                        {
+                          "line": 9
+                        },
+                        {
+                          "line": 10
+                        },
+                        {
+                          "line": 11
+                        },
+                        {
+                          "line": 12
+                        }
+                      ],
+                      "values": {
+                        "a": 0,
+                        "b": 1,
+                        "c": 5,
+                        "max_income": 5000,
+                        "Best": "[0, 1, 5]"
+                      },
+                      "explanation": "重さ170kg、8区画。収入5000円となる。"
+                    },
+                    {
+                      "label": "最大値を更新：[0, 1, 6]",
+                      "targets": [
+                        {
+                          "line": 6
+                        },
+                        {
+                          "line": 7
+                        },
+                        {
+                          "line": 8
+                        },
+                        {
+                          "line": 9
+                        },
+                        {
+                          "line": 10
+                        },
+                        {
+                          "line": 11
+                        },
+                        {
+                          "line": 12
+                        }
+                      ],
+                      "values": {
+                        "a": 0,
+                        "b": 1,
+                        "c": 6,
+                        "max_income": 5800,
+                        "Best": "[0, 1, 6]"
+                      },
+                      "explanation": "重さ200kg、9区画。収入5800円となる。"
+                    },
+                    {
+                      "label": "最大値を更新：[0, 2, 5]",
+                      "targets": [
+                        {
+                          "line": 6
+                        },
+                        {
+                          "line": 7
+                        },
+                        {
+                          "line": 8
+                        },
+                        {
+                          "line": 9
+                        },
+                        {
+                          "line": 10
+                        },
+                        {
+                          "line": 11
+                        },
+                        {
+                          "line": 12
+                        }
+                      ],
+                      "values": {
+                        "a": 0,
+                        "b": 2,
+                        "c": 5,
+                        "max_income": 6000,
+                        "Best": "[0, 2, 5]"
+                      },
+                      "explanation": "重さ190kg、11区画。収入6000円となる。"
+                    },
+                    {
+                      "label": "最大値を更新：[1, 2, 4]",
+                      "targets": [
+                        {
+                          "line": 6
+                        },
+                        {
+                          "line": 7
+                        },
+                        {
+                          "line": 8
+                        },
+                        {
+                          "line": 9
+                        },
+                        {
+                          "line": 10
+                        },
+                        {
+                          "line": 11
+                        },
+                        {
+                          "line": 12
+                        }
+                      ],
+                      "values": {
+                        "a": 1,
+                        "b": 2,
+                        "c": 4,
+                        "max_income": 6400,
+                        "Best": "[1, 2, 4]"
+                      },
+                      "explanation": "重さ200kg、12区画。収入6400円となる。"
+                    },
+                    {
+                      "label": "探索終了",
+                      "targets": [
+                        {
+                          "line": 13
+                        },
+                        {
+                          "line": 14
+                        }
+                      ],
+                      "values": {
+                        "a": 5,
+                        "b": 4,
+                        "c": 6,
+                        "max_income": 6400,
+                        "Best": "[1, 2, 4]"
+                      },
+                      "explanation": "すべての組合せの探索を終了。最大値とその組合せを出力する。"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則④：「具体例」を「一般的な処理」に置き換える",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "荷物Aを2個、荷物Bを1個に固定し、荷物Cの個数だけを変化させる場合を考える。変化する数値を変数cに置き換え、繰り返し処理を利用する。さらにb、aについても同様に変数化することで、三重ループによる処理に発展させることができる。"
+                },
+                {
+                  "type": "code",
+                  "language": "pseudocode",
+                  "start_line": 1,
+                  "line_numbers": false,
+                  "indent_style": "scope",
+                  "indent_size": 4,
+                  "lines": [
+                    "income = 1200 * 2 + 1000 * 1 + 800 * 0",
+                    "income = 1200 * 2 + 1000 * 1 + 800 * 1",
+                    "income = 1200 * 2 + 1000 * 1 + 800 * 2",
+                    "income = 1200 * 2 + 1000 * 1 + 800 * 3"
+                  ]
+                },
+                {
+                  "type": "code",
+                  "language": "pseudocode",
+                  "start_line": 1,
+                  "line_numbers": false,
+                  "indent_style": "scope",
+                  "indent_size": 4,
+                  "lines": [
+                    "c を 0 から 3 まで 1 ずつ増やしながら繰り返す:",
+                    "    income = 1200 * 2 + 1000 * 1 + 800 * c"
+                  ]
+                },
+                {
+                  "type": "code",
+                  "language": "pseudocode",
+                  "start_line": 1,
+                  "line_numbers": false,
+                  "indent_style": "scope",
+                  "indent_size": 4,
+                  "lines": [
+                    "b を 0 から 4 まで 1 ずつ増やしながら繰り返す:",
+                    "    c を 0 から 6 まで 1 ずつ増やしながら繰り返す:",
+                    "        income = 1200 * 2 + 1000 * b + 800 * c"
+                  ]
+                },
+                {
+                  "type": "code",
+                  "language": "pseudocode",
+                  "start_line": 1,
+                  "line_numbers": false,
+                  "indent_style": "scope",
+                  "indent_size": 4,
+                  "lines": [
+                    "a を 0 から 5 まで 1 ずつ増やしながら繰り返す:",
+                    "    b を 0 から 4 まで 1 ずつ増やしながら繰り返す:",
+                    "        c を 0 から 6 まで 1 ずつ増やしながら繰り返す:",
+                    "            income = 1200 * a + 1000 * b + 800 * c"
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "この段階では積載条件の判定と最大値の取得を省略している。"
+                },
+                {
+                  "type": "text",
+                  "content": "問4では在庫数という新しい制約条件が追加された。しかし、プログラム全体を書き直す必要はない。もともとの条件式に在庫数の条件を追加すればよい。問題の条件が変化したときには、プログラムのどの部分を変更すればよいのかを考えることが重要である。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION4｜この問題から学べること",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "今回のように考えられる組合せをすべて調べる方法を全探索という。全探索では、適切な範囲の候補を漏れなく調べることで最適な組合せを取得できる。ただし、調べる対象が増えると処理回数が急激に増える。"
+            },
+            {
+              "type": "table",
+              "style": "standard",
+              "headers": [
+                "変数の数",
+                "候補数（各10通り）"
+              ],
+              "rows": [
+                [
+                  "1",
+                  "10"
+                ],
+                [
+                  "2",
+                  "100"
+                ],
+                [
+                  "3",
+                  "1000"
+                ],
+                [
+                  "4",
+                  "10000"
+                ],
+                [
+                  "5",
+                  "100000"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "content": "問4では条件分岐によって在庫数を超える組合せを除外した。しかし、荷物Aの在庫数が2個しかないのであれば、そもそもaを3以上に変化させる必要はない。繰り返しの範囲を変更することで不要な処理を減らせる。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 3,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "a を 0 から 2 まで 1 ずつ増やしながら繰り返す:",
+                "    b を 0 から 4 まで 1 ずつ増やしながら繰り返す:",
+                "        c を 0 から 6 まで 1 ずつ増やしながら繰り返す:"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "変更前：6×5×7=210回\n変更後：3×5×7=105回\n組合せを調べる回数は50%削減される。"
+            },
+            {
+              "type": "text",
+              "content": "条件を満たすデータの中から最大値を取得する処理は、商品の購入、工場での製造、旅行の計画、コンピュータの選定など、さまざまな場面で利用できる。テーマそのものだけでなく、どのような処理パターンが利用されているのかにも注目しよう。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": false,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "すべての候補について繰り返す:",
+                "    もし 制約条件を満たす ならば:",
+                "        評価する値を計算する",
+                "        もし これまでの最大値を上回る ならば:",
+                "            最大値を更新する",
+                "            そのときの組合せを保存する"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

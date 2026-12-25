@@ -1,0 +1,286 @@
+{
+  "version": 1,
+  "material_series": "preexam_2027_basic",
+  "material_code": "PB02",
+  "material_title": "文字列の連結",
+  "material_difficulty": 1,
+  "question": {
+    "text": "文字列の連結",
+    "hint": "2000と23を囲む記号に注目しよう。",
+    "content_blocks": {
+      "version": 1,
+      "blocks": [
+        {
+          "type": "text",
+          "content": "ハルトさんは、変数yearに値を代入し、その値と「23」を使って画面に結果を表示するプログラムを作成した。 次のプログラムについて、変数yearに代入されている値のデータ型と、演算子 + の働きに着目して考えよ。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "year = \"2000\"",
+            "表示する(year + \"23\")"
+          ]
+        },
+        {
+          "type": "text",
+          "content": "このプログラムを実行したとき、画面に表示されるものとして最も適当なものを選べ。"
+        },
+        {
+          "type": "text",
+          "content": "回答： {{blank:A}}",
+          "blanks": [
+            {
+              "id": "A",
+              "label": "ア",
+              "size": "medium"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "response_spec": {
+    "version": 1,
+    "blanks": [
+      {
+        "id": "A",
+        "label": "ア",
+        "answer_group_key": "G01"
+      }
+    ]
+  },
+  "choices": [
+    {
+      "answer_group_key": "G01",
+      "option_key": "0",
+      "choice": "2000",
+      "commentary": "不正解。23との連結を無視している。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "1",
+      "choice": "2023",
+      "commentary": "不正解。数値同士として加算した結果。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "2",
+      "choice": "200023",
+      "commentary": "正解。文字列同士の連結結果。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "3",
+      "choice": "エラーが発生する",
+      "commentary": "不正解。本教材の記法では文字列同士の + は有効。"
+    }
+  ],
+  "answer": {
+    "correct_responses": {
+      "A": "2"
+    },
+    "content_blocks": {
+      "version": 1,
+      "explanation_layout": "four_principles",
+      "blocks": [
+        {
+          "type": "section",
+          "title": "SECTION1｜正解・重要ポイント",
+          "collapsible": false,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "正解：② 文字列同士を + でつなぐと、文字列の連結が行われる。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "year = \"2000\"",
+                "表示する(year + \"23\")"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "実行結果：200023"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION2｜4原則に基づく解説",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "section",
+              "title": "原則①：何を解決したいのかをつかむ",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "yearに代入された値と「23」を使った表示結果を求める。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則②：「やろうとしていること」をコードから見つけよう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "問題文では、変数yearに値を代入し、その値と「23」を使って結果を表示すると説明されている。 変数yearに値を代入する → 01行目 その値と「23」を使う → 02行目 year + \"23\" 結果を表示する → 02行目 表示する() 01行目の \"2000\" がダブルクォーテーションで囲まれていることに注目する。"
+                },
+                {
+                  "type": "code_link",
+                  "title": "問題文の処理とコードの対応",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "year = \"2000\"",
+                      "表示する(year + \"23\")"
+                    ]
+                  },
+                  "items": [
+                    {
+                      "id": "p1",
+                      "label": "変数yearに値を代入する",
+                      "targets": [
+                        {
+                          "line": 1
+                        }
+                      ],
+                      "explanation": "ダブルクォーテーションで囲まれた \"2000\" は文字列として代入される。"
+                    },
+                    {
+                      "id": "p2",
+                      "label": "その値と「23」を使う",
+                      "targets": [
+                        {
+                          "line": 2,
+                          "text": "year + \"23\""
+                        }
+                      ],
+                      "explanation": "year + \"23\" は文字列同士の連結である。"
+                    },
+                    {
+                      "id": "p3",
+                      "label": "結果を画面に表示する",
+                      "targets": [
+                        {
+                          "line": 2,
+                          "text": "表示する"
+                        }
+                      ],
+                      "explanation": "表示する() によって連結した結果を出力する。"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則③：図やトレース表を書こう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "year = \"2000\" の場合、\"2000\" と \"23\" を連結すると \"200023\" となる。画面には200023と表示される。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "データ型",
+                    "演算式",
+                    "表示結果"
+                  ],
+                  "rows": [
+                    [
+                      "文字列",
+                      "\"2000\" + \"23\"",
+                      "200023"
+                    ],
+                    [
+                      "数値",
+                      "2000 + 23",
+                      "2023"
+                    ]
+                  ],
+                  "caption": "同じ + でもデータ型によって結果が異なる"
+                },
+                {
+                  "type": "text",
+                  "content": "両方を数値に変更した場合のコード"
+                },
+                {
+                  "type": "code",
+                  "language": "pseudocode",
+                  "start_line": 1,
+                  "line_numbers": true,
+                  "indent_style": "scope",
+                  "indent_size": 4,
+                  "lines": [
+                    "year = 2000",
+                    "表示する(year + 23)"
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "実行結果：2023"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則④：「具体例」を「一般的な処理」に置き換える",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "同じ + でも、数値同士なら加算、文字列同士なら連結となる。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION4｜この問題から学べること",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "演算子だけでなく、演算対象のデータ型も確認する。"
+            },
+            {
+              "type": "text",
+              "content": "関連教材：PB01・PB09"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

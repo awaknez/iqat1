@@ -1,0 +1,2074 @@
+{
+  "version": 1,
+  "material_series": "preexam_2027_practice",
+  "material_code": "PP01",
+  "material_title": "プロ野球の優勝マジック",
+  "material_difficulty": 4,
+  "question": {
+    "text": "プロ野球の優勝マジック",
+    "hint": "問1：相手チームが残り試合にすべて勝った場合を考えよう。勝利数が同じ場合は単独優勝にはならない。\n問2：問1で行った計算を変数に置き換えてみよう。\n問3：対象チームの添字targetは固定され、相手チームの添字iは繰り返しによって変化する。各相手との計算結果を比較しよう。\n問4：必要な勝利数と残り試合数が等しい場合も考えよう。target=1の場合はBチームが対象となる。",
+    "content_blocks": {
+      "version": 1,
+      "blocks": [
+        {
+          "type": "text",
+          "content": "プロ野球が好きなハルトさんは、ニュースで「優勝マジック」という言葉を耳にした。そこで、情報Ⅰの授業で学んだプログラミングを利用して、優勝に必要な勝利数を計算するプログラムを作成することにした。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": "問1｜優勝に必要な勝利数を考える"
+        },
+        {
+          "type": "text",
+          "content": "ハルト：優勝マジックが「5」になると、あと5回勝てば優勝できるということですよね。でも、その数字はどのように計算するのでしょうか。\n先生：実際のプロ野球では、勝率や引き分け、残りの直接対決なども考慮する必要があります。まずは仕組みを理解するために、条件を単純化して考えてみましょう。\nハルト：どのような条件で考えるのですか。\n先生：今回は勝利数が最も多いチームが優勝するものとしましょう。他のすべてのチームよりも勝利数が1以上多ければ、単独で優勝できると考えます。\nハルト：ということは、ライバルチームが残りの試合にすべて勝った場合を考えればよいのでしょうか。\n先生：そうですね。その場合でもライバルチームの勝利数を上回ることができれば、相手の試合結果に関係なく優勝できることになります。"
+        },
+        {
+          "type": "text",
+          "content": "順位は勝率ではなく勝利数によって決まる。\n他のすべてのチームよりも勝利数が多い場合に単独優勝となる。\n残り試合の直接対決による影響は考慮しない。\n他のチームが残り試合にすべて勝った場合でも、その勝利数を上回るために必要な追加の勝利数を求める。"
+        },
+        {
+          "type": "text",
+          "content": "以下では、このモデルにおいて単独優勝を保証するために必要な追加の勝利数を「マジック」と呼ぶ。"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "headers": [
+            "チーム",
+            "現在の勝利数",
+            "残り試合数"
+          ],
+          "rows": [
+            [
+              "A",
+              "70",
+              "10"
+            ],
+            [
+              "B",
+              "67",
+              "5"
+            ]
+          ],
+          "caption": "表1"
+        },
+        {
+          "type": "text",
+          "content": "表1は、AチームとBチームの現在の勝利数および残り試合数をまとめたものである。\nBチームが残りの試合にすべて勝った場合、Bチームの最終的な勝利数は最大で{{blank:A}}となる。\nしたがって、AチームがBチームよりも勝利数を多くするために必要な追加の勝利数は、最小で{{blank:B}}勝となる。",
+          "blanks": [
+            {
+              "id": "A",
+              "label": "ア",
+              "size": "medium"
+            },
+            {
+              "id": "B",
+              "label": "イ",
+              "size": "medium"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": "問2｜2チーム間のマジックを求める"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさんは、問1で考えた方法を利用して、2チーム間のマジックを計算するプログラムを作成することにした。"
+        },
+        {
+          "type": "text",
+          "content": "ハルト：現在の勝利数や残り試合数は、試合が行われるたびに変化します。そのため、それらの数値を入力すればマジックを計算できるようにしたいです。\n先生：それなら、まず相手チームが獲得できる最大の勝利数を求め、その値を利用して対象チームに必要な勝利数を計算するとよいでしょう。\nハルト：すでに相手チームの最大勝利数を上回っている場合は、どうすればよいでしょうか。\n先生：その場合は、これ以上勝利する必要がないので、マジックを0としましょう。"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "headers": [
+            "変数",
+            "格納する値"
+          ],
+          "rows": [
+            [
+              "win_a",
+              "対象チームの現在の勝利数"
+            ],
+            [
+              "win_b",
+              "相手チームの現在の勝利数"
+            ],
+            [
+              "rest_b",
+              "相手チームの残り試合数"
+            ],
+            [
+              "max_b",
+              "相手チームの最終的な最大勝利数"
+            ],
+            [
+              "magic",
+              "相手チームを上回るために必要な追加の勝利数"
+            ]
+          ],
+          "caption": "表2"
+        },
+        {
+          "type": "text",
+          "content": "図2は、ハルトさんが作成したプログラムである。なお、計算したmagicが負の値となる場合には、magicを0に変更する。また、入力される値はすべて0以上の整数とする。このプログラムでは、対象チームの残り試合数によって、必要な勝利数を実現できるかどうかの判定は行わない。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "win_a = 【外部からの入力】",
+            "win_b = 【外部からの入力】",
+            "rest_b = 【外部からの入力】",
+            "max_b = {{blank:C}}",
+            "magic = {{blank:D}}",
+            "もし magic < 0 ならば:",
+            "    magic = 0",
+            "表示する(magic)"
+          ],
+          "blanks": [
+            {
+              "id": "C",
+              "label": "ウ",
+              "size": "medium"
+            },
+            {
+              "id": "D",
+              "label": "エ",
+              "size": "medium"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": "問3｜6チームの成績からマジックを求める"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさんは、2チーム間のマジックを求めることができたため、次は6チームが参加するリーグ全体を対象としたプログラムを作成することにした。"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "headers": [
+            "チーム",
+            "現在の勝利数",
+            "残り試合数"
+          ],
+          "rows": [
+            [
+              "A",
+              "70",
+              "10"
+            ],
+            [
+              "B",
+              "67",
+              "5"
+            ],
+            [
+              "C",
+              "65",
+              "10"
+            ],
+            [
+              "D",
+              "61",
+              "8"
+            ],
+            [
+              "E",
+              "58",
+              "9"
+            ],
+            [
+              "F",
+              "55",
+              "7"
+            ]
+          ],
+          "caption": "表3"
+        },
+        {
+          "type": "text",
+          "content": "ハルト：Aチームのマジックを求めるには、現在2位のBチームについて計算すればよいのでしょうか。\n先生：現在の勝利数だけでなく、残り試合数にも注目してみましょう。現在3位のCチームは、Bチームよりも残り試合数が多いですね。\nハルト：なるほど。現在の順位だけで判断するのではなく、すべての相手チームについて調べる必要があるのですね。"
+        },
+        {
+          "type": "text",
+          "content": "表3を参考に、BチームとCチームが残りの試合にすべて勝った場合の最終的な勝利数を比較すると、{{blank:E}}チームの方が多くなる。\nまた、他のチームの試合結果に関係なく、Aチームが単独優勝するためには、少なくともあと{{blank:F}}勝する必要がある。",
+          "blanks": [
+            {
+              "id": "E",
+              "label": "オ",
+              "size": "medium"
+            },
+            {
+              "id": "F",
+              "label": "カ",
+              "size": "medium"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "次に、ハルトさんは6チームの成績を配列で管理し、マジックを求めるプログラムを作成することにした。その際、図2のプログラムをもとに作成した次の関数を利用する。"
+        },
+        {
+          "type": "text",
+          "content": "マジック計算(対象勝利数, 相手勝利数, 相手残り試合数)"
+        },
+        {
+          "type": "text",
+          "content": "対象チームが相手チームの最大勝利数を上回るために必要な追加の勝利数を戻り値として返す。計算結果が負の場合には0を返す。"
+        },
+        {
+          "type": "text",
+          "content": "マジック計算(50, 48, 6)を呼び出すと5が返される。"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさんは、表3のデータを3つの配列に格納することにした。次の図4は、Aチームのマジックを求めるプログラムである。\n変数targetには対象チームに対応する添字を格納する。また、変数max_magicには、それまでに調べた相手チームとのマジックのうち、最も大きな値を格納する。\nなお、対象チーム自身とのマジックの計算は行わないものとする。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "Team = [\"A\", \"B\", \"C\", \"D\", \"E\", \"F\"]",
+            "Win = [70, 67, 65, 61, 58, 55]",
+            "Rest = [10, 5, 10, 8, 9, 7]",
+            "target = 0",
+            "max_magic = 0",
+            "i を 0 から {{blank:G}} まで 1 ずつ増やしながら繰り返す:",
+            "    もし {{blank:H}} ならば:",
+            "        magic = マジック計算({{blank:I}}, {{blank:J}}, {{blank:K}})",
+            "        もし magic > max_magic ならば:",
+            "            max_magic = {{blank:L}}",
+            "表示する(Team[target], \"チームのマジックは\", max_magic)"
+          ],
+          "blanks": [
+            {
+              "id": "G",
+              "label": "キ",
+              "size": "medium"
+            },
+            {
+              "id": "H",
+              "label": "ク",
+              "size": "medium"
+            },
+            {
+              "id": "I",
+              "label": "ケ",
+              "size": "medium"
+            },
+            {
+              "id": "J",
+              "label": "コ",
+              "size": "medium"
+            },
+            {
+              "id": "K",
+              "label": "サ",
+              "size": "medium"
+            },
+            {
+              "id": "L",
+              "label": "シ",
+              "size": "medium"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": "問4｜任意のチームのマジックを求める"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさんは、図4のプログラムを改良し、対象チームを変更できるようにしたいと考えた。"
+        },
+        {
+          "type": "text",
+          "content": "ハルト：targetの値を変更すれば、Aチーム以外についてもマジックを計算できますね。\n先生：そうですね。ただし、計算したマジックの数だけ実際に勝つことができるかどうかも考える必要があります。\nハルト：マジックが8でも、残り試合が5試合しかなければ、8勝することはできませんね。\n先生：そのとおりです。そこで、計算したマジックと対象チームの残り試合数を比較し、マジックが点灯しているかどうかも判定できるようにしましょう。"
+        },
+        {
+          "type": "text",
+          "content": "優勝確定：これ以上勝利しなくても、他のすべてのチームより勝利数が多くなることが確定している。\nマジック点灯：必要な勝利数を残り試合で獲得することができ、他のチームの試合結果に関係なく単独優勝できる。\nマジック未点灯：残り試合にすべて勝ったとしても、他のチームの試合結果によっては単独優勝できない。"
+        },
+        {
+          "type": "text",
+          "content": "マジック未点灯は、優勝の可能性がなくなったことを意味するものではない。"
+        },
+        {
+          "type": "text",
+          "content": "図4の(04)行目を次のように変更した。入力される値は0から5までの整数とする。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 4,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "target = 【外部からの入力】"
+          ]
+        },
+        {
+          "type": "text",
+          "content": "さらに、図4の(11)行目を図5のような処理に置き換えた。この処理では、対象チームがすでに単独優勝を確定させている場合には「優勝確定」と表示する。また、計算したマジックが対象チームの残り試合数を上回る場合には「マジック未点灯」と表示し、それ以外の場合にはマジックの値を表示する。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 11,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "もし max_magic == 0 ならば:",
+            "    表示する(\"優勝確定\")",
+            "そうでなくもし {{blank:M}} ならば:",
+            "    表示する(\"マジック未点灯\")",
+            "そうでなければ:",
+            "    表示する(Team[target], \"チームのマジックは\", max_magic)"
+          ],
+          "blanks": [
+            {
+              "id": "M",
+              "label": "ス",
+              "size": "medium"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "表3の成績を使用し、改良したプログラムに0ではなく1を入力した場合、最終的に表示される内容は{{blank:N}}となる。",
+          "blanks": [
+            {
+              "id": "N",
+              "label": "セ",
+              "size": "medium"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "response_spec": {
+    "version": 1,
+    "blanks": [
+      {
+        "id": "A",
+        "label": "ア",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "B",
+        "label": "イ",
+        "answer_group_key": "G02"
+      },
+      {
+        "id": "C",
+        "label": "ウ",
+        "answer_group_key": "G03"
+      },
+      {
+        "id": "D",
+        "label": "エ",
+        "answer_group_key": "G04"
+      },
+      {
+        "id": "E",
+        "label": "オ",
+        "answer_group_key": "G05"
+      },
+      {
+        "id": "F",
+        "label": "カ",
+        "answer_group_key": "G06"
+      },
+      {
+        "id": "G",
+        "label": "キ",
+        "answer_group_key": "G07"
+      },
+      {
+        "id": "H",
+        "label": "ク",
+        "answer_group_key": "G08"
+      },
+      {
+        "id": "I",
+        "label": "ケ",
+        "answer_group_key": "G09"
+      },
+      {
+        "id": "J",
+        "label": "コ",
+        "answer_group_key": "G09"
+      },
+      {
+        "id": "K",
+        "label": "サ",
+        "answer_group_key": "G09"
+      },
+      {
+        "id": "L",
+        "label": "シ",
+        "answer_group_key": "G10"
+      },
+      {
+        "id": "M",
+        "label": "ス",
+        "answer_group_key": "G11"
+      },
+      {
+        "id": "N",
+        "label": "セ",
+        "answer_group_key": "G12"
+      }
+    ]
+  },
+  "choices": [
+    {
+      "answer_group_key": "G01",
+      "option_key": "0",
+      "choice": "67",
+      "commentary": "Bチームの現在の勝利数であり、残り試合数を考慮していない。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "1",
+      "choice": "70",
+      "commentary": "Aチームの現在の勝利数である。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "2",
+      "choice": "72",
+      "commentary": "正解。67勝に残り5試合を加えた値である。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "3",
+      "choice": "77",
+      "commentary": "Bチームの勝利数にAチームの残り試合数を加えた値である。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "0",
+      "choice": "2",
+      "commentary": "Bチームの最大勝利数と同じになるだけである。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "1",
+      "choice": "3",
+      "commentary": "正解。Aチームが73勝となり、Bチームの最大勝利数を上回る。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "2",
+      "choice": "5",
+      "commentary": "条件は満たすが、必要な最小の勝利数ではない。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "3",
+      "choice": "7",
+      "commentary": "条件は満たすが、必要な最小の勝利数ではない。"
+    },
+    {
+      "answer_group_key": "G03",
+      "option_key": "0",
+      "choice": "win_a + rest_b",
+      "commentary": "対象チームの勝利数と相手チームの残り試合数を加えている。"
+    },
+    {
+      "answer_group_key": "G03",
+      "option_key": "1",
+      "choice": "win_b + rest_b",
+      "commentary": "正解。相手チームの最大勝利数を求める式である。"
+    },
+    {
+      "answer_group_key": "G03",
+      "option_key": "2",
+      "choice": "win_b - rest_b",
+      "commentary": "残り試合数を引いているため、最大勝利数を求められない。"
+    },
+    {
+      "answer_group_key": "G03",
+      "option_key": "3",
+      "choice": "win_a - win_b",
+      "commentary": "現在の勝利数の差を求めている。"
+    },
+    {
+      "answer_group_key": "G04",
+      "option_key": "0",
+      "choice": "max_b - win_a",
+      "commentary": "相手の最大勝利数に並ぶための計算である。"
+    },
+    {
+      "answer_group_key": "G04",
+      "option_key": "1",
+      "choice": "max_b - win_a + 1",
+      "commentary": "正解。相手の最大勝利数を1上回るための計算である。"
+    },
+    {
+      "answer_group_key": "G04",
+      "option_key": "2",
+      "choice": "win_a - max_b + 1",
+      "commentary": "引き算の順序が逆になっている。"
+    },
+    {
+      "answer_group_key": "G04",
+      "option_key": "3",
+      "choice": "max_b - win_b + 1",
+      "commentary": "対象チームではなく相手チームの現在の勝利数を引いている。"
+    },
+    {
+      "answer_group_key": "G04",
+      "option_key": "4",
+      "choice": "win_a + max_b",
+      "commentary": "2つの勝利数を加えており、必要な追加勝利数を求められない。"
+    },
+    {
+      "answer_group_key": "G05",
+      "option_key": "0",
+      "choice": "B",
+      "commentary": "現在の勝利数はCより多いが、最大勝利数は72勝である。"
+    },
+    {
+      "answer_group_key": "G05",
+      "option_key": "1",
+      "choice": "C",
+      "commentary": "正解。最大勝利数は75勝であり、Bを上回る。"
+    },
+    {
+      "answer_group_key": "G06",
+      "option_key": "0",
+      "choice": "3",
+      "commentary": "Bチームの最大勝利数は上回るが、Cチームの最大勝利数を上回れない。"
+    },
+    {
+      "answer_group_key": "G06",
+      "option_key": "1",
+      "choice": "4",
+      "commentary": "Aチームは74勝となり、Cチームの最大勝利数に届かない。"
+    },
+    {
+      "answer_group_key": "G06",
+      "option_key": "2",
+      "choice": "5",
+      "commentary": "Aチームは75勝となり、Cチームの最大勝利数と同じになる。"
+    },
+    {
+      "answer_group_key": "G06",
+      "option_key": "3",
+      "choice": "6",
+      "commentary": "正解。Aチームが76勝となり、すべての相手チームの最大勝利数を上回る。"
+    },
+    {
+      "answer_group_key": "G06",
+      "option_key": "4",
+      "choice": "10",
+      "commentary": "条件は満たすが、必要な最小の勝利数ではない。"
+    },
+    {
+      "answer_group_key": "G07",
+      "option_key": "0",
+      "choice": "要素数(Team)",
+      "commentary": "要素数は6であるが、添字6の要素は存在しない。"
+    },
+    {
+      "answer_group_key": "G07",
+      "option_key": "1",
+      "choice": "要素数(Team) - 1",
+      "commentary": "正解。添字0から5まで調べることができる。"
+    },
+    {
+      "answer_group_key": "G07",
+      "option_key": "2",
+      "choice": "target",
+      "commentary": "target=0なので、添字0しか調べられない。"
+    },
+    {
+      "answer_group_key": "G07",
+      "option_key": "3",
+      "choice": "要素数(Team) - 2",
+      "commentary": "添字4までしか調べられず、最後のチームが除外されてしまう。"
+    },
+    {
+      "answer_group_key": "G08",
+      "option_key": "0",
+      "choice": "i == target",
+      "commentary": "対象チーム自身の場合だけ計算してしまう。"
+    },
+    {
+      "answer_group_key": "G08",
+      "option_key": "1",
+      "choice": "i != target",
+      "commentary": "正解。対象チーム自身を除いたすべてのチームについて計算する。"
+    },
+    {
+      "answer_group_key": "G08",
+      "option_key": "2",
+      "choice": "Win[i] == Win[target]",
+      "commentary": "勝利数が等しいチームだけを対象とする条件である。"
+    },
+    {
+      "answer_group_key": "G08",
+      "option_key": "3",
+      "choice": "Rest[i] != Rest[target]",
+      "commentary": "残り試合数が等しい別のチームまで除外してしまう。"
+    },
+    {
+      "answer_group_key": "G09",
+      "option_key": "0",
+      "choice": "Win[i]",
+      "commentary": "空欄ケ：相手チームの勝利数であり、第1引数に渡す値ではない。\n空欄コ：正解。相手チームの現在の勝利数を取得する。\n空欄サ：相手チームの現在の勝利数である。"
+    },
+    {
+      "answer_group_key": "G09",
+      "option_key": "1",
+      "choice": "Win[target]",
+      "commentary": "空欄ケ：正解。対象チームの現在の勝利数を取得する。\n空欄コ：対象チームの勝利数であり、第2引数に渡す値ではない。\n空欄サ：対象チームの現在の勝利数である。"
+    },
+    {
+      "answer_group_key": "G09",
+      "option_key": "2",
+      "choice": "Rest[i]",
+      "commentary": "空欄ケ：相手チームの残り試合数である。\n空欄コ：相手チームの残り試合数である。\n空欄サ：正解。相手チームの残り試合数を取得する。"
+    },
+    {
+      "answer_group_key": "G09",
+      "option_key": "3",
+      "choice": "Rest[target]",
+      "commentary": "空欄ケ：対象チームの残り試合数である。\n空欄コ：対象チームの残り試合数である。\n空欄サ：対象チームの残り試合数であり、第3引数に渡す値ではない。"
+    },
+    {
+      "answer_group_key": "G09",
+      "option_key": "4",
+      "choice": "i",
+      "commentary": "空欄ケ：相手チームの添字であり、勝利数ではない。\n空欄コ：相手チームの添字であり、勝利数ではない。\n空欄サ：相手チームの添字であり、残り試合数ではない。"
+    },
+    {
+      "answer_group_key": "G09",
+      "option_key": "5",
+      "choice": "target",
+      "commentary": "空欄ケ：対象チームの添字であり、勝利数ではない。\n空欄コ：対象チームの添字であり、勝利数ではない。\n空欄サ：対象チームの添字であり、残り試合数ではない。"
+    },
+    {
+      "answer_group_key": "G10",
+      "option_key": "0",
+      "choice": "i",
+      "commentary": "相手チームの添字を保存してしまう。"
+    },
+    {
+      "answer_group_key": "G10",
+      "option_key": "1",
+      "choice": "magic",
+      "commentary": "正解。今回計算したマジックを最大値として保存する。"
+    },
+    {
+      "answer_group_key": "G10",
+      "option_key": "2",
+      "choice": "max_magic + 1",
+      "commentary": "最大値に1を加えるだけであり、今回の計算結果を保存できない。"
+    },
+    {
+      "answer_group_key": "G10",
+      "option_key": "3",
+      "choice": "Win[i]",
+      "commentary": "相手チームの現在の勝利数を保存してしまう。"
+    },
+    {
+      "answer_group_key": "G11",
+      "option_key": "0",
+      "choice": "max_magic >= Rest[target]",
+      "commentary": "必要な勝利数と残り試合数が等しい場合まで未点灯と判定してしまう。"
+    },
+    {
+      "answer_group_key": "G11",
+      "option_key": "1",
+      "choice": "max_magic > Rest[target]",
+      "commentary": "正解。必要な勝利数が残り試合数を上回る場合に未点灯と判定する。"
+    },
+    {
+      "answer_group_key": "G11",
+      "option_key": "2",
+      "choice": "max_magic > Win[target]",
+      "commentary": "残り試合数ではなく、現在の勝利数と比較している。"
+    },
+    {
+      "answer_group_key": "G11",
+      "option_key": "3",
+      "choice": "max_magic < Rest[target]",
+      "commentary": "必要な勝利数が残り試合数より少ない場合に未点灯と判定してしまう。"
+    },
+    {
+      "answer_group_key": "G11",
+      "option_key": "4",
+      "choice": "max_magic == Rest[target]",
+      "commentary": "必要な勝利数と残り試合数が等しい場合だけを判定している。"
+    },
+    {
+      "answer_group_key": "G12",
+      "option_key": "0",
+      "choice": "優勝確定",
+      "commentary": "Bチームの優勝は確定していない。"
+    },
+    {
+      "answer_group_key": "G12",
+      "option_key": "1",
+      "choice": "Bチームのマジックは3",
+      "commentary": "3はDチームとの計算結果であり、最大値ではない。"
+    },
+    {
+      "answer_group_key": "G12",
+      "option_key": "2",
+      "choice": "Bチームのマジックは9",
+      "commentary": "9はCチームとの計算結果であり、最大値ではない。"
+    },
+    {
+      "answer_group_key": "G12",
+      "option_key": "3",
+      "choice": "Bチームのマジックは14",
+      "commentary": "最大値は14であるが、残り試合数を上回るため、この表示にはならない。"
+    },
+    {
+      "answer_group_key": "G12",
+      "option_key": "4",
+      "choice": "マジック未点灯",
+      "commentary": "正解。必要な勝利数14が残り試合数5を上回るため、未点灯と判定される。"
+    }
+  ],
+  "answer": {
+    "correct_responses": {
+      "A": "2",
+      "B": "1",
+      "C": "1",
+      "D": "1",
+      "E": "1",
+      "F": "3",
+      "G": "1",
+      "H": "1",
+      "I": "1",
+      "J": "0",
+      "K": "2",
+      "L": "1",
+      "M": "1",
+      "N": "4"
+    },
+    "content_blocks": {
+      "version": 1,
+      "explanation_layout": "four_principles",
+      "blocks": [
+        {
+          "type": "section",
+          "title": "SECTION1｜正解・重要ポイント",
+          "collapsible": false,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "正解：ア ②、イ ①、ウ ①、エ ①、オ ①、カ ③、キ ①、ク ①、ケ ①、コ ⓪、サ ②、シ ①、ス ①、セ ④"
+            },
+            {
+              "type": "text",
+              "content": "相手の最大勝利数を上回るためには、勝利数の差に1を加える必要がある。"
+            },
+            {
+              "type": "text",
+              "content": "対象チームを表すtargetと、繰り返しによって変化するiを区別する。"
+            },
+            {
+              "type": "text",
+              "content": "すべての相手チームについて必要な勝利数を計算し、その中で最も大きな値を取得する。"
+            },
+            {
+              "type": "text",
+              "content": "計算したマジックと残り試合数を比較し、必要な勝利数を実際に獲得できるかどうかを判定する。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "win_a = 【外部からの入力】",
+                "win_b = 【外部からの入力】",
+                "rest_b = 【外部からの入力】",
+                "max_b = win_b + rest_b",
+                "magic = max_b - win_a + 1",
+                "もし magic < 0 ならば:",
+                "    magic = 0",
+                "表示する(magic)"
+              ]
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "Team = [\"A\", \"B\", \"C\", \"D\", \"E\", \"F\"]",
+                "Win = [70, 67, 65, 61, 58, 55]",
+                "Rest = [10, 5, 10, 8, 9, 7]",
+                "target = 0",
+                "max_magic = 0",
+                "i を 0 から 要素数(Team) - 1 まで 1 ずつ増やしながら繰り返す:",
+                "    もし i != target ならば:",
+                "        magic = マジック計算(Win[target], Win[i], Rest[i])",
+                "        もし magic > max_magic ならば:",
+                "            max_magic = magic",
+                "表示する(Team[target], \"チームのマジックは\", max_magic)"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "Aチームのマジックは6"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "Team = [\"A\", \"B\", \"C\", \"D\", \"E\", \"F\"]",
+                "Win = [70, 67, 65, 61, 58, 55]",
+                "Rest = [10, 5, 10, 8, 9, 7]",
+                "target = 【外部からの入力】",
+                "max_magic = 0",
+                "i を 0 から 要素数(Team) - 1 まで 1 ずつ増やしながら繰り返す:",
+                "    もし i != target ならば:",
+                "        magic = マジック計算(Win[target], Win[i], Rest[i])",
+                "        もし magic > max_magic ならば:",
+                "            max_magic = magic",
+                "もし max_magic == 0 ならば:",
+                "    表示する(\"優勝確定\")",
+                "そうでなくもし max_magic > Rest[target] ならば:",
+                "    表示する(\"マジック未点灯\")",
+                "そうでなければ:",
+                "    表示する(Team[target], \"チームのマジックは\", max_magic)"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "target=1の場合：マジック未点灯"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION2｜4原則に基づく解説",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "section",
+              "title": "原則①：何を解決したいのかをつかむ",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "共通テストのプログラミング問題では、一つのテーマに対して複数の設問が用意され、設問が進むにつれてプログラムが改良されていくことがある。そのため、問題全体のテーマを理解するだけでなく、それぞれの設問で何を解決しようとしているのかを整理することが重要である。"
+                },
+                {
+                  "type": "text",
+                  "content": "問1：具体的な数値を使って2チーム間の計算方法を考える。\n問2：具体的な数値を変数に置き換え、計算方法をプログラムにする。\n問3：配列・関数・繰り返しを利用し、すべての相手チームに対応する。\n問4：対象チームを変更できるようにし、計算結果の実現可能性を判定する。"
+                },
+                {
+                  "type": "text",
+                  "content": "問3のプログラムを見て、いきなり関数や配列、繰り返し処理を理解しようとすると難しく感じるかもしれない。しかし、問3で繰り返し行っている計算は、問1と問2ですでに考えたものである。"
+                },
+                {
+                  "type": "text",
+                  "content": "前の設問では何を解決したのか。今回は何が変更されたのか。前の設問で考えた処理を利用できないか。前の設問で考えたことを利用することも、プログラミング問題を解くための重要な技術である。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則②：「やろうとしていること」をコードから見つけよう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "まずは計算方法を具体的に考える"
+                },
+                {
+                  "type": "text",
+                  "content": "Bチームが残りの試合にすべて勝った場合、最終的な勝利数は67+5=72勝となる。Aチームは現在70勝しているため、あと2勝すればBチームの最大勝利数に並ぶことができる。しかし、今回の目的はBチームに並ぶことではなく、Bチームよりも勝利数を多くすることである。したがって、必要な追加の勝利数は72-70+1=3勝となる。"
+                },
+                {
+                  "type": "text",
+                  "content": "相手の最大勝利数＝相手の現在の勝利数＋相手の残り試合数\n必要な追加勝利数＝相手の最大勝利数－対象の現在の勝利数＋1"
+                },
+                {
+                  "type": "code",
+                  "language": "pseudocode",
+                  "start_line": 4,
+                  "line_numbers": true,
+                  "indent_style": "scope",
+                  "indent_size": 4,
+                  "lines": [
+                    "max_b = win_b + rest_b",
+                    "magic = max_b - win_a + 1"
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "計算結果が負になる場合を考える"
+                },
+                {
+                  "type": "text",
+                  "content": "Aチームが75勝、Bチームが67勝、Bチームの残り試合数が5試合の場合、計算結果は(67+5)-75+1=-2となる。しかし、必要な勝利数がマイナスになることはない。AチームはすでにBチームの最大勝利数を上回っているため、これ以上勝利する必要がない。したがって、マジックを0に変更する。"
+                },
+                {
+                  "type": "code",
+                  "language": "pseudocode",
+                  "start_line": 6,
+                  "line_numbers": true,
+                  "indent_style": "scope",
+                  "indent_size": 4,
+                  "lines": [
+                    "もし magic < 0 ならば:",
+                    "    magic = 0"
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "計算式によって得られた値を、条件に応じて適切な値に修正する処理もよく利用される。"
+                },
+                {
+                  "type": "text",
+                  "content": "なぜすべてのチームについて調べる必要があるのか"
+                },
+                {
+                  "type": "text",
+                  "content": "現在の勝利数ではBチームが2位である。しかし、Bチームの最大勝利数は72勝であるのに対し、Cチームの最大勝利数は75勝である。現在の順位ではBチームの方が上であるにもかかわらず、最終的な最大勝利数はCチームの方が多い。つまり、現在の順位だけでは判断できない。すべての相手チームについて必要な勝利数を計算するために、繰り返し処理を利用する。"
+                },
+                {
+                  "type": "code",
+                  "language": "pseudocode",
+                  "start_line": 6,
+                  "line_numbers": true,
+                  "indent_style": "scope",
+                  "indent_size": 4,
+                  "lines": [
+                    "i を 0 から 要素数(Team) - 1 まで 1 ずつ増やしながら繰り返す:"
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "問題文とコードを対応付ける"
+                },
+                {
+                  "type": "text",
+                  "content": "問題文に書かれている処理内容を一つずつコードと対応付けることで、長いプログラムでも理解しやすくなる。例えば「対象チーム自身とのマジックの計算は行わない」という説明は、(07)行目の条件分岐に対応している。"
+                },
+                {
+                  "type": "text",
+                  "content": "各チームの成績を配列で管理する：01～03行目\n対象チームを決定する：04行目\n最大値を保存する変数を用意する：05行目\nすべてのチームについて調べる：06行目\n対象チーム自身を除外する：07行目\n各相手チームとのマジックを求める：08行目\n最大値を更新する：09～10行目\n計算結果を表示する：11行目"
+                },
+                {
+                  "type": "code_link",
+                  "title": "問題文の処理とコードの対応",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "Team = [\"A\", \"B\", \"C\", \"D\", \"E\", \"F\"]",
+                      "Win = [70, 67, 65, 61, 58, 55]",
+                      "Rest = [10, 5, 10, 8, 9, 7]",
+                      "target = 0",
+                      "max_magic = 0",
+                      "i を 0 から 要素数(Team) - 1 まで 1 ずつ増やしながら繰り返す:",
+                      "    もし i != target ならば:",
+                      "        magic = マジック計算(Win[target], Win[i], Rest[i])",
+                      "        もし magic > max_magic ならば:",
+                      "            max_magic = magic",
+                      "表示する(Team[target], \"チームのマジックは\", max_magic)"
+                    ]
+                  },
+                  "items": [
+                    {
+                      "id": "p1",
+                      "label": "各チームの成績を配列で管理する",
+                      "targets": [
+                        {
+                          "line": 1
+                        },
+                        {
+                          "line": 2
+                        },
+                        {
+                          "line": 3
+                        }
+                      ],
+                      "explanation": "同じ添字でチーム名・勝利数・残り試合数を取得する"
+                    },
+                    {
+                      "id": "p2",
+                      "label": "対象チームを決定する",
+                      "targets": [
+                        {
+                          "line": 4
+                        }
+                      ],
+                      "explanation": "targetに対象チームの添字を格納する"
+                    },
+                    {
+                      "id": "p3",
+                      "label": "それまでの最大値を保存する変数を用意する",
+                      "targets": [
+                        {
+                          "line": 5
+                        }
+                      ],
+                      "explanation": "max_magicの初期値を0にする"
+                    },
+                    {
+                      "id": "p4",
+                      "label": "すべてのチームについて順番に調べる",
+                      "targets": [
+                        {
+                          "line": 6
+                        }
+                      ],
+                      "explanation": "iを0から最後の添字まで変化させる"
+                    },
+                    {
+                      "id": "p5",
+                      "label": "対象チーム自身との計算は行わない",
+                      "targets": [
+                        {
+                          "line": 7
+                        }
+                      ],
+                      "explanation": "iとtargetが等しくない場合だけ計算する"
+                    },
+                    {
+                      "id": "p6",
+                      "label": "相手チームとのマジックを求める",
+                      "targets": [
+                        {
+                          "line": 8
+                        }
+                      ],
+                      "explanation": "対象チームの勝利数と相手チームの勝利数・残り試合数を関数に渡す"
+                    },
+                    {
+                      "id": "p7",
+                      "label": "最も大きな値を保存する",
+                      "targets": [
+                        {
+                          "line": 9
+                        },
+                        {
+                          "line": 10
+                        }
+                      ],
+                      "explanation": "今回のmagicがmax_magicより大きい場合だけ更新する"
+                    },
+                    {
+                      "id": "p8",
+                      "label": "計算結果を表示する",
+                      "targets": [
+                        {
+                          "line": 11
+                        }
+                      ],
+                      "explanation": "繰り返し処理の終了後に最大値を表示する"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "役割の異なる添字を区別する"
+                },
+                {
+                  "type": "code",
+                  "language": "pseudocode",
+                  "start_line": 8,
+                  "line_numbers": true,
+                  "indent_style": "scope",
+                  "indent_size": 4,
+                  "lines": [
+                    "        magic = マジック計算(Win[target], Win[i], Rest[i])"
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "関数の第1引数には対象チームの現在の勝利数、第2引数には相手チームの現在の勝利数、第3引数には相手チームの残り試合数を渡す。AチームとCチームとの計算ではtarget=0、i=2となる。Win[target]は70、Win[i]は65、Rest[i]は10となり、戻り値は6となる。"
+                },
+                {
+                  "type": "text",
+                  "content": "target：対象チームを表す。繰り返し中は変化しない。\ni：現在調べているチームを表す。繰り返しによって変化する。"
+                },
+                {
+                  "type": "text",
+                  "content": "何が固定され、何が変化するのかを見極めることが、インデックスループを読み解くうえで重要である。"
+                },
+                {
+                  "type": "text",
+                  "content": "AチームとCチームの残り試合数はどちらも10試合である。Rest[i]!=Rest[target]という条件を使用すると、本来調べなければならないCチームが除外されてしまう。チームそのものを識別する場合には、成績ではなく添字を比較する必要がある。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則③：図やトレース表を書こう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "具体的な数値を整理する"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "相手",
+                    "最大勝利数",
+                    "計算式",
+                    "必要な勝利数"
+                  ],
+                  "rows": [
+                    [
+                      "B",
+                      "72",
+                      "72-70+1",
+                      "3"
+                    ],
+                    [
+                      "C",
+                      "75",
+                      "75-70+1",
+                      "6"
+                    ],
+                    [
+                      "D",
+                      "69",
+                      "69-70+1",
+                      "0"
+                    ],
+                    [
+                      "E",
+                      "67",
+                      "67-70+1",
+                      "0"
+                    ],
+                    [
+                      "F",
+                      "62",
+                      "62-70+1",
+                      "0"
+                    ]
+                  ],
+                  "caption": "各相手に必要な勝利数"
+                },
+                {
+                  "type": "text",
+                  "content": "Aチームがあと3勝すると、Bチームの最大勝利数は上回ることができる。しかし、Cチームの最大勝利数を上回ることはできない。一方、Aチームがあと6勝すると、Cチームの最大勝利数を上回ることができ、ほかのチームの最大勝利数もすべて上回ることができる。そのため、すべての計算結果の中で最も大きな値を取得する必要がある。"
+                },
+                {
+                  "type": "text",
+                  "content": "最大値の更新をトレースする"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "i",
+                    "相手",
+                    "最大勝利数",
+                    "magic",
+                    "max_magic",
+                    "更新"
+                  ],
+                  "rows": [
+                    [
+                      "初期",
+                      "―",
+                      "―",
+                      "―",
+                      "0",
+                      "なし"
+                    ],
+                    [
+                      "0",
+                      "A",
+                      "―",
+                      "―",
+                      "0",
+                      "対象自身のため除外"
+                    ],
+                    [
+                      "1",
+                      "B",
+                      "72",
+                      "3",
+                      "3",
+                      "あり"
+                    ],
+                    [
+                      "2",
+                      "C",
+                      "75",
+                      "6",
+                      "6",
+                      "あり"
+                    ],
+                    [
+                      "3",
+                      "D",
+                      "69",
+                      "0",
+                      "6",
+                      "なし"
+                    ],
+                    [
+                      "4",
+                      "E",
+                      "67",
+                      "0",
+                      "6",
+                      "なし"
+                    ],
+                    [
+                      "5",
+                      "F",
+                      "62",
+                      "0",
+                      "6",
+                      "なし"
+                    ]
+                  ],
+                  "caption": "最大値の更新"
+                },
+                {
+                  "type": "text",
+                  "content": "Bチームとの比較でmax_magicは3に更新され、Cチームとの比較で6に更新される。その後は更新されない。最大値を取得する処理では、繰り返しのたびに値を上書きするのではなく、今回取得した値がそれまでに保存していた最大値よりも大きい場合だけ、最大値を更新する。"
+                },
+                {
+                  "type": "text",
+                  "content": "対象チームを変更した場合も考える"
+                },
+                {
+                  "type": "text",
+                  "content": "問4ではtarget=1を入力する。したがって、対象チームはBチームとなる。すべての相手チームについて調べた結果、max_magicは14となる。しかし、Bチームの残り試合数は5試合である。14>5となるため、図5の13行目の条件が真となり、「マジック未点灯」と表示される。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "i",
+                    "相手",
+                    "最大勝利数",
+                    "magic",
+                    "max_magic",
+                    "更新"
+                  ],
+                  "rows": [
+                    [
+                      "初期",
+                      "―",
+                      "―",
+                      "―",
+                      "0",
+                      "なし"
+                    ],
+                    [
+                      "0",
+                      "A",
+                      "80",
+                      "14",
+                      "14",
+                      "あり"
+                    ],
+                    [
+                      "1",
+                      "B",
+                      "―",
+                      "―",
+                      "14",
+                      "対象自身のため除外"
+                    ],
+                    [
+                      "2",
+                      "C",
+                      "75",
+                      "9",
+                      "14",
+                      "なし"
+                    ],
+                    [
+                      "3",
+                      "D",
+                      "69",
+                      "3",
+                      "14",
+                      "なし"
+                    ],
+                    [
+                      "4",
+                      "E",
+                      "67",
+                      "1",
+                      "14",
+                      "なし"
+                    ],
+                    [
+                      "5",
+                      "F",
+                      "62",
+                      "0",
+                      "14",
+                      "なし"
+                    ]
+                  ],
+                  "caption": "最大値の更新"
+                },
+                {
+                  "type": "step_trace",
+                  "title": "対象チームAの最大値更新",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "Team = [\"A\", \"B\", \"C\", \"D\", \"E\", \"F\"]",
+                      "Win = [70, 67, 65, 61, 58, 55]",
+                      "Rest = [10, 5, 10, 8, 9, 7]",
+                      "target = 0",
+                      "max_magic = 0",
+                      "i を 0 から 要素数(Team) - 1 まで 1 ずつ増やしながら繰り返す:",
+                      "    もし i != target ならば:",
+                      "        magic = マジック計算(Win[target], Win[i], Rest[i])",
+                      "        もし magic > max_magic ならば:",
+                      "            max_magic = magic",
+                      "表示する(Team[target], \"チームのマジックは\", max_magic)"
+                    ]
+                  },
+                  "variables": [
+                    {
+                      "id": "target",
+                      "label": "target"
+                    },
+                    {
+                      "id": "i",
+                      "label": "i"
+                    },
+                    {
+                      "id": "magic",
+                      "label": "magic"
+                    },
+                    {
+                      "id": "max_magic",
+                      "label": "max_magic"
+                    }
+                  ],
+                  "display": {
+                    "variables": true,
+                    "arrows": false,
+                    "trace_table": true,
+                    "compact": true,
+                    "trace_initial": false
+                  },
+                  "steps": [
+                    {
+                      "label": "実行前",
+                      "targets": [],
+                      "values": {
+                        "target": null,
+                        "i": null,
+                        "magic": null,
+                        "max_magic": null
+                      },
+                      "explanation": "計算開始前。"
+                    },
+                    {
+                      "label": "対象を決定し最大値を初期化",
+                      "targets": [
+                        {
+                          "line": 4
+                        },
+                        {
+                          "line": 5
+                        }
+                      ],
+                      "values": {
+                        "target": 0,
+                        "i": null,
+                        "magic": null,
+                        "max_magic": 0
+                      },
+                      "explanation": "対象はAチーム。"
+                    },
+                    {
+                      "label": "Aチームを除外",
+                      "targets": [
+                        {
+                          "line": 6
+                        },
+                        {
+                          "line": 7
+                        }
+                      ],
+                      "values": {
+                        "target": 0,
+                        "i": 0,
+                        "magic": null,
+                        "max_magic": 0
+                      },
+                      "explanation": "対象自身なので計算しない。"
+                    },
+                    {
+                      "label": "Bチームとの比較",
+                      "targets": [
+                        {
+                          "line": 6
+                        },
+                        {
+                          "line": 7
+                        },
+                        {
+                          "line": 8
+                        },
+                        {
+                          "line": 9
+                        },
+                        {
+                          "line": 10
+                        }
+                      ],
+                      "values": {
+                        "target": 0,
+                        "i": 1,
+                        "magic": 3,
+                        "max_magic": 3
+                      },
+                      "explanation": "必要な勝利数は3。最大値は3。"
+                    },
+                    {
+                      "label": "Cチームとの比較",
+                      "targets": [
+                        {
+                          "line": 6
+                        },
+                        {
+                          "line": 7
+                        },
+                        {
+                          "line": 8
+                        },
+                        {
+                          "line": 9
+                        },
+                        {
+                          "line": 10
+                        }
+                      ],
+                      "values": {
+                        "target": 0,
+                        "i": 2,
+                        "magic": 6,
+                        "max_magic": 6
+                      },
+                      "explanation": "必要な勝利数は6。最大値は6。"
+                    },
+                    {
+                      "label": "Dチームとの比較",
+                      "targets": [
+                        {
+                          "line": 6
+                        },
+                        {
+                          "line": 7
+                        },
+                        {
+                          "line": 8
+                        },
+                        {
+                          "line": 9
+                        }
+                      ],
+                      "values": {
+                        "target": 0,
+                        "i": 3,
+                        "magic": 0,
+                        "max_magic": 6
+                      },
+                      "explanation": "必要な勝利数は0。最大値は6。"
+                    },
+                    {
+                      "label": "Eチームとの比較",
+                      "targets": [
+                        {
+                          "line": 6
+                        },
+                        {
+                          "line": 7
+                        },
+                        {
+                          "line": 8
+                        },
+                        {
+                          "line": 9
+                        }
+                      ],
+                      "values": {
+                        "target": 0,
+                        "i": 4,
+                        "magic": 0,
+                        "max_magic": 6
+                      },
+                      "explanation": "必要な勝利数は0。最大値は6。"
+                    },
+                    {
+                      "label": "Fチームとの比較",
+                      "targets": [
+                        {
+                          "line": 6
+                        },
+                        {
+                          "line": 7
+                        },
+                        {
+                          "line": 8
+                        },
+                        {
+                          "line": 9
+                        }
+                      ],
+                      "values": {
+                        "target": 0,
+                        "i": 5,
+                        "magic": 0,
+                        "max_magic": 6
+                      },
+                      "explanation": "必要な勝利数は0。最大値は6。"
+                    }
+                  ]
+                },
+                {
+                  "type": "step_trace",
+                  "title": "対象チームBの最大値更新",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "Team = [\"A\", \"B\", \"C\", \"D\", \"E\", \"F\"]",
+                      "Win = [70, 67, 65, 61, 58, 55]",
+                      "Rest = [10, 5, 10, 8, 9, 7]",
+                      "target = 【外部からの入力】",
+                      "max_magic = 0",
+                      "i を 0 から 要素数(Team) - 1 まで 1 ずつ増やしながら繰り返す:",
+                      "    もし i != target ならば:",
+                      "        magic = マジック計算(Win[target], Win[i], Rest[i])",
+                      "        もし magic > max_magic ならば:",
+                      "            max_magic = magic",
+                      "もし max_magic == 0 ならば:",
+                      "    表示する(\"優勝確定\")",
+                      "そうでなくもし max_magic > Rest[target] ならば:",
+                      "    表示する(\"マジック未点灯\")",
+                      "そうでなければ:",
+                      "    表示する(Team[target], \"チームのマジックは\", max_magic)"
+                    ]
+                  },
+                  "variables": [
+                    {
+                      "id": "target",
+                      "label": "target"
+                    },
+                    {
+                      "id": "i",
+                      "label": "i"
+                    },
+                    {
+                      "id": "magic",
+                      "label": "magic"
+                    },
+                    {
+                      "id": "max_magic",
+                      "label": "max_magic"
+                    }
+                  ],
+                  "display": {
+                    "variables": true,
+                    "arrows": false,
+                    "trace_table": true,
+                    "compact": true,
+                    "trace_initial": false
+                  },
+                  "steps": [
+                    {
+                      "label": "実行前",
+                      "targets": [],
+                      "values": {
+                        "target": null,
+                        "i": null,
+                        "magic": null,
+                        "max_magic": null
+                      },
+                      "explanation": "計算開始前。"
+                    },
+                    {
+                      "label": "対象を決定し最大値を初期化",
+                      "targets": [
+                        {
+                          "line": 4
+                        },
+                        {
+                          "line": 5
+                        }
+                      ],
+                      "values": {
+                        "target": 1,
+                        "i": null,
+                        "magic": null,
+                        "max_magic": 0
+                      },
+                      "explanation": "対象はBチーム。"
+                    },
+                    {
+                      "label": "Aチームとの比較",
+                      "targets": [
+                        {
+                          "line": 6
+                        },
+                        {
+                          "line": 7
+                        },
+                        {
+                          "line": 8
+                        },
+                        {
+                          "line": 9
+                        },
+                        {
+                          "line": 10
+                        }
+                      ],
+                      "values": {
+                        "target": 1,
+                        "i": 0,
+                        "magic": 14,
+                        "max_magic": 14
+                      },
+                      "explanation": "必要な勝利数は14。最大値は14。"
+                    },
+                    {
+                      "label": "Bチームを除外",
+                      "targets": [
+                        {
+                          "line": 6
+                        },
+                        {
+                          "line": 7
+                        }
+                      ],
+                      "values": {
+                        "target": 1,
+                        "i": 1,
+                        "magic": null,
+                        "max_magic": 14
+                      },
+                      "explanation": "対象自身なので計算しない。"
+                    },
+                    {
+                      "label": "Cチームとの比較",
+                      "targets": [
+                        {
+                          "line": 6
+                        },
+                        {
+                          "line": 7
+                        },
+                        {
+                          "line": 8
+                        },
+                        {
+                          "line": 9
+                        }
+                      ],
+                      "values": {
+                        "target": 1,
+                        "i": 2,
+                        "magic": 9,
+                        "max_magic": 14
+                      },
+                      "explanation": "必要な勝利数は9。最大値は14。"
+                    },
+                    {
+                      "label": "Dチームとの比較",
+                      "targets": [
+                        {
+                          "line": 6
+                        },
+                        {
+                          "line": 7
+                        },
+                        {
+                          "line": 8
+                        },
+                        {
+                          "line": 9
+                        }
+                      ],
+                      "values": {
+                        "target": 1,
+                        "i": 3,
+                        "magic": 3,
+                        "max_magic": 14
+                      },
+                      "explanation": "必要な勝利数は3。最大値は14。"
+                    },
+                    {
+                      "label": "Eチームとの比較",
+                      "targets": [
+                        {
+                          "line": 6
+                        },
+                        {
+                          "line": 7
+                        },
+                        {
+                          "line": 8
+                        },
+                        {
+                          "line": 9
+                        }
+                      ],
+                      "values": {
+                        "target": 1,
+                        "i": 4,
+                        "magic": 1,
+                        "max_magic": 14
+                      },
+                      "explanation": "必要な勝利数は1。最大値は14。"
+                    },
+                    {
+                      "label": "Fチームとの比較",
+                      "targets": [
+                        {
+                          "line": 6
+                        },
+                        {
+                          "line": 7
+                        },
+                        {
+                          "line": 8
+                        },
+                        {
+                          "line": 9
+                        }
+                      ],
+                      "values": {
+                        "target": 1,
+                        "i": 5,
+                        "magic": 0,
+                        "max_magic": 14
+                      },
+                      "explanation": "必要な勝利数は0。最大値は14。"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則④：「具体例」を「一般的な処理」に置き換える",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "繰り返される処理を見つける"
+                },
+                {
+                  "type": "code",
+                  "language": "pseudocode",
+                  "start_line": 1,
+                  "line_numbers": false,
+                  "indent_style": "scope",
+                  "indent_size": 4,
+                  "lines": [
+                    "magic_b = マジック計算(Win[0], Win[1], Rest[1])",
+                    "magic_c = マジック計算(Win[0], Win[2], Rest[2])",
+                    "magic_d = マジック計算(Win[0], Win[3], Rest[3])",
+                    "magic_e = マジック計算(Win[0], Win[4], Rest[4])",
+                    "magic_f = マジック計算(Win[0], Win[5], Rest[5])"
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "これらのコードを比較すると、変化している部分と変化していない部分があることに気付く。変化する添字を変数iに置き換えることで、同じコードを繰り返し利用できるようになる。"
+                },
+                {
+                  "type": "code",
+                  "language": "pseudocode",
+                  "start_line": 1,
+                  "line_numbers": false,
+                  "indent_style": "scope",
+                  "indent_size": 4,
+                  "lines": [
+                    "i を 1 から 5 まで 1 ずつ増やしながら繰り返す:",
+                    "    magic = マジック計算(Win[0], Win[i], Rest[i])"
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "この段階ではAチームを対象とする計算だけを行っている。また、最大値を保存する処理はまだ含めていない。"
+                },
+                {
+                  "type": "text",
+                  "content": "対象チームも変数に置き換える"
+                },
+                {
+                  "type": "text",
+                  "content": "BチームやCチームについても計算できるようにするためには、固定されていた添字0も変数targetに置き換える必要がある。ただし、対象チームが変わることによって、どのチームを計算対象から除外するのかも考える必要がある。"
+                },
+                {
+                  "type": "text",
+                  "content": "特定の要素だけを除外する"
+                },
+                {
+                  "type": "text",
+                  "content": "Aチームを対象とする場合には添字0を除外する。Cチームを対象とする場合には添字2を除外する。i!=targetという条件を利用することで、対象チームがどのチームであっても、対象チーム自身との計算を行わないようにできる。"
+                },
+                {
+                  "type": "code",
+                  "language": "pseudocode",
+                  "start_line": 1,
+                  "line_numbers": false,
+                  "indent_style": "scope",
+                  "indent_size": 4,
+                  "lines": [
+                    "i を 0 から 要素数(Team) - 1 まで 1 ずつ増やしながら繰り返す:",
+                    "    もし i != target ならば:",
+                    "        magic = マジック計算(Win[target], Win[i], Rest[i])"
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "特定の数値を変数に置き換えるだけでなく、条件式についても一般化することが重要である。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION4｜この問題から学べること",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "最大値を取得する処理パターン"
+            },
+            {
+              "type": "text",
+              "content": "今回の処理の本質は、優勝マジックの計算にあるわけではない。複数の値を順番に調べ、その中で最も大きな値を取得することにある。テストの最高得点、商品の最大売上金額、最高気温、商品の組合せによる最大利益などにも利用できる。問題のテーマが変わっても、必要となる処理が共通している場合があるため、どのような処理パターンが使われているのかにも注目しよう。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "Team = [\"A\", \"B\", \"C\", \"D\", \"E\", \"F\"]",
+                "Win = [70, 67, 65, 61, 58, 55]",
+                "Rest = [10, 5, 10, 8, 9, 7]",
+                "target = 0",
+                "max_magic = 0",
+                "i を 0 から 要素数(Team) - 1 まで 1 ずつ増やしながら繰り返す:",
+                "    もし i != target ならば:",
+                "        magic = マジック計算(Win[target], Win[i], Rest[i])",
+                "        もし magic > max_magic ならば:",
+                "            max_magic = magic",
+                "表示する(Team[target], \"チームのマジックは\", max_magic)"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "今回の問題では、マジック計算の戻り値が必ず0以上となるため、max_magicの初期値を0にしている。しかし、負の値を含むデータの最大値を求める場合には、初期値を0にすると正しく計算できないことがある。例えばData=[-8,-3,-5]の場合、初期値を0にすると結果が0となってしまう。配列に少なくとも一つの要素が存在する場合には、最初の要素を初期値とする方法がある。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": false,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "Data = [-8, -3, -5]",
+                "max_value = Data[0]",
+                "i を 1 から 要素数(Data) - 1 まで 1 ずつ増やしながら繰り返す:",
+                "    もし Data[i] > max_value ならば:",
+                "        max_value = Data[i]",
+                "表示する(max_value)"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "最大値や最小値を求める際には、扱うデータの範囲を考慮して初期値を設定することが重要である。"
+            },
+            {
+              "type": "text",
+              "content": "最大値と、それに対応する情報を同時に取得する"
+            },
+            {
+              "type": "text",
+              "content": "最大値がどのチームとの比較によって得られたのかも知りたい場合には、最大値を更新する際に、そのときの添字も保存すればよい。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": false,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "max_magic = 0",
+                "rival = -1",
+                "i を 0 から 要素数(Team) - 1 まで 1 ずつ増やしながら繰り返す:",
+                "    もし i != target ならば:",
+                "        magic = マジック計算(Win[target], Win[i], Rest[i])",
+                "        もし magic > max_magic ならば:",
+                "            max_magic = magic",
+                "            rival = i"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "Aチームの場合、最終的にmax_magic=6、rival=2となる。Team[rival]を取得することでCチームを特定できる。正の最大値が複数存在する場合には、最初にその最大値を記録したチームの添字が保存される。"
+            },
+            {
+              "type": "text",
+              "content": "すべての相手との計算結果が0の場合には、rivalは初期値の-1のままとなる。その場合に存在しない添字の要素を取得しないよう、表示する際には条件分岐を利用する。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": false,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "もし rival != -1 ならば:",
+                "    表示する(\"対象となる相手は\", Team[rival])",
+                "そうでなければ:",
+                "    表示する(\"優勝確定\")"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "最大の売上金額と商品名、最高得点と生徒名などを同時に取得する場合にも利用できる。"
+            },
+            {
+              "type": "text",
+              "content": "計算結果が実現可能かどうかを考える"
+            },
+            {
+              "type": "text",
+              "content": "プログラムによって計算結果を得ることができても、その結果が実際に実現できるとは限らない。今回の問題では、必要な勝利数を計算した後に、対象チームの残り試合数と比較した。例えば、商品を製造するために必要な材料の量を計算した場合には、実際にその量の材料を確保できるかどうかを考える必要がある。"
+            },
+            {
+              "type": "text",
+              "content": "計算することと、計算結果を評価することは別の処理である。これはプログラミングだけでなく、情報Ⅰのモデル化とシミュレーションにもつながる重要な考え方である。"
+            },
+            {
+              "type": "table",
+              "style": "standard",
+              "headers": [
+                "相手",
+                "magic",
+                "max_magic",
+                "rival"
+              ],
+              "rows": [
+                [
+                  "初期",
+                  "―",
+                  "0",
+                  "-1"
+                ],
+                [
+                  "B",
+                  "3",
+                  "3",
+                  "1"
+                ],
+                [
+                  "C",
+                  "6",
+                  "6",
+                  "2"
+                ],
+                [
+                  "D",
+                  "0",
+                  "6",
+                  "2"
+                ],
+                [
+                  "E",
+                  "0",
+                  "6",
+                  "2"
+                ],
+                [
+                  "F",
+                  "0",
+                  "6",
+                  "2"
+                ]
+              ],
+              "caption": "最大値と添字の同時取得"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

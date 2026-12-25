@@ -1,0 +1,632 @@
+{
+  "version": 1,
+  "material_series": "preexam_2027_basic",
+  "material_code": "PB28",
+  "material_title": "得点データの集計",
+  "material_difficulty": 4,
+  "question": {
+    "text": "得点データの集計",
+    "hint": "新しく取得した得点と、それまでに求めた最高点・最低点を比較している部分に注目しよう。比較する変数と更新する変数の役割を考えてみよう。",
+    "content_blocks": {
+      "version": 1,
+      "blocks": [
+        {
+          "type": "text",
+          "content": "ハルトさんのクラスでは、50人の生徒が100点満点のテストを受けた。\nハルトさんは、テストの結果を分析するために、次の五つの情報を求めるプログラムを作成することにした。\n・50人の得点の合計\n・平均点\n・最高点\n・最低点\n・得点ごとの人数\n50人の生徒の得点は、配列Tensuに格納されている。また、得点ごとの人数を格納するために、配列Ninzuを用意する。\n配列Ninzuでは、添字と得点が対応している。例えば、Ninzu[80]には80点を取った生徒の人数を格納する。"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "headers": [
+            "添字",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "…",
+            "49"
+          ],
+          "rows": [
+            [
+              "Tensu",
+              82,
+              90,
+              56,
+              90,
+              72,
+              "…",
+              65
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "要素数：50。"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "headers": [
+            "添字",
+            "0",
+            "1",
+            "…",
+            "80",
+            "81",
+            "…",
+            "100"
+          ],
+          "rows": [
+            [
+              "Ninzu",
+              0,
+              0,
+              "…",
+              0,
+              0,
+              "…",
+              0
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "要素数：101。添字が得点、格納値がその得点を取った人数に対応する。"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさん：合計点を求めるためには、配列Tensuの要素を先頭から順番に取得して、得点を加えていけばよいですね。\n先生：そうですね。得点を取得した際に、その得点がそれまでの最高点や最低点と比べてどうなっているかも調べられそうですね。\nハルトさん：なるほど。同じ繰り返しの中で、合計点、最高点、最低点を求めることができるのですね。\n先生：さらに、取得した得点に対応する配列Ninzuの要素を更新すれば、得点ごとの人数も求めることができますね。"
+        },
+        {
+          "type": "text",
+          "content": "そこで、ハルトさんは次の手順で処理を行うことにした。\n①各変数と配列Ninzuを初期化する。\n②配列Tensuから生徒の得点を順番に取得する。\n③取得した得点を、それまでの得点の合計に加える。\n④取得した得点と、それまでの最高点・最低点を比較し、必要に応じて更新する。\n⑤取得した得点に対応する配列Ninzuの要素の値を1増やす。\n⑥全員の得点について調べた後、平均点を求める。\n⑦平均点、最高点、最低点を表示する。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "# Tensuには50人の得点が格納されている",
+            "# Ninzuの101個の要素には0が格納されている",
+            "souwa = 0",
+            "saikou = 0",
+            "saitei = 100",
+            "heikin = 0",
+            "bango を 0 から 要素数(Tensu) - 1 まで 1 ずつ増やしながら繰り返す:",
+            "    s = Tensu[bango]",
+            "    souwa = {{blank:A}} s",
+            "    もし s > {{blank:B}} ならば:",
+            "        {{blank:C}} = s",
+            "    もし s < {{blank:D}} ならば:",
+            "        {{blank:E}} = s",
+            "    Ninzu[s] = Ninzu[s] + 1",
+            "heikin = souwa / 要素数(Tensu)",
+            "表示する(\"平均点は\", heikin, \"点です\")",
+            "表示する(\"最高点は\", saikou, \"点です\")",
+            "表示する(\"最低点は\", saitei, \"点です\")"
+          ],
+          "blanks": [
+            {
+              "id": "A",
+              "label": "ア",
+              "size": "medium"
+            },
+            {
+              "id": "B",
+              "label": "イ",
+              "size": "medium"
+            },
+            {
+              "id": "C",
+              "label": "ウ",
+              "size": "medium"
+            },
+            {
+              "id": "D",
+              "label": "エ",
+              "size": "medium"
+            },
+            {
+              "id": "E",
+              "label": "オ",
+              "size": "medium"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "得点は0以上100以下の整数とする。"
+        },
+        {
+          "type": "text",
+          "content": "空欄ア～オに入れるものとして最も適当なものを、次の解答群からそれぞれ選べ。"
+        }
+      ]
+    }
+  },
+  "response_spec": {
+    "version": 1,
+    "blanks": [
+      {
+        "id": "A",
+        "label": "ア",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "B",
+        "label": "イ",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "C",
+        "label": "ウ",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "D",
+        "label": "エ",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "E",
+        "label": "オ",
+        "answer_group_key": "G01"
+      }
+    ]
+  },
+  "choices": [
+    {
+      "answer_group_key": "G01",
+      "option_key": "0",
+      "choice": "0",
+      "commentary": "0は初期値として用いるが、累積加算や最高点・最低点を保持する変数にはならない。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "1",
+      "choice": "1",
+      "commentary": "1は人数を1人増やす処理で使用できるが、ここで求める合計点・最高点・最低点を保持する式ではない。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "2",
+      "choice": "souwa",
+      "commentary": "souwaは現在までの合計点。09行目では新しい得点を加えるため演算子+も必要である。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "3",
+      "choice": "saikou",
+      "commentary": "現在の得点と、それまでの最高点を比較するため、③ saikou が適切。\n新しい最高点をsaikouに代入するため、③ saikou が適切。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "4",
+      "choice": "saitei",
+      "commentary": "現在の得点と、それまでの最低点を比較するため、④ saitei が適切。\n新しい最低点をsaiteiに代入するため、④ saitei が適切。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "5",
+      "choice": "heikin",
+      "commentary": "heikinは平均点を求めるための変数。比較・更新する最高点や最低点の変数とは異なる。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "6",
+      "choice": "s",
+      "commentary": "sは今回取得した生徒の得点。累積値やこれまでの最高点・最低点を保存する変数ではない。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "7",
+      "choice": "s + 1",
+      "commentary": "s + 1は現在の得点に1を加える式。得点を合計する処理や最高点・最低点を管理する処理には適さない。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "8",
+      "choice": "s - 1",
+      "commentary": "s - 1は現在の得点から1を引く式。合計点・最高点・最低点を求める処理には適さない。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "9",
+      "choice": "souwa +",
+      "commentary": "それまでの合計点に新しい得点を加えるため、⑨ souwa + が適切。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "10",
+      "choice": "souwa -",
+      "commentary": "souwa - は得点を減算する式。得点の合計には加算を使用する。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "11",
+      "choice": "souwa *",
+      "commentary": "souwa * は乗算する式。合計点の計算には適さない。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "12",
+      "choice": "souwa ÷",
+      "commentary": "souwa ÷ は整数除算する式。合計点の計算には適さない。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "13",
+      "choice": "souwa %",
+      "commentary": "souwa % は余りを求める式。合計点の計算には適さない。"
+    }
+  ],
+  "answer": {
+    "correct_responses": {
+      "A": "9",
+      "B": "3",
+      "C": "3",
+      "D": "4",
+      "E": "4"
+    },
+    "content_blocks": {
+      "version": 1,
+      "explanation_layout": "four_principles",
+      "blocks": [
+        {
+          "type": "section",
+          "title": "SECTION1｜正解・重要ポイント",
+          "collapsible": false,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "ア：⑨ souwa +\nイ：③ saikou\nウ：③ saikou\nエ：④ saitei\nオ：④ saitei"
+            },
+            {
+              "type": "text",
+              "content": "一つの繰り返し構文の中で、複数の目的を持つ処理を行うことができる。\nまた、最大値や最小値を求める際には、それまでに求めた値と新たに取得した値を比較し、必要に応じて変数を更新する。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "# Tensuには50人の得点が格納されている",
+                "# Ninzuの101個の要素には0が格納されている",
+                "souwa = 0",
+                "saikou = 0",
+                "saitei = 100",
+                "heikin = 0",
+                "bango を 0 から 要素数(Tensu) - 1 まで 1 ずつ増やしながら繰り返す:",
+                "    s = Tensu[bango]",
+                "    souwa = souwa + s",
+                "    もし s > saikou ならば:",
+                "        saikou = s",
+                "    もし s < saitei ならば:",
+                "        saitei = s",
+                "    Ninzu[s] = Ninzu[s] + 1",
+                "heikin = souwa / 要素数(Tensu)",
+                "表示する(\"平均点は\", heikin, \"点です\")",
+                "表示する(\"最高点は\", saikou, \"点です\")",
+                "表示する(\"最低点は\", saitei, \"点です\")"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION2｜4原則に基づく解説",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "section",
+              "title": "原則①：何を解決したいのかをつかむ",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "今回の目的は、生徒の得点データから、分析に必要な情報を求めることである。例えば、5人分の得点データ[82,90,56,90,72]について、合計点、平均点、最高点、最低点、得点ごとの人数を求めることを考えてみよう。"
+                },
+                {
+                  "type": "text",
+                  "content": "合計点：390点\n平均点：78点\n最高点：90点\n最低点：56点\n56点：1人\n72点：1人\n82点：1人\n90点：2人\nその他の得点：0人"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則②：「やろうとしていること」をコードから見つけよう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "今回は、繰り返しの中に複数の処理が含まれている。まずは、それぞれの処理がコードのどこに対応しているのかを確認しよう。特に10～11行目と12～13行目では、比較する処理と、条件が成立した場合に更新する処理がセットになっている。"
+                },
+                {
+                  "type": "code_link",
+                  "title": "問題文の処理とコードの対応",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "# Tensuには50人の得点が格納されている",
+                      "# Ninzuの101個の要素には0が格納されている",
+                      "souwa = 0",
+                      "saikou = 0",
+                      "saitei = 100",
+                      "heikin = 0",
+                      "bango を 0 から 要素数(Tensu) - 1 まで 1 ずつ増やしながら繰り返す:",
+                      "    s = Tensu[bango]",
+                      "    souwa = souwa + s",
+                      "    もし s > saikou ならば:",
+                      "        saikou = s",
+                      "    もし s < saitei ならば:",
+                      "        saitei = s",
+                      "    Ninzu[s] = Ninzu[s] + 1",
+                      "heikin = souwa / 要素数(Tensu)",
+                      "表示する(\"平均点は\", heikin, \"点です\")",
+                      "表示する(\"最高点は\", saikou, \"点です\")",
+                      "表示する(\"最低点は\", saitei, \"点です\")"
+                    ]
+                  },
+                  "items": [
+                    {
+                      "id": "p1",
+                      "label": "各変数を初期化する",
+                      "targets": [
+                        {
+                          "line": 3
+                        },
+                        {
+                          "line": 4
+                        },
+                        {
+                          "line": 5
+                        },
+                        {
+                          "line": 6
+                        }
+                      ],
+                      "explanation": "各変数を初期化する処理を確認する。"
+                    },
+                    {
+                      "id": "p2",
+                      "label": "生徒の得点を順番に取得する",
+                      "targets": [
+                        {
+                          "line": 7
+                        },
+                        {
+                          "line": 8
+                        }
+                      ],
+                      "explanation": "生徒の得点を順番に取得する処理を確認する。"
+                    },
+                    {
+                      "id": "p3",
+                      "label": "得点を合計に加える",
+                      "targets": [
+                        {
+                          "line": 9
+                        }
+                      ],
+                      "explanation": "得点を合計に加える処理を確認する。"
+                    },
+                    {
+                      "id": "p4",
+                      "label": "最高点を調べ、必要に応じて更新する",
+                      "targets": [
+                        {
+                          "line": 10
+                        },
+                        {
+                          "line": 11
+                        }
+                      ],
+                      "explanation": "最高点を調べ、必要に応じて更新する処理を確認する。"
+                    },
+                    {
+                      "id": "p5",
+                      "label": "最低点を調べ、必要に応じて更新する",
+                      "targets": [
+                        {
+                          "line": 12
+                        },
+                        {
+                          "line": 13
+                        }
+                      ],
+                      "explanation": "最低点を調べ、必要に応じて更新する処理を確認する。"
+                    },
+                    {
+                      "id": "p6",
+                      "label": "得点ごとの人数を増やす",
+                      "targets": [
+                        {
+                          "line": 14
+                        }
+                      ],
+                      "explanation": "得点ごとの人数を増やす処理を確認する。"
+                    },
+                    {
+                      "id": "p7",
+                      "label": "平均点を求める",
+                      "targets": [
+                        {
+                          "line": 15
+                        }
+                      ],
+                      "explanation": "平均点を求める処理を確認する。"
+                    },
+                    {
+                      "id": "p8",
+                      "label": "集計結果を表示する",
+                      "targets": [
+                        {
+                          "line": 16
+                        },
+                        {
+                          "line": 17
+                        },
+                        {
+                          "line": 18
+                        }
+                      ],
+                      "explanation": "集計結果を表示する処理を確認する。"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "最高点と最低点の処理では、比較する変数と更新する変数が一致していることにも注目しよう。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則③：図やトレース表を書こう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "最初の状態では、saikouに0、saiteiに100が代入されている。最初の得点が82点であれば、82 > 0と82 < 100はともに成立する。そのため、最高点も最低点も82点となる。次に90点を取得すると、最高点は90点に更新されるが、最低点は82点のままとなる。"
+                },
+                {
+                  "type": "text",
+                  "content": "14行目のNinzu[s] = Ninzu[s] + 1に注目しよう。取得した得点が90点の場合、sには90が代入されている。そのためNinzu[90]の値を1増やす。さらに別の生徒の得点も90点であれば、再びNinzu[90]の値を1増やす。こうすることで、同じ得点を取った生徒の人数を数えることができる。"
+                },
+                {
+                  "type": "text",
+                  "content": "各変数と配列の変化をトレース表にまとめる。繰り返し終了後に合計点を要素数で割ることで平均点を求める。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "bango",
+                    "s",
+                    "souwa",
+                    "saikou",
+                    "saitei",
+                    "人数の更新"
+                  ],
+                  "rows": [
+                    [
+                      "―",
+                      "―",
+                      "0",
+                      "0",
+                      "100",
+                      "初期化"
+                    ],
+                    [
+                      "0",
+                      "82",
+                      "82",
+                      "82",
+                      "82",
+                      "Ninzu[82]=1"
+                    ],
+                    [
+                      "1",
+                      "90",
+                      "172",
+                      "90",
+                      "82",
+                      "Ninzu[90]=1"
+                    ],
+                    [
+                      "2",
+                      "56",
+                      "228",
+                      "90",
+                      "56",
+                      "Ninzu[56]=1"
+                    ],
+                    [
+                      "3",
+                      "90",
+                      "318",
+                      "90",
+                      "56",
+                      "Ninzu[90]=2"
+                    ],
+                    [
+                      "4",
+                      "72",
+                      "390",
+                      "90",
+                      "56",
+                      "Ninzu[72]=1"
+                    ]
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "heikin = 390 / 5 = 78"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則④：「具体例」を「一般的な処理」に置き換える",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "今回のプログラムでは、50人の得点を一度ずつ取得することで、合計点、最高点、最低点、得点ごとの人数を求めている。それぞれを別の繰り返しで求める場合には、各処理で50回ずつ、合計200回の得点データの取得が必要となる。一つの繰り返しにまとめた場合には、得点データの取得回数を50回に減らすことができる。ただし、合計や比較などの処理そのものがすべて4分の1になるわけではない。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION4｜この問題から学べること",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "得点、サイコロの目、商品番号など、取得した値が一定範囲の整数である場合には、その値を添字として利用して個数を集計することができる。"
+            },
+            {
+              "type": "text",
+              "content": "Saikoro = [3,1,5,3,6,2,3,4,1,5]\nサイコロを10回振った結果から、それぞれの目が出た回数を求める。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "Count = [0, 0, 0, 0, 0, 0, 0]",
+                "i を 0 から 要素数(Saikoro) - 1 まで 1 ずつ増やしながら繰り返す:",
+                "    s = Saikoro[i]",
+                "    Count[s] = Count[s] + 1"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

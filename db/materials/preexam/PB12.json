@@ -1,0 +1,610 @@
+{
+  "version": 1,
+  "material_series": "preexam_2027_basic",
+  "material_code": "PB12",
+  "material_title": "配列を利用した名簿作成",
+  "material_difficulty": 2,
+  "question": {
+    "text": "配列を利用した名簿作成",
+    "hint": "10個の要素を持つ配列の最後の添字はいくつだろうか。また、名前を1名分登録するたびに登録済みの人数はどのように変化するだろうか。",
+    "content_blocks": {
+      "version": 1,
+      "blocks": [
+        {
+          "type": "text",
+          "content": "ハルトさんは、10名分の名前を登録する名簿作成プログラムを作成することにした。\n名前は配列Listsに格納する。配列にはあらかじめ10個の要素を用意し、すべての要素に空文字列を代入しておく。"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "headers": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ],
+          "rows": [
+            [
+              "\"\"",
+              "\"\"",
+              "\"\"",
+              "\"\"",
+              "\"\"",
+              "\"\"",
+              "\"\"",
+              "\"\"",
+              "\"\"",
+              "\"\""
+            ]
+          ],
+          "caption": "登録前の配列Lists（添字0～9）"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさんは、次の処理を繰り返すことで名簿を作成できると考えた。\n1. 登録する名前を入力するように促す。\n2. 入力された名前を、配列の先頭から順番に格納する。\n3. 名前を1名分格納するごとに、登録済みの人数を1増やす。\n10名分の名前の登録が終了した後、登録済みの人数を表示する。\nなお、入力される名前は空文字列ではないものとする。\nハルトさんは、配列の添字として変数xを、登録済みの人数を記録するために変数countを使用し、次のプログラムを作成した。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "count = 0",
+            "Lists = [\"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\"]",
+            "x を 0 から {{blank:A}} まで 1 ずつ増やしながら繰り返す:",
+            "    表示する(\"登録する名前は？\")",
+            "    Lists[x] = 【外部からの入力】",
+            "    count = {{blank:B}}",
+            "表示する(\"名簿に載っているのは\", count, \"人です\")"
+          ],
+          "blanks": [
+            {
+              "id": "A",
+              "label": "ア",
+              "size": "medium"
+            },
+            {
+              "id": "B",
+              "label": "イ",
+              "size": "medium"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "【最終的な実行結果】名簿に載っているのは10人です\n空欄ア、イに入れるものとして最も適当なものを、それぞれの解答群から選べ。"
+        }
+      ]
+    }
+  },
+  "response_spec": {
+    "version": 1,
+    "blanks": [
+      {
+        "id": "A",
+        "label": "ア",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "B",
+        "label": "イ",
+        "answer_group_key": "G02"
+      }
+    ]
+  },
+  "choices": [
+    {
+      "answer_group_key": "G01",
+      "option_key": "0",
+      "choice": "1",
+      "commentary": "添字0、1の2個の要素にしか名前を格納できない。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "1",
+      "choice": "9",
+      "commentary": "添字0～9の10個の要素に名前を格納できる。正解。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "2",
+      "choice": "10",
+      "commentary": "11回繰り返すことになり、配列に存在しない添字10を指定してしまう。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "3",
+      "choice": "11",
+      "commentary": "12回繰り返す条件となり、配列の範囲を超えてしまう。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "0",
+      "choice": "count + 1",
+      "commentary": "登録するたびに人数を1増やす。正解。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "1",
+      "choice": "count - 1",
+      "commentary": "登録するたびに人数が1減ってしまう。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "2",
+      "choice": "count + x",
+      "commentary": "添字の値を累積加算するため、最終的に45となる。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "3",
+      "choice": "x",
+      "commentary": "添字をそのまま代入するため、最終的に9となる。"
+    }
+  ],
+  "answer": {
+    "correct_responses": {
+      "A": "1",
+      "B": "0"
+    },
+    "content_blocks": {
+      "version": 1,
+      "explanation_layout": "four_principles",
+      "blocks": [
+        {
+          "type": "section",
+          "title": "SECTION1｜正解・重要ポイント",
+          "collapsible": false,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "正解はア①、イ⓪である。10個の要素を持つ配列の添字は0～9である。また、登録済みの人数は、名前を格納するたびに1ずつ増やす必要がある。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "count = 0",
+                "Lists = [\"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\"]",
+                "x を 0 から 9 まで 1 ずつ増やしながら繰り返す:",
+                "    表示する(\"登録する名前は？\")",
+                "    Lists[x] = 【外部からの入力】",
+                "    count = count + 1",
+                "表示する(\"名簿に載っているのは\", count, \"人です\")"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION2｜4原則に基づく解説",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "section",
+              "title": "原則①：何を解決したいのかをつかむ",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "10名分の名前を配列に格納し、登録済みの人数を表示することが目的である。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "0",
+                    "1",
+                    "2",
+                    "3",
+                    "4",
+                    "5",
+                    "6",
+                    "7",
+                    "8",
+                    "9"
+                  ],
+                  "rows": [
+                    [
+                      "佐藤",
+                      "鈴木",
+                      "高橋",
+                      "田中",
+                      "伊藤",
+                      "渡辺",
+                      "山本",
+                      "中村",
+                      "小林",
+                      "加藤"
+                    ]
+                  ],
+                  "caption": "登録後の配列Listsの例"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則②：「やろうとしていること」をコードから見つけよう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "問題文の処理表現をタップし、対応するコードを確認しよう。"
+                },
+                {
+                  "type": "code_link",
+                  "title": "問題文の処理とコードの対応",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "count = 0",
+                      "Lists = [\"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\"]",
+                      "x を 0 から 9 まで 1 ずつ増やしながら繰り返す:",
+                      "    表示する(\"登録する名前は？\")",
+                      "    Lists[x] = 【外部からの入力】",
+                      "    count = count + 1",
+                      "表示する(\"名簿に載っているのは\", count, \"人です\")"
+                    ]
+                  },
+                  "items": [
+                    {
+                      "id": "p1",
+                      "label": "登録済みの人数を記録する",
+                      "targets": [
+                        {
+                          "line": 1
+                        }
+                      ],
+                      "explanation": "登録前は0人なので、countの初期値を0とする。"
+                    },
+                    {
+                      "id": "p2",
+                      "label": "あらかじめ10個の要素を用意する",
+                      "targets": [
+                        {
+                          "line": 2
+                        }
+                      ],
+                      "explanation": "10名分の名前を格納できる配列を用意する。"
+                    },
+                    {
+                      "id": "p3",
+                      "label": "10名分の名前を登録する",
+                      "targets": [
+                        {
+                          "line": 3
+                        }
+                      ],
+                      "explanation": "添字xを0から9まで変化させることで、処理を10回実行する。"
+                    },
+                    {
+                      "id": "p4",
+                      "label": "登録する名前を入力するように促す",
+                      "targets": [
+                        {
+                          "line": 4
+                        }
+                      ],
+                      "explanation": "繰り返し処理の中で入力を促すメッセージを表示する。"
+                    },
+                    {
+                      "id": "p5",
+                      "label": "入力された名前を配列の先頭から順番に格納する",
+                      "targets": [
+                        {
+                          "line": 3
+                        },
+                        {
+                          "line": 5
+                        }
+                      ],
+                      "explanation": "xが0、1、2と変化するため、Lists[0]、Lists[1]、Lists[2]の順に名前を格納できる。"
+                    },
+                    {
+                      "id": "p6",
+                      "label": "登録済みの人数を1増やす",
+                      "targets": [
+                        {
+                          "line": 6
+                        }
+                      ],
+                      "explanation": "名前を1名分格納するたびにcountを1増やす。"
+                    },
+                    {
+                      "id": "p7",
+                      "label": "登録が終了した後、登録済みの人数を表示する",
+                      "targets": [
+                        {
+                          "line": 7
+                        }
+                      ],
+                      "explanation": "繰り返し処理の外側で最終的なcountの値を表示する。"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "特に注目したいのは03行目と05行目の関係である。変数を配列の添字として使用することで、繰り返し処理のたびに異なる要素へアクセスできる。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "xの値",
+                    "格納する場所",
+                    "登録する名前"
+                  ],
+                  "rows": [
+                    [
+                      "0",
+                      "Lists[0]",
+                      "佐藤"
+                    ],
+                    [
+                      "1",
+                      "Lists[1]",
+                      "鈴木"
+                    ],
+                    [
+                      "2",
+                      "Lists[2]",
+                      "高橋"
+                    ],
+                    [
+                      "3",
+                      "Lists[3]",
+                      "田中"
+                    ]
+                  ],
+                  "caption": "添字と格納場所"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則③：図やトレース表を書こう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "名前を登録した例から、配列と変数の値がどのように変化するか確認してみよう。トレース表から、名前を格納して人数を更新した直後にはcount = x + 1という関係が成立していることが分かる。添字は0から始まるが、人数は1人目から数えるためである。添字と要素数を混同しないことが重要である。"
+                },
+                {
+                  "type": "table",
+                  "style": "trace",
+                  "headers": [
+                    "処理",
+                    "x",
+                    "格納場所",
+                    "名前",
+                    "count"
+                  ],
+                  "rows": [
+                    [
+                      "実行前",
+                      "―",
+                      "―",
+                      "―",
+                      "0"
+                    ],
+                    [
+                      "1回目",
+                      "0",
+                      "Lists[0]",
+                      "佐藤",
+                      "1"
+                    ],
+                    [
+                      "2回目",
+                      "1",
+                      "Lists[1]",
+                      "鈴木",
+                      "2"
+                    ],
+                    [
+                      "3回目",
+                      "2",
+                      "Lists[2]",
+                      "高橋",
+                      "3"
+                    ],
+                    [
+                      "4回目",
+                      "3",
+                      "Lists[3]",
+                      "田中",
+                      "4"
+                    ],
+                    [
+                      "5回目",
+                      "4",
+                      "Lists[4]",
+                      "伊藤",
+                      "5"
+                    ],
+                    [
+                      "6回目",
+                      "5",
+                      "Lists[5]",
+                      "渡辺",
+                      "6"
+                    ],
+                    [
+                      "7回目",
+                      "6",
+                      "Lists[6]",
+                      "山本",
+                      "7"
+                    ],
+                    [
+                      "8回目",
+                      "7",
+                      "Lists[7]",
+                      "中村",
+                      "8"
+                    ],
+                    [
+                      "9回目",
+                      "8",
+                      "Lists[8]",
+                      "小林",
+                      "9"
+                    ],
+                    [
+                      "10回目",
+                      "9",
+                      "Lists[9]",
+                      "加藤",
+                      "10"
+                    ]
+                  ],
+                  "caption": "トレース表"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "登録した順番",
+                    "添字x",
+                    "登録済み人数count"
+                  ],
+                  "rows": [
+                    [
+                      "1人目",
+                      "0",
+                      "1"
+                    ],
+                    [
+                      "2人目",
+                      "1",
+                      "2"
+                    ],
+                    [
+                      "3人目",
+                      "2",
+                      "3"
+                    ],
+                    [
+                      "…",
+                      "…",
+                      "…"
+                    ],
+                    [
+                      "10人目",
+                      "9",
+                      "10"
+                    ]
+                  ],
+                  "caption": "添字と人数"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則④：「具体例」を「一般的な処理」に置き換える",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "10個の要素を持つ配列の場合、添字は0～9である。これを一般化すると、n個の要素を持つ配列の添字は0～n-1となる。配列の要素数を取得する関数を利用すれば、繰り返し処理を一般化できる。この書き方であれば、あらかじめ用意された配列の要素数が変わっても対応できる。"
+                },
+                {
+                  "type": "code",
+                  "language": "pseudocode",
+                  "start_line": 1,
+                  "line_numbers": false,
+                  "indent_style": "scope",
+                  "indent_size": 4,
+                  "lines": [
+                    "x を 0 から 要素数(Lists) - 1 まで 1 ずつ増やしながら繰り返す:",
+                    "    表示する(\"登録する名前は？\")",
+                    "    Lists[x] = 【外部からの入力】",
+                    "    count = count + 1"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION4｜この問題から学べること",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "配列と繰り返し処理を組み合わせると、配列のすべての要素を順番に処理できる。このような処理を、本教材ではインデックスループと呼ぶ。配列の要素を順番に処理するという考え方は、さまざまな処理に応用できる。今後の問題でも、繰り返し処理の変数が配列の添字として使用されていないか注目しよう。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": false,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "i を 0 から 要素数(Data) - 1 まで 1 ずつ増やしながら繰り返す:",
+                "    表示する(Data[i])"
+              ]
+            },
+            {
+              "type": "table",
+              "style": "standard",
+              "headers": [
+                "処理の目的",
+                "繰り返し処理の中で行うこと"
+              ],
+              "rows": [
+                [
+                  "データの登録",
+                  "Data[i]に値を代入する"
+                ],
+                [
+                  "データの表示",
+                  "Data[i]を表示する"
+                ],
+                [
+                  "合計の計算",
+                  "Data[i]の値を合計に加える"
+                ],
+                [
+                  "データの検索",
+                  "Data[i]の値を条件と比較する"
+                ],
+                [
+                  "最大値の取得",
+                  "Data[i]の値と現在の最大値を比較する"
+                ]
+              ],
+              "caption": "インデックスループの応用"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

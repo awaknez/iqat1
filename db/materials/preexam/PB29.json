@@ -1,0 +1,963 @@
+{
+  "version": 1,
+  "material_series": "preexam_2027_basic",
+  "material_code": "PB29",
+  "material_title": "最大公約数を求めるプログラム",
+  "material_difficulty": 4,
+  "question": {
+    "text": "最大公約数を求めるプログラム",
+    "hint": "ある整数で割り切れるとき、割った余りはどのような値になるかを考えよう。また、二つの条件がともに成立する必要があることに注目しよう。\n問題文には繰り返しを終了する条件が書かれている。コードに記述するのは繰り返しを継続する条件であることに注意しよう。",
+    "content_blocks": {
+      "version": 1,
+      "blocks": [
+        {
+          "type": "text",
+          "content": "ハルトさんが通う高校では、情報Ⅰの夏休みの課題として、自分で考えたプログラムを作成する課題が出された。\n数学が得意なハルトさんは、二つの正の整数の最大公約数を求めるプログラムを作成することにした。\nまず、具体例として22と55の最大公約数を求める方法を考えた。\n22と55の最大公約数は、小さい方の数である22以下である。そのため、1から22までの整数について、22と55の両方を割り切ることができるかを順番に調べればよい。"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "headers": [
+            "割る数",
+            "22を割った余り",
+            "55を割った余り",
+            "公約数"
+          ],
+          "rows": [
+            [
+              "1",
+              "0",
+              "0",
+              "○"
+            ],
+            [
+              "2",
+              "0",
+              "1",
+              "×"
+            ],
+            [
+              "3",
+              "1",
+              "1",
+              "×"
+            ],
+            [
+              "…",
+              "…",
+              "…",
+              "…"
+            ],
+            [
+              "5",
+              "2",
+              "0",
+              "×"
+            ],
+            [
+              "…",
+              "…",
+              "…",
+              "…"
+            ],
+            [
+              "11",
+              "0",
+              "0",
+              "○"
+            ],
+            [
+              "…",
+              "…",
+              "…",
+              "…"
+            ],
+            [
+              "22",
+              "0",
+              "11",
+              "×"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "ハルトさん：22と55の両方を割り切ることができる整数の中で、最も大きいものが最大公約数ですね。\n先生：そうですね。今回は小さい整数から順番に調べていますが、公約数が見つかるたびに、その値を変数に代入していくとどうなるでしょうか。\nハルトさん：最後まで調べれば、その変数には最も大きい公約数が残りますね。\nそこで、ハルトさんは22と55の最大公約数を求めるプログラムを作成した。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "num1 = 22",
+            "num2 = 55",
+            "gcd = 0",
+            "x を 1 から 最小値(22, 55) まで 1 ずつ増やしながら繰り返す:",
+            "    もし 22 % x == 0 and 55 % x == 0 ならば:",
+            "        gcd = x",
+            "表示する(gcd)"
+          ]
+        },
+        {
+          "type": "text",
+          "content": "関数 最小値(a, b) は、引数として指定された二つの値のうち、小さい方の値を返す関数である。"
+        },
+        {
+          "type": "text",
+          "content": "次にハルトさんは、22と55以外の正の整数についても最大公約数を求めることができるように、ソースコード1を改修した。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "num1 = 【外部からの入力】",
+            "num2 = 【外部からの入力】",
+            "gcd = 0",
+            "x を 1 から 最小値(num1, num2) まで 1 ずつ増やしながら繰り返す:",
+            "    もし num1 % x {{blank:A}} 0 {{blank:B}} num2 % x {{blank:C}} 0 ならば:",
+            "        gcd = x",
+            "表示する(gcd)"
+          ],
+          "blanks": [
+            {
+              "id": "A",
+              "label": "ア",
+              "size": "medium"
+            },
+            {
+              "id": "B",
+              "label": "イ",
+              "size": "medium"
+            },
+            {
+              "id": "C",
+              "label": "ウ",
+              "size": "medium"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "空欄ア～ウに入れるものとして最も適当なものを、次の解答群からそれぞれ選べ。 ただし、空欄アとウでは、余りが0と等しいことを直接判定する比較演算子を選ぶものとする。"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさんは、ソースコード2について、さらに改善できる点がないかを考えた。"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさん：このプログラムでは、入力された二つの整数のうち、小さい方の整数まで順番に調べています。例えば、入力された整数が12,000と15,000であれば、12,000回の繰り返し処理が必要になりますね。\n先生：そうですね。同じ最大公約数を求める場合でも、別のアルゴリズムを利用することで、繰り返しの回数を減らせるかもしれませんね。\nそこで、ハルトさんは数学で学んだユークリッドの互除法を利用することにした。"
+        },
+        {
+          "type": "text",
+          "content": "ユークリッドの互除法では、次の手順で二つの正の整数の最大公約数を求めることができる。\n①大きい方の整数を小さい方の整数で割った余りを求める。\n②大きい方の整数を、①で求めた余りに置き換える。\n③二つの整数のどちらかが0になるまで、①と②を繰り返す。二つの整数が等しい場合は、どちらか一方をもう一方で割った余りに置き換える。\n④どちらか一方が0になったとき、0でない方の整数が最大公約数となる。"
+        },
+        {
+          "type": "text",
+          "content": "初期状態：22,55\n55 % 22 = 11\n更新後：22,11\n22 % 11 = 0\n更新後：0,11\n最大公約数：11"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさんは、この方法を利用してソースコード2を改修した。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "num1 = 【外部からの入力】",
+            "num2 = 【外部からの入力】",
+            "gcd = 0",
+            "num1 >= 1 {{blank:D}} num2 >= 1 の間繰り返す:",
+            "    もし num1 < num2 ならば:",
+            "        num2 = {{blank:E}} % {{blank:F}}",
+            "    そうでなければ:",
+            "        num1 = {{blank:G}} % {{blank:H}}",
+            "もし num1 >= 1 ならば:",
+            "    gcd = {{blank:I}}",
+            "そうでなければ:",
+            "    gcd = {{blank:J}}",
+            "表示する(gcd)"
+          ],
+          "blanks": [
+            {
+              "id": "D",
+              "label": "エ",
+              "size": "medium"
+            },
+            {
+              "id": "E",
+              "label": "オ",
+              "size": "medium"
+            },
+            {
+              "id": "F",
+              "label": "カ",
+              "size": "medium"
+            },
+            {
+              "id": "G",
+              "label": "キ",
+              "size": "medium"
+            },
+            {
+              "id": "H",
+              "label": "ク",
+              "size": "medium"
+            },
+            {
+              "id": "I",
+              "label": "ケ",
+              "size": "medium"
+            },
+            {
+              "id": "J",
+              "label": "コ",
+              "size": "medium"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "空欄エ～コに入れるものとして最も適当なものを、次の解答群からそれぞれ選べ。"
+        },
+        {
+          "type": "text",
+          "content": "ソースコード2および3において入力する整数は、いずれも1以上の整数とする。"
+        }
+      ]
+    }
+  },
+  "response_spec": {
+    "version": 1,
+    "blanks": [
+      {
+        "id": "A",
+        "label": "ア",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "B",
+        "label": "イ",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "C",
+        "label": "ウ",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "D",
+        "label": "エ",
+        "answer_group_key": "G02"
+      },
+      {
+        "id": "E",
+        "label": "オ",
+        "answer_group_key": "G03"
+      },
+      {
+        "id": "F",
+        "label": "カ",
+        "answer_group_key": "G03"
+      },
+      {
+        "id": "G",
+        "label": "キ",
+        "answer_group_key": "G03"
+      },
+      {
+        "id": "H",
+        "label": "ク",
+        "answer_group_key": "G03"
+      },
+      {
+        "id": "I",
+        "label": "ケ",
+        "answer_group_key": "G03"
+      },
+      {
+        "id": "J",
+        "label": "コ",
+        "answer_group_key": "G03"
+      }
+    ]
+  },
+  "choices": [
+    {
+      "answer_group_key": "G01",
+      "option_key": "0",
+      "choice": "<",
+      "commentary": "余りが0未満か調べる条件では割り切れるかを判定できない。論理演算子でもない。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "1",
+      "choice": ">",
+      "commentary": "余りが0より大きい条件は割り切れない場合を表す。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "2",
+      "choice": "<=",
+      "commentary": "正の整数の剰余は0以上なので、この範囲に限れば余りが0以下という判定でも同じ結果になる。ただし、設問の指定では等しいことを直接判定する==を用いる。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "3",
+      "choice": ">=",
+      "commentary": "余りが0以上という条件は正の整数で割った場合、余りが0でなくても成立する。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "4",
+      "choice": "!=",
+      "commentary": "余りが0でない場合を判定するため、割り切れるかを調べる条件とは逆である。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "5",
+      "choice": "==",
+      "commentary": "割った余りが0であることを調べるため、⑤ == が適切。\n割った余りが0であることを調べるため、⑤ == が適切。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "6",
+      "choice": "and",
+      "commentary": "二つの整数の両方を割り切る必要があるため、⑥ and が適切。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "7",
+      "choice": "or",
+      "commentary": "orでは一方だけが割り切れる場合も成立する。公約数には両方が割り切れる必要がある。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "8",
+      "choice": "not",
+      "commentary": "notは一つの条件の真偽を反転する演算子であり、二つの条件を両方成立させるandとは異なる。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "0",
+      "choice": "and",
+      "commentary": "二つの整数がともに1以上の場合だけ繰り返すため、⓪ and が適切。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "1",
+      "choice": "or",
+      "commentary": "orでは片方が0でも繰り返してしまう。"
+    },
+    {
+      "answer_group_key": "G03",
+      "option_key": "0",
+      "choice": "0",
+      "commentary": "0は繰り返しの終了を表す値。剰余の計算には現在のnum1・num2を用い、最大公約数は0でない方を選ぶ。"
+    },
+    {
+      "answer_group_key": "G03",
+      "option_key": "1",
+      "choice": "1",
+      "commentary": "1は継続条件の下限であって、常に最大公約数になるわけではない。"
+    },
+    {
+      "answer_group_key": "G03",
+      "option_key": "2",
+      "choice": "num1",
+      "commentary": "num2をnum1で割った余りを求めるため、割る数として② num1 が適切。\nnum1がnum2以上であるため、割られる数として② num1 が適切。\nnum1が1以上である場合、num1が最大公約数となるため、② num1 が適切。"
+    },
+    {
+      "answer_group_key": "G03",
+      "option_key": "3",
+      "choice": "num2",
+      "commentary": "num2の方が大きいため、割られる数として③ num2 が適切。\nnum1をnum2で割った余りを求めるため、割る数として③ num2 が適切。\nnum1が0である場合、num2が最大公約数となるため、③ num2 が適切。"
+    },
+    {
+      "answer_group_key": "G03",
+      "option_key": "4",
+      "choice": "num1 + 1",
+      "commentary": "num1 + 1では現在の数値が変わり、元の二つの整数の公約数を保てない。"
+    },
+    {
+      "answer_group_key": "G03",
+      "option_key": "5",
+      "choice": "num2 + 1",
+      "commentary": "num2 + 1では現在の数値が変わり、公約数を保てない。"
+    },
+    {
+      "answer_group_key": "G03",
+      "option_key": "6",
+      "choice": "num1 % num2",
+      "commentary": "num1 % num2は余りを求めた結果である。空欄オ～クでは剰余演算の被除数・除数を指定し、ケ・コでは0でない変数を選ぶ。"
+    },
+    {
+      "answer_group_key": "G03",
+      "option_key": "7",
+      "choice": "num2 % num1",
+      "commentary": "num2 % num1は剰余演算の結果であり、被除数・除数、または最後の0でない変数そのものではない。"
+    },
+    {
+      "answer_group_key": "G03",
+      "option_key": "8",
+      "choice": "num1 ÷ num2",
+      "commentary": "num1 ÷ num2は商を求める式。互除法で必要なのは余りである。"
+    },
+    {
+      "answer_group_key": "G03",
+      "option_key": "9",
+      "choice": "num2 ÷ num1",
+      "commentary": "num2 ÷ num1は商を求める式。互除法の剰余演算とは異なる。"
+    }
+  ],
+  "answer": {
+    "correct_responses": {
+      "A": "5",
+      "B": "6",
+      "C": "5",
+      "D": "0",
+      "E": "3",
+      "F": "2",
+      "G": "2",
+      "H": "3",
+      "I": "2",
+      "J": "3"
+    },
+    "content_blocks": {
+      "version": 1,
+      "explanation_layout": "four_principles",
+      "blocks": [
+        {
+          "type": "section",
+          "title": "SECTION1｜正解・重要ポイント",
+          "collapsible": false,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "ア：⑤ ==\nイ：⑥ and\nウ：⑤ ==\nエ：⓪ and\nオ：③ num2\nカ：② num1\nキ：② num1\nク：③ num2\nケ：② num1\nコ：③ num2"
+            },
+            {
+              "type": "text",
+              "content": "同じ問題を解決する場合でも、異なるアルゴリズムを利用することで、必要な処理回数が変化する。\nまた、アルゴリズムをコードで表現する際には、何を繰り返すのか、どの変数を更新するのか、どのような条件で処理を終了するのかを明確にする必要がある。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "num1 = 【外部からの入力】",
+                "num2 = 【外部からの入力】",
+                "gcd = 0",
+                "x を 1 から 最小値(num1, num2) まで 1 ずつ増やしながら繰り返す:",
+                "    もし num1 % x == 0 and num2 % x == 0 ならば:",
+                "        gcd = x",
+                "表示する(gcd)"
+              ]
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "num1 = 【外部からの入力】",
+                "num2 = 【外部からの入力】",
+                "gcd = 0",
+                "num1 >= 1 and num2 >= 1 の間繰り返す:",
+                "    もし num1 < num2 ならば:",
+                "        num2 = num2 % num1",
+                "    そうでなければ:",
+                "        num1 = num1 % num2",
+                "もし num1 >= 1 ならば:",
+                "    gcd = num1",
+                "そうでなければ:",
+                "    gcd = num2",
+                "表示する(gcd)"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION2｜4原則に基づく解説",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "section",
+              "title": "原則①：何を解決したいのかをつかむ",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "今回の目的は、二つの正の整数の最大公約数を求めることである。ただし、問1と問2では、最大公約数を求める方法が異なっている。どちらも同じ結果が得られるが、結果を得るまでの処理が異なる。"
+                },
+                {
+                  "type": "text",
+                  "content": "問1：22と55→1,2,3,…,22を順番に調べる→最大公約数11\n問2：22と55→22と11→0と11→最大公約数11"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則②：「やろうとしていること」をコードから見つけよう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "公約数を求める処理では、二つの整数がともにxで割り切れるかを調べる。割り切れる場合は余りが0となるため、比較演算子==を利用する。また、二つの条件がともに成立する必要があるため、論理演算子andを利用する。"
+                },
+                {
+                  "type": "code_link",
+                  "title": "問題文の処理とコードの対応",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "num1 = 【外部からの入力】",
+                      "num2 = 【外部からの入力】",
+                      "gcd = 0",
+                      "x を 1 から 最小値(num1, num2) まで 1 ずつ増やしながら繰り返す:",
+                      "    もし num1 % x == 0 and num2 % x == 0 ならば:",
+                      "        gcd = x",
+                      "表示する(gcd)"
+                    ]
+                  },
+                  "items": [
+                    {
+                      "id": "p1",
+                      "label": "二つの整数を入力する",
+                      "targets": [
+                        {
+                          "line": 1
+                        },
+                        {
+                          "line": 2
+                        }
+                      ],
+                      "explanation": "二つの整数を入力する処理を確認する。"
+                    },
+                    {
+                      "id": "p2",
+                      "label": "小さい方の整数まで順番に調べる",
+                      "targets": [
+                        {
+                          "line": 4
+                        }
+                      ],
+                      "explanation": "小さい方の整数まで順番に調べる処理を確認する。"
+                    },
+                    {
+                      "id": "p3",
+                      "label": "一つ目の整数が割り切れるか調べる",
+                      "targets": [
+                        {
+                          "line": 5
+                        }
+                      ],
+                      "explanation": "一つ目の整数が割り切れるか調べる処理を確認する。"
+                    },
+                    {
+                      "id": "p4",
+                      "label": "二つ目の整数が割り切れるか調べる",
+                      "targets": [
+                        {
+                          "line": 5
+                        }
+                      ],
+                      "explanation": "二つ目の整数が割り切れるか調べる処理を確認する。"
+                    },
+                    {
+                      "id": "p5",
+                      "label": "両方が割り切れるか調べる",
+                      "targets": [
+                        {
+                          "line": 5
+                        }
+                      ],
+                      "explanation": "両方が割り切れるか調べる処理を確認する。"
+                    },
+                    {
+                      "id": "p6",
+                      "label": "公約数を変数に代入する",
+                      "targets": [
+                        {
+                          "line": 6
+                        }
+                      ],
+                      "explanation": "公約数を変数に代入する処理を確認する。"
+                    },
+                    {
+                      "id": "p7",
+                      "label": "最後に残った公約数を表示する",
+                      "targets": [
+                        {
+                          "line": 7
+                        }
+                      ],
+                      "explanation": "最後に残った公約数を表示する処理を確認する。"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "問題文には、どちらかが0になるまで繰り返すと書かれている。しかし、コードに記述するのは繰り返しを終了する条件ではなく、繰り返しを継続する条件である。num1とnum2がともに1以上である間、繰り返す必要がある。"
+                },
+                {
+                  "type": "code_link",
+                  "title": "問題文の処理とコードの対応",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "num1 = 【外部からの入力】",
+                      "num2 = 【外部からの入力】",
+                      "gcd = 0",
+                      "num1 >= 1 and num2 >= 1 の間繰り返す:",
+                      "    もし num1 < num2 ならば:",
+                      "        num2 = num2 % num1",
+                      "    そうでなければ:",
+                      "        num1 = num1 % num2",
+                      "もし num1 >= 1 ならば:",
+                      "    gcd = num1",
+                      "そうでなければ:",
+                      "    gcd = num2",
+                      "表示する(gcd)"
+                    ]
+                  },
+                  "items": [
+                    {
+                      "id": "p1",
+                      "label": "二つの整数のどちらかが0になるまで繰り返す",
+                      "targets": [
+                        {
+                          "line": 4
+                        }
+                      ],
+                      "explanation": "二つの整数のどちらかが0になるまで繰り返す処理を確認する。"
+                    },
+                    {
+                      "id": "p2",
+                      "label": "二つの整数の大小関係を調べる",
+                      "targets": [
+                        {
+                          "line": 5
+                        }
+                      ],
+                      "explanation": "二つの整数の大小関係を調べる処理を確認する。"
+                    },
+                    {
+                      "id": "p3",
+                      "label": "num2が大きい場合、num2を余りに置き換える",
+                      "targets": [
+                        {
+                          "line": 6
+                        }
+                      ],
+                      "explanation": "num2が大きい場合、num2を余りに置き換える処理を確認する。"
+                    },
+                    {
+                      "id": "p4",
+                      "label": "num1がnum2以上の場合、num1を余りに置き換える",
+                      "targets": [
+                        {
+                          "line": 7
+                        },
+                        {
+                          "line": 8
+                        }
+                      ],
+                      "explanation": "num1がnum2以上の場合、num1を余りに置き換える処理を確認する。"
+                    },
+                    {
+                      "id": "p5",
+                      "label": "0でない方の整数を調べる",
+                      "targets": [
+                        {
+                          "line": 9
+                        },
+                        {
+                          "line": 10
+                        },
+                        {
+                          "line": 11
+                        },
+                        {
+                          "line": 12
+                        }
+                      ],
+                      "explanation": "0でない方の整数を調べる処理を確認する。"
+                    },
+                    {
+                      "id": "p6",
+                      "label": "最大公約数を表示する",
+                      "targets": [
+                        {
+                          "line": 13
+                        }
+                      ],
+                      "explanation": "最大公約数を表示する処理を確認する。"
+                    }
+                  ]
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "条件",
+                    "内容"
+                  ],
+                  "rows": [
+                    [
+                      "終了する条件",
+                      "num1が0、またはnum2が0"
+                    ],
+                    [
+                      "継続する条件",
+                      "num1が1以上、かつnum2が1以上"
+                    ],
+                    [
+                      "コードに記述する条件",
+                      "num1 >= 1 and num2 >= 1"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則③：図やトレース表を書こう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "22と55の最大公約数を求める場合について、変数gcdの変化を確認する。公約数が見つかったときだけgcdが更新される。小さい整数から順番に調べているため、最後には最も大きい公約数がgcdに残る。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "x",
+                    "22 % x",
+                    "55 % x",
+                    "条件の成立",
+                    "gcd"
+                  ],
+                  "rows": [
+                    [
+                      "―",
+                      "―",
+                      "―",
+                      "―",
+                      "0"
+                    ],
+                    [
+                      "1",
+                      "0",
+                      "0",
+                      "True",
+                      "1"
+                    ],
+                    [
+                      "2",
+                      "0",
+                      "1",
+                      "False",
+                      "1"
+                    ],
+                    [
+                      "3",
+                      "1",
+                      "1",
+                      "False",
+                      "1"
+                    ],
+                    [
+                      "…",
+                      "…",
+                      "…",
+                      "…",
+                      "…"
+                    ],
+                    [
+                      "11",
+                      "0",
+                      "0",
+                      "True",
+                      "11"
+                    ],
+                    [
+                      "12",
+                      "10",
+                      "7",
+                      "False",
+                      "11"
+                    ],
+                    [
+                      "…",
+                      "…",
+                      "…",
+                      "…",
+                      "…"
+                    ],
+                    [
+                      "22",
+                      "0",
+                      "11",
+                      "False",
+                      "11"
+                    ]
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "同じく22と55について、ソースコード3を実行した場合を考える。2回の繰り返しが終了した時点でnum1が0、num2が11となる。次の繰り返し条件がFalseとなるため繰り返しを終了し、09～12行目で0でない方の整数をgcdに代入する。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "繰り返し",
+                    "処理前num1",
+                    "処理前num2",
+                    "実行する計算",
+                    "処理後num1",
+                    "処理後num2"
+                  ],
+                  "rows": [
+                    [
+                      "1回目",
+                      "22",
+                      "55",
+                      "55 % 22",
+                      "22",
+                      "11"
+                    ],
+                    [
+                      "2回目",
+                      "22",
+                      "11",
+                      "22 % 11",
+                      "0",
+                      "11"
+                    ]
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "終了時の条件：0 >= 1 and 11 >= 1 → False\n最大公約数：11"
+                },
+                {
+                  "type": "text",
+                  "content": "55を22で割ると、商が2、余りが11となる。55と22の両方を割り切る整数は、55から22を2回引いた11も割り切ることができる。逆に、22と11の両方を割り切る整数は、22×2＋11である55も割り切ることができる。つまり、55と22の公約数は、22と11の公約数と一致する。そのため、最大公約数を変えることなく、より小さい整数の組合せに置き換えることができる。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則④：「具体例」を「一般的な処理」に置き換える",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "ソースコード1では22と55という具体的な数値を使用している。しかし、22と55以外の整数についても処理できるようにするためには、具体的な数値を変数に置き換える必要がある。まず具体的な数値を利用して処理を考え、その後で変数を利用した一般的な処理へ置き換えることは、プログラムを作成するうえで有効な方法である。さらに今回の問題では、一般化した処理について、より効率のよいアルゴリズムに改善している。"
+                },
+                {
+                  "type": "text",
+                  "content": "具体例：最小値(22,55)→一般化：最小値(num1,num2)\n具体例：22 % x == 0 and 55 % x == 0\n一般化：num1 % x == 0 and num2 % x == 0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION4｜この問題から学べること",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "同じ結果を得ることができるプログラムであっても、処理の方法によって必要な計算回数は大きく異なる。プログラムを作成するときは、正しい結果が得られることに加え、より効率のよい処理方法がないかを考えることも重要である。"
+            },
+            {
+              "type": "table",
+              "style": "standard",
+              "headers": [
+                "入力値",
+                "最大公約数",
+                "順番に探す方法",
+                "互除法"
+              ],
+              "rows": [
+                [
+                  "22,55",
+                  "11",
+                  "22",
+                  "2"
+                ],
+                [
+                  "48,18",
+                  "6",
+                  "18",
+                  "3"
+                ],
+                [
+                  "100,100",
+                  "100",
+                  "100",
+                  "1"
+                ],
+                [
+                  "144,89",
+                  "1",
+                  "89",
+                  "10"
+                ],
+                [
+                  "12000,15000",
+                  "3000",
+                  "12000",
+                  "2"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "content": "繰り返し回数が6000分の1になったからといって、実行時間も必ず6000分の1になるわけではない。繰り返し1回当たりの処理内容も考慮する必要がある。"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

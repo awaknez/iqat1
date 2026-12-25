@@ -1,0 +1,683 @@
+{
+  "version": 1,
+  "material_series": "preexam_2027_basic",
+  "material_code": "PB15",
+  "material_title": "中央値の取得",
+  "material_difficulty": 3,
+  "question": {
+    "text": "中央値の取得",
+    "hint": "要素数が5の場合と6の場合の配列を書き、中央に位置する要素の添字を確認してみよう。要素数を2で割ったときの商と余りにも注目しよう。",
+    "content_blocks": {
+      "version": 1,
+      "blocks": [
+        {
+          "type": "text",
+          "content": "ハルトさんは、複数の数値が格納された配列から中央値を求めるプログラムを作成することにした。\n中央値とは、データを大きさの順に並べたときの中央に位置する値である。ただし、データの個数が偶数の場合は、中央に位置する二つの値の平均値を中央値とする。\n例えば、次のように中央値を求めることができる。"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "headers": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "rows": [
+            [
+              2,
+              4,
+              6,
+              8,
+              10
+            ]
+          ],
+          "caption": "データの個数が奇数の場合",
+          "highlights": [
+            {
+              "row": 0,
+              "column": 2,
+              "variant": "focus"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "中央値は6。"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "headers": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "rows": [
+            [
+              2,
+              4,
+              6,
+              8,
+              10,
+              12
+            ]
+          ],
+          "caption": "データの個数が偶数の場合",
+          "highlights": [
+            {
+              "row": 0,
+              "column": 2,
+              "variant": "focus"
+            },
+            {
+              "row": 0,
+              "column": 3,
+              "variant": "focus"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "中央値は (6 + 8) / 2 = 7。"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさんと先生は、次のような会話をした。"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさん：データの個数が奇数の場合と偶数の場合で、中央値の求め方が異なりますね。"
+        },
+        {
+          "type": "text",
+          "content": "先生：そうですね。データの個数を2で割ったときの商と余りに着目してみましょう。"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさん：余りを利用すれば、データの個数が奇数なのか偶数なのかを判定できそうです。また、商を利用すれば中央に位置するデータの添字も求められそうです。"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさんは、次の手順で中央値を求めることにした。\n1．配列の要素数を取得する。\n2．要素数が奇数か偶数かを判定する。\n3．奇数の場合は、中央に位置する要素の値を取得する。\n4．偶数の場合は、中央に位置する二つの要素の平均値を求める。\n5．中央値を表示する。"
+        },
+        {
+          "type": "text",
+          "content": "配列Dataには、あらかじめ1個以上の数値が昇順に格納されているものとする。\nハルトさんは、次のプログラムを作成した。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "n = 要素数(Data)",
+            "median = 0",
+            "もし {{blank:A}} ならば:",
+            "    median = Data[n ÷ 2]",
+            "そうでなければ:",
+            "    left = Data[{{blank:B}}]",
+            "    right = Data[{{blank:C}}]",
+            "    median = (left + right) / 2",
+            "表示する(\"中央値:\", median)"
+          ],
+          "blanks": [
+            {
+              "id": "A",
+              "label": "ア",
+              "size": "medium"
+            },
+            {
+              "id": "B",
+              "label": "イ",
+              "size": "medium"
+            },
+            {
+              "id": "C",
+              "label": "ウ",
+              "size": "medium"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "演算子 ÷ は整数の商、% は余り、/ は通常の割り算を求める演算子とする。"
+        },
+        {
+          "type": "text",
+          "content": "空欄ア～ウに入れるものとして最も適当なものを、それぞれの解答群から選べ。ただし、leftには中央の二つの要素のうち添字が小さい方の値を代入する。"
+        }
+      ]
+    }
+  },
+  "response_spec": {
+    "version": 1,
+    "blanks": [
+      {
+        "id": "A",
+        "label": "ア",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "B",
+        "label": "イ",
+        "answer_group_key": "G02"
+      },
+      {
+        "id": "C",
+        "label": "ウ",
+        "answer_group_key": "G02"
+      }
+    ]
+  },
+  "choices": [
+    {
+      "answer_group_key": "G01",
+      "option_key": "0",
+      "choice": "n % 2 == 0",
+      "commentary": "要素数が偶数の場合に条件が成立する。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "1",
+      "choice": "n % 2 == 1",
+      "commentary": "要素数が奇数の場合に条件が成立する。正解。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "2",
+      "choice": "n ÷ 2 == 0",
+      "commentary": "正の整数nでは、nが1の場合にしか成立しない。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "3",
+      "choice": "n ÷ 2 == 1",
+      "commentary": "nが2または3の場合にしか成立しない。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "0",
+      "choice": "n ÷ 2 - 1",
+      "commentary": "n ÷ 2 - 1 の計算結果は2。中央の左側の要素を指定する。空欄イの正解。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "1",
+      "choice": "n ÷ 2",
+      "commentary": "n ÷ 2 の計算結果は3。中央の右側の要素を指定する。空欄ウの正解。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "2",
+      "choice": "n ÷ 2 + 1",
+      "commentary": "n ÷ 2 + 1 の計算結果は4。中央より右側の要素を指定する。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "3",
+      "choice": "n % 2",
+      "commentary": "n % 2 の計算結果は0。先頭の要素を指定する。"
+    }
+  ],
+  "answer": {
+    "correct_responses": {
+      "A": "1",
+      "B": "0",
+      "C": "1"
+    },
+    "content_blocks": {
+      "version": 1,
+      "explanation_layout": "four_principles",
+      "blocks": [
+        {
+          "type": "section",
+          "title": "SECTION1｜正解・重要ポイント",
+          "collapsible": false,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "ア①・イ⓪・ウ①"
+            },
+            {
+              "type": "text",
+              "content": "ア：n % 2 == 1｜イ：n ÷ 2 - 1｜ウ：n ÷ 2"
+            },
+            {
+              "type": "text",
+              "content": "要素数を2で割ったときの余りを利用して奇数と偶数を判定し、商を利用して中央に位置する要素の添字を求める。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "n = 要素数(Data)",
+                "median = 0",
+                "もし n % 2 == 1 ならば:",
+                "    median = Data[n ÷ 2]",
+                "そうでなければ:",
+                "    left = Data[n ÷ 2 - 1]",
+                "    right = Data[n ÷ 2]",
+                "    median = (left + right) / 2",
+                "表示する(\"中央値:\", median)"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION2｜4原則に基づく解説",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "section",
+              "title": "原則①：何を解決したいのかをつかむ",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "今回の目的は、配列に格納された数値の中央値を求めることである。そのためには、次の二つのことを考える必要がある。\n・配列の要素数は奇数なのか、偶数なのか。\n・中央に位置する要素の添字はいくつなのか。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則②：「やろうとしていること」をコードから見つけよう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "問題文の処理をタップして、対応するコードを確認しよう。"
+                },
+                {
+                  "type": "code_link",
+                  "title": "問題文の処理とコードの対応",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "n = 要素数(Data)",
+                      "median = 0",
+                      "もし n % 2 == 1 ならば:",
+                      "    median = Data[n ÷ 2]",
+                      "そうでなければ:",
+                      "    left = Data[n ÷ 2 - 1]",
+                      "    right = Data[n ÷ 2]",
+                      "    median = (left + right) / 2",
+                      "表示する(\"中央値:\", median)"
+                    ]
+                  },
+                  "items": [
+                    {
+                      "id": "p1",
+                      "label": "配列の要素数を取得する",
+                      "targets": [
+                        {
+                          "line": 1
+                        }
+                      ],
+                      "explanation": "配列に格納されているデータの個数をnに代入する。"
+                    },
+                    {
+                      "id": "p2",
+                      "label": "要素数が奇数か偶数かを判定する",
+                      "targets": [
+                        {
+                          "line": 3
+                        }
+                      ],
+                      "explanation": "2で割った余りが1なら奇数、0なら偶数となる。"
+                    },
+                    {
+                      "id": "p3",
+                      "label": "奇数の場合は中央の要素を取得する",
+                      "targets": [
+                        {
+                          "line": 4
+                        }
+                      ],
+                      "explanation": "要素数を2で割った商が中央の要素の添字になる。"
+                    },
+                    {
+                      "id": "p4",
+                      "label": "偶数の場合は中央の二つの要素を取得する",
+                      "targets": [
+                        {
+                          "line": 5
+                        },
+                        {
+                          "line": 6
+                        },
+                        {
+                          "line": 7
+                        }
+                      ],
+                      "explanation": "商から1を引いた添字と、商そのものの添字を利用する。"
+                    },
+                    {
+                      "id": "p5",
+                      "label": "二つの要素の平均値を求める",
+                      "targets": [
+                        {
+                          "line": 8
+                        }
+                      ],
+                      "explanation": "中央値が小数になることもあるため、通常の割り算を使用する。"
+                    },
+                    {
+                      "id": "p6",
+                      "label": "中央値を表示する",
+                      "targets": [
+                        {
+                          "line": 9
+                        }
+                      ],
+                      "explanation": "条件分岐によって求めた中央値を表示する。"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則③：図やトレース表を書こう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "まず、データの個数が5個の場合と6個の場合を比較しよう。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "0",
+                    "1",
+                    "2",
+                    "3",
+                    "4"
+                  ],
+                  "rows": [
+                    [
+                      2,
+                      4,
+                      6,
+                      8,
+                      10
+                    ]
+                  ],
+                  "caption": "データの個数が奇数の場合",
+                  "highlights": [
+                    {
+                      "row": 0,
+                      "column": 2,
+                      "variant": "focus"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "要素数5、商2、余り1。中央値はData[2] = 6。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "0",
+                    "1",
+                    "2",
+                    "3",
+                    "4",
+                    "5"
+                  ],
+                  "rows": [
+                    [
+                      2,
+                      4,
+                      6,
+                      8,
+                      10,
+                      12
+                    ]
+                  ],
+                  "caption": "データの個数が偶数の場合",
+                  "highlights": [
+                    {
+                      "row": 0,
+                      "column": 2,
+                      "variant": "focus"
+                    },
+                    {
+                      "row": 0,
+                      "column": 3,
+                      "variant": "focus"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "要素数6、商3、余り0。"
+                },
+                {
+                  "type": "text",
+                  "content": "中央値 = (Data[3 - 1] + Data[3]) / 2 = (6 + 8) / 2 = 7"
+                },
+                {
+                  "type": "table",
+                  "style": "trace",
+                  "headers": [
+                    "要素数",
+                    "商",
+                    "余り",
+                    "中央の添字"
+                  ],
+                  "rows": [
+                    [
+                      "1",
+                      "0",
+                      "1",
+                      "0"
+                    ],
+                    [
+                      "2",
+                      "1",
+                      "0",
+                      "0、1"
+                    ],
+                    [
+                      "3",
+                      "1",
+                      "1",
+                      "1"
+                    ],
+                    [
+                      "4",
+                      "2",
+                      "0",
+                      "1、2"
+                    ],
+                    [
+                      "5",
+                      "2",
+                      "1",
+                      "2"
+                    ],
+                    [
+                      "6",
+                      "3",
+                      "0",
+                      "2、3"
+                    ],
+                    [
+                      "7",
+                      "3",
+                      "1",
+                      "3"
+                    ],
+                    [
+                      "8",
+                      "4",
+                      "0",
+                      "3、4"
+                    ]
+                  ],
+                  "caption": "中央の添字"
+                },
+                {
+                  "type": "text",
+                  "content": "このように具体的な値をいくつか確認することで、要素数と中央の添字の関係が見えてくる。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "選択肢",
+                    "式",
+                    "計算結果",
+                    "指定する要素"
+                  ],
+                  "rows": [
+                    [
+                      "⓪",
+                      "n ÷ 2 - 1",
+                      "2",
+                      "中央の左側"
+                    ],
+                    [
+                      "①",
+                      "n ÷ 2",
+                      "3",
+                      "中央の右側"
+                    ],
+                    [
+                      "②",
+                      "n ÷ 2 + 1",
+                      "4",
+                      "中央より右側"
+                    ],
+                    [
+                      "③",
+                      "n % 2",
+                      "0",
+                      "先頭の要素"
+                    ]
+                  ],
+                  "caption": "要素数6の場合の選択肢比較"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則④：「具体例」を「一般的な処理」に置き換える",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "配列の要素数をnとすると、中央の添字は次のように一般化できる。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "要素数",
+                    "中央値"
+                  ],
+                  "rows": [
+                    [
+                      "奇数",
+                      "Data[n ÷ 2]"
+                    ],
+                    [
+                      "偶数",
+                      "(Data[n ÷ 2 - 1] + Data[n ÷ 2]) / 2"
+                    ]
+                  ],
+                  "caption": "一般化"
+                },
+                {
+                  "type": "text",
+                  "content": "具体的な配列の要素数を使用するのではなく、変数nを使用することで、さまざまな個数のデータに対応できる。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION4｜この問題から学べること",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "今回のプログラムでは、割り算に関係する三つの演算子を使い分けている。"
+            },
+            {
+              "type": "table",
+              "style": "standard",
+              "headers": [
+                "演算子",
+                "意味",
+                "計算例",
+                "利用例"
+              ],
+              "rows": [
+                [
+                  "÷",
+                  "整数の商",
+                  "7 ÷ 2 = 3",
+                  "配列の添字など、整数値が必要な場合に利用する。"
+                ],
+                [
+                  "%",
+                  "余り",
+                  "7 % 2 = 1",
+                  "奇数・偶数の判定や、倍数の判定などに利用する。"
+                ],
+                [
+                  "/",
+                  "通常の割り算",
+                  "7 / 2 = 3.5",
+                  "平均値や割合など、小数を含む計算に利用する。"
+                ]
+              ],
+              "caption": "割り算に関する演算子"
+            },
+            {
+              "type": "text",
+              "content": "例えば、中央に位置する二つの値が7と8の場合、中央値は7.5となる。"
+            },
+            {
+              "type": "text",
+              "content": "通常の割り算：(7 + 8) / 2 = 7.5｜正しい中央値。\n整数の商：(7 + 8) ÷ 2 = 7｜小数部分が失われる。"
+            },
+            {
+              "type": "text",
+              "content": "どのような値を求めたいのかによって、適切な演算子を選択することが重要である。"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

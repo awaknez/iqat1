@@ -1,0 +1,693 @@
+{
+  "version": 1,
+  "material_series": "preexam_2027_basic",
+  "material_code": "PB13",
+  "material_title": "無限ループと変数の更新",
+  "material_difficulty": 2,
+  "question": {
+    "text": "無限ループと変数の更新",
+    "hint": "xの値は繰り返し処理の中で変化しているだろうか。また、最初に表示される値が0になるためには、どの位置でxを更新すればよいだろうか。",
+    "content_blocks": {
+      "version": 1,
+      "blocks": [
+        {
+          "type": "text",
+          "content": "ハルトさんは、0から9までの整数を順番に表示するプログラムを作成することにした。"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "headers": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ],
+          "rows": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          ],
+          "caption": "目標とする表示順"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさんは、表示する整数を変数xに代入し、xが10未満である間、繰り返し処理を行うことにした。\nしかし、次のプログラムを実行すると、0が繰り返し表示され、繰り返し処理が終了しなかった。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "x = 0",
+            "x < 10 の間繰り返す:",
+            "    表示する(x)"
+          ]
+        },
+        {
+          "type": "text",
+          "content": "このように、繰り返し処理が終了せず、処理が繰り返され続けることを無限ループという。\nハルトさんは、無限ループが発生しないようにプログラムを修正し、0から9までの整数を順番に1回ずつ表示した後、処理を終了させたいと考えた。"
+        },
+        {
+          "type": "text",
+          "content": "この目的を達成するための修正として、最も適当なものを次の解答群から選べ。"
+        },
+        {
+          "type": "text",
+          "content": "修正方法： {{blank:A}}",
+          "blanks": [
+            {
+              "id": "A",
+              "label": "ア",
+              "size": "medium"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "response_spec": {
+    "version": 1,
+    "blanks": [
+      {
+        "id": "A",
+        "label": "ア",
+        "answer_group_key": "G01"
+      }
+    ]
+  },
+  "choices": [
+    {
+      "answer_group_key": "G01",
+      "option_key": "0",
+      "choice": "01行目を x = 1 に変更する",
+      "commentary": "xが1のまま変化しないため、1を繰り返し表示する。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "1",
+      "choice": "02行目の条件を x < 1 に変更する",
+      "commentary": "xが0のまま変化しないため、条件が成立し続ける。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "2",
+      "choice": "03行目を 表示する(x + 1) に変更する",
+      "commentary": "1が表示されるが、x自体の値は0のままである。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "3",
+      "choice": "繰り返し処理の中で、表示する直前に x = x + 1 を追加する",
+      "commentary": "無限ループは解消されるが、1～10が表示される。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "4",
+      "choice": "繰り返し処理の中で、表示した直後に x = x + 1 を追加する",
+      "commentary": "0～9を表示した後、処理が終了する。正解。"
+    }
+  ],
+  "answer": {
+    "correct_responses": {
+      "A": "4"
+    },
+    "content_blocks": {
+      "version": 1,
+      "explanation_layout": "four_principles",
+      "blocks": [
+        {
+          "type": "section",
+          "title": "SECTION1｜正解・重要ポイント",
+          "collapsible": false,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "正解：④"
+            },
+            {
+              "type": "text",
+              "content": "繰り返し条件に使用されている変数の値が変化しなければ、条件がいつまでも成立し続けることがある。また、変数を更新する位置によって、処理の結果が変わることにも注意しよう。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "x = 0",
+                "x < 10 の間繰り返す:",
+                "    表示する(x)",
+                "    x = x + 1"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION2｜4原則に基づく解説",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "section",
+              "title": "原則①：何を解決したいのかをつかむ",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "今回の目的は、次の二つを満たすことである。\n・0から9までの整数を順番に表示する。\n・9を表示した後、繰り返し処理を終了する。\n単に無限ループを解消するだけでは、問題の目的を達成したことにはならない。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則②：「やろうとしていること」をコードから見つけよう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "問題文の処理をタップして、対応するコードを確認しよう。"
+                },
+                {
+                  "type": "code_link",
+                  "title": "問題文の処理とコードの対応",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "x = 0",
+                      "x < 10 の間繰り返す:",
+                      "    表示する(x)",
+                      "    x = x + 1"
+                    ]
+                  },
+                  "items": [
+                    {
+                      "id": "p1",
+                      "label": "最初に表示する整数を0とする",
+                      "targets": [
+                        {
+                          "line": 1
+                        }
+                      ],
+                      "explanation": "0から表示するため、xの初期値を0とする。"
+                    },
+                    {
+                      "id": "p2",
+                      "label": "xが10未満である間、処理を繰り返す",
+                      "targets": [
+                        {
+                          "line": 2
+                        }
+                      ],
+                      "explanation": "xが0～9の間は条件が成立し、10になると条件が成立しなくなる。"
+                    },
+                    {
+                      "id": "p3",
+                      "label": "現在の整数を表示する",
+                      "targets": [
+                        {
+                          "line": 3
+                        }
+                      ],
+                      "explanation": "現在のxの値を表示する。まだxの値は変更しない。"
+                    },
+                    {
+                      "id": "p4",
+                      "label": "次に表示する整数を1増やす",
+                      "targets": [
+                        {
+                          "line": 4
+                        }
+                      ],
+                      "explanation": "表示した後にxを1増やす。これにより、次の整数を表示できる。"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "元のプログラムには、次に表示する整数を1増やす処理がなかった。そのため、xの値が0のままとなり、繰り返し条件が成立し続けていたのである。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則③：図やトレース表を書こう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "まず、修正前のプログラムの処理を確認しよう。"
+                },
+                {
+                  "type": "text",
+                  "content": "x = 0 → 条件判定 x < 10 → True → 0を表示 → 条件判定に戻る。"
+                },
+                {
+                  "type": "text",
+                  "content": "条件がいつまでもTrueになるため、繰り返し処理が終了しない。"
+                },
+                {
+                  "type": "text",
+                  "content": "では、変数を更新する位置を変更すると、どのような違いが生じるだろうか。"
+                },
+                {
+                  "type": "step_trace",
+                  "title": "表示してから変数を更新する",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "x = 0",
+                      "x < 10 の間繰り返す:",
+                      "    表示する(x)",
+                      "    x = x + 1"
+                    ]
+                  },
+                  "variables": [
+                    {
+                      "id": "x",
+                      "label": "x"
+                    },
+                    {
+                      "id": "output",
+                      "label": "表示値"
+                    }
+                  ],
+                  "display": {
+                    "variables": true,
+                    "arrows": false,
+                    "trace_table": true,
+                    "compact": true,
+                    "trace_initial": false
+                  },
+                  "steps": [
+                    {
+                      "label": "繰り返し実行前",
+                      "targets": [],
+                      "values": {
+                        "x": 0,
+                        "output": null
+                      },
+                      "explanation": "xの初期値は0である。"
+                    },
+                    {
+                      "label": "1回目",
+                      "targets": [
+                        {
+                          "line": 2
+                        },
+                        {
+                          "line": 3
+                        },
+                        {
+                          "line": 4
+                        }
+                      ],
+                      "values": {
+                        "x": 1,
+                        "output": 0
+                      },
+                      "explanation": "0を表示した後、xを1に更新する。"
+                    },
+                    {
+                      "label": "2回目",
+                      "targets": [
+                        {
+                          "line": 2
+                        },
+                        {
+                          "line": 3
+                        },
+                        {
+                          "line": 4
+                        }
+                      ],
+                      "values": {
+                        "x": 2,
+                        "output": 1
+                      },
+                      "explanation": "1を表示した後、xを2に更新する。"
+                    },
+                    {
+                      "label": "3回目",
+                      "targets": [
+                        {
+                          "line": 2
+                        },
+                        {
+                          "line": 3
+                        },
+                        {
+                          "line": 4
+                        }
+                      ],
+                      "values": {
+                        "x": 3,
+                        "output": 2
+                      },
+                      "explanation": "2を表示した後、xを3に更新する。"
+                    },
+                    {
+                      "label": "4回目",
+                      "targets": [
+                        {
+                          "line": 2
+                        },
+                        {
+                          "line": 3
+                        },
+                        {
+                          "line": 4
+                        }
+                      ],
+                      "values": {
+                        "x": 4,
+                        "output": 3
+                      },
+                      "explanation": "3を表示した後、xを4に更新する。"
+                    },
+                    {
+                      "label": "5回目",
+                      "targets": [
+                        {
+                          "line": 2
+                        },
+                        {
+                          "line": 3
+                        },
+                        {
+                          "line": 4
+                        }
+                      ],
+                      "values": {
+                        "x": 5,
+                        "output": 4
+                      },
+                      "explanation": "4を表示した後、xを5に更新する。"
+                    },
+                    {
+                      "label": "6回目",
+                      "targets": [
+                        {
+                          "line": 2
+                        },
+                        {
+                          "line": 3
+                        },
+                        {
+                          "line": 4
+                        }
+                      ],
+                      "values": {
+                        "x": 6,
+                        "output": 5
+                      },
+                      "explanation": "5を表示した後、xを6に更新する。"
+                    },
+                    {
+                      "label": "7回目",
+                      "targets": [
+                        {
+                          "line": 2
+                        },
+                        {
+                          "line": 3
+                        },
+                        {
+                          "line": 4
+                        }
+                      ],
+                      "values": {
+                        "x": 7,
+                        "output": 6
+                      },
+                      "explanation": "6を表示した後、xを7に更新する。"
+                    },
+                    {
+                      "label": "8回目",
+                      "targets": [
+                        {
+                          "line": 2
+                        },
+                        {
+                          "line": 3
+                        },
+                        {
+                          "line": 4
+                        }
+                      ],
+                      "values": {
+                        "x": 8,
+                        "output": 7
+                      },
+                      "explanation": "7を表示した後、xを8に更新する。"
+                    },
+                    {
+                      "label": "9回目",
+                      "targets": [
+                        {
+                          "line": 2
+                        },
+                        {
+                          "line": 3
+                        },
+                        {
+                          "line": 4
+                        }
+                      ],
+                      "values": {
+                        "x": 9,
+                        "output": 8
+                      },
+                      "explanation": "8を表示した後、xを9に更新する。"
+                    },
+                    {
+                      "label": "10回目",
+                      "targets": [
+                        {
+                          "line": 2
+                        },
+                        {
+                          "line": 3
+                        },
+                        {
+                          "line": 4
+                        }
+                      ],
+                      "values": {
+                        "x": 10,
+                        "output": 9
+                      },
+                      "explanation": "9を表示した後、xを10に更新する。"
+                    },
+                    {
+                      "label": "終了",
+                      "targets": [
+                        {
+                          "line": 2
+                        }
+                      ],
+                      "values": {
+                        "x": 10,
+                        "output": 9
+                      },
+                      "explanation": "x < 10 が成立しないため、繰り返しを終了する。"
+                    }
+                  ]
+                },
+                {
+                  "type": "table",
+                  "style": "trace",
+                  "headers": [
+                    "繰り返し回数",
+                    "選択肢③の表示",
+                    "選択肢④の表示",
+                    "処理後のx"
+                  ],
+                  "rows": [
+                    [
+                      "1",
+                      "1",
+                      "0",
+                      "1"
+                    ],
+                    [
+                      "2",
+                      "2",
+                      "1",
+                      "2"
+                    ],
+                    [
+                      "3",
+                      "3",
+                      "2",
+                      "3"
+                    ],
+                    [
+                      "4",
+                      "4",
+                      "3",
+                      "4"
+                    ],
+                    [
+                      "5",
+                      "5",
+                      "4",
+                      "5"
+                    ],
+                    [
+                      "6",
+                      "6",
+                      "5",
+                      "6"
+                    ],
+                    [
+                      "7",
+                      "7",
+                      "6",
+                      "7"
+                    ],
+                    [
+                      "8",
+                      "8",
+                      "7",
+                      "8"
+                    ],
+                    [
+                      "9",
+                      "9",
+                      "8",
+                      "9"
+                    ],
+                    [
+                      "10",
+                      "10",
+                      "9",
+                      "10"
+                    ]
+                  ],
+                  "caption": "更新位置による実行結果の比較"
+                },
+                {
+                  "type": "text",
+                  "content": "選択肢③と④は、どちらも10回で繰り返し処理を終了するが、表示する値が異なる。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "処理",
+                    "表示",
+                    "処理後のx"
+                  ],
+                  "rows": [
+                    [
+                      "表示する(x + 1)",
+                      "1",
+                      "0"
+                    ],
+                    [
+                      "x = x + 1",
+                      "なし",
+                      "1"
+                    ]
+                  ],
+                  "caption": "初期値x = 0の場合"
+                },
+                {
+                  "type": "text",
+                  "content": "計算した値を表示することと、計算した値を変数に代入することは別の処理である。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則④：「具体例」を「一般的な処理」に置き換える",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "0から9までの整数を表示する処理を、0からn-1までの整数を表示する処理に置き換えてみよう。"
+                },
+                {
+                  "type": "code",
+                  "language": "pseudocode",
+                  "start_line": 1,
+                  "line_numbers": true,
+                  "indent_style": "scope",
+                  "indent_size": 4,
+                  "lines": [
+                    "n = 【外部からの入力】",
+                    "x = 0",
+                    "x < n の間繰り返す:",
+                    "    表示する(x)",
+                    "    x = x + 1"
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "nに正の整数を代入すると、n回の繰り返し処理が行われる。これは、No.12で学習した配列の添字を順番に指定する処理にもつながる。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION4｜この問題から学べること",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "繰り返し処理の問題では、初期値・繰り返し条件・変数の更新の三つに注目しよう。"
+            },
+            {
+              "type": "text",
+              "content": "初期値：どの値から処理を始めるのか（x = 0）\n↓\n繰り返し条件：どのような場合に処理を続けるのか（x < 10）\n↓\n変数の更新：次の繰り返しに向けて値をどう変えるのか（x = x + 1）"
+            },
+            {
+              "type": "text",
+              "content": "さらに、変数を更新する処理が、繰り返し処理の中のどの位置に記述されているのかも確認しよう。"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

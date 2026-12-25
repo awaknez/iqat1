@@ -1,0 +1,2118 @@
+{
+  "version": 1,
+  "material_series": "preexam_2027_practice",
+  "material_code": "PP05",
+  "material_title": "遊園地の待ち時間シミュレーション",
+  "material_difficulty": 5,
+  "question": {
+    "text": "遊園地の待ち時間シミュレーション",
+    "hint": "前の時間帯から待っている人数も忘れずに加えよう。\nwaitingの値は繰り返し処理が終わるたびに初期化されるわけではない。前の処理結果が次の処理に引き継がれることに注目しよう。\n最大待機人数を求めた後、乗車定員で割った商と余りについて考えよう。\n配列Capacityの値は小さい順に並んでいる。最初に条件を満たした値を記録した後、上書きしないためにはどのような条件が必要か考えよう。",
+    "content_blocks": {
+      "version": 1,
+      "blocks": [
+        {
+          "type": "text",
+          "content": "ある遊園地では、人気のアトラクションに多くの来園者が集まるため、時間帯によって長い待ち時間が発生している。\nこの遊園地で職場体験を行ったユウトさんは、アトラクションの待ち時間を短くするために、どのような運営方法が考えられるか調べることにした。\nそこで、アトラクションに到着する人数や、一度に乗車できる人数をもとに、待機人数の変化をシミュレーションするプログラムを作成することにした。"
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": "問1｜待機人数の変化を考える"
+        },
+        {
+          "type": "text",
+          "content": "このアトラクションは10分ごとに運行しており、一度に最大20人が乗車できる。\nユウトさんは、待機人数の変化を考えるために、次のようなモデルを作成した。"
+        },
+        {
+          "type": "text",
+          "content": "10分間に到着した来園者は、その10分間の最後にまとめて乗車の順番を迎える。\n前の時間帯から待っている来園者を優先して乗車させる。\n乗車できなかった来園者は、次の時間帯まで待機する。\n待機中に列から離れる来園者はいないものとする。\n10時00分の時点では、待機している来園者はいないものとする。"
+        },
+        {
+          "type": "text",
+          "content": "図1：前の時間帯からの待機人数に新たな到着人数を加え、乗車できなかった来園者が次の時間帯へ引き継がれる。"
+        },
+        {
+          "type": "text",
+          "content": "表1は、10時00分から11時00分までの各時間帯に、このアトラクションに到着した来園者の人数を示したものである。"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "headers": [
+            "時間帯",
+            "到着人数（人）"
+          ],
+          "rows": [
+            [
+              "10:00～10:10",
+              "15"
+            ],
+            [
+              "10:10～10:20",
+              "30"
+            ],
+            [
+              "10:20～10:30",
+              "25"
+            ],
+            [
+              "10:30～10:40",
+              "35"
+            ],
+            [
+              "10:40～10:50",
+              "10"
+            ],
+            [
+              "10:50～11:00",
+              "5"
+            ]
+          ],
+          "caption": "各時間帯の到着人数"
+        },
+        {
+          "type": "text",
+          "content": "例えば、10時00分から10時10分までの時間帯では、15人の来園者が到着する。一度に最大20人が乗車できるため、15人全員が乗車できる。\nしたがって、10時10分の乗車直後の待機人数は0人となる。\n10時10分から10時20分までの時間帯では、新たに30人が到着するため、10時20分の乗車直後の待機人数は{{blank:A}}人となる。\nさらに、10時30分の乗車直後の待機人数は{{blank:B}}人となる。",
+          "blanks": [
+            {
+              "id": "A",
+              "label": "ア",
+              "size": "medium"
+            },
+            {
+              "id": "B",
+              "label": "イ",
+              "size": "medium"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": "問2｜待機人数を求めるプログラムを作成する"
+        },
+        {
+          "type": "text",
+          "content": "ユウトさんは、待機人数の変化を求めるプログラムについて、先生と会話した。"
+        },
+        {
+          "type": "text",
+          "content": "ユウト：待機人数を求めるためには、その時間帯に到着した人数だけでなく、前の時間帯から待っている人数も考える必要がありますね。"
+        },
+        {
+          "type": "text",
+          "content": "先生：そうですね。前の時間帯の待機人数に新たな到着人数を加え、乗車できる人数を差し引けばよさそうですね。"
+        },
+        {
+          "type": "text",
+          "content": "ユウト：ただし、到着人数が少ない場合には、計算結果が負の値になってしまうことがあります。待機人数が負の値になることはないので、その場合についても考える必要がありますね。"
+        },
+        {
+          "type": "text",
+          "content": "そこで、ユウトさんは、各時間帯の到着人数を配列Arrivalに格納し、乗車直後の待機人数を配列Queueに格納することにした。"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "headers": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "rows": [
+            [
+              "15",
+              "30",
+              "25",
+              "35",
+              "10",
+              "5"
+            ],
+            [
+              "―",
+              "―",
+              "―",
+              "―",
+              "―",
+              "―"
+            ]
+          ],
+          "caption": "図2：Arrival（上段）とQueue（下段）の対応"
+        },
+        {
+          "type": "text",
+          "content": "また、プログラムで使用する主な変数を表2に示す。"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "headers": [
+            "変数名",
+            "格納する値"
+          ],
+          "rows": [
+            [
+              "capacity",
+              "一度に乗車できる最大人数"
+            ],
+            [
+              "waiting",
+              "その時点の待機人数"
+            ],
+            [
+              "i",
+              "処理対象となる配列の添字"
+            ]
+          ],
+          "caption": "使用する変数"
+        },
+        {
+          "type": "text",
+          "content": "図3は、ユウトさんが作成したプログラムである。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "Arrival = [15, 30, 25, 35, 10, 5]",
+            "Queue = [0, 0, 0, 0, 0, 0]",
+            "capacity = 20",
+            "waiting = {{blank:C}}",
+            "i を 0 から 要素数(Arrival) - 1 まで 1 ずつ増やしながら繰り返す:",
+            "    waiting = {{blank:D}} + Arrival[i]",
+            "    waiting = waiting - {{blank:E}}",
+            "    もし waiting < 0 ならば:",
+            "        waiting = 0",
+            "    Queue[i] = {{blank:F}}",
+            "表示する(Queue)"
+          ],
+          "blanks": [
+            {
+              "id": "C",
+              "label": "ウ",
+              "size": "medium"
+            },
+            {
+              "id": "D",
+              "label": "エ",
+              "size": "medium"
+            },
+            {
+              "id": "E",
+              "label": "オ",
+              "size": "medium"
+            },
+            {
+              "id": "F",
+              "label": "カ",
+              "size": "medium"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "図3のプログラムを実行したとき、表示される配列Queueは{{blank:G}}である。",
+          "blanks": [
+            {
+              "id": "G",
+              "label": "キ",
+              "size": "medium"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": "問3｜シミュレーションの結果を評価する"
+        },
+        {
+          "type": "text",
+          "content": "ユウトさんは、待機人数の変化を求めるだけでなく、どの程度の混雑が発生するのかを調べたいと考えた。\nそこで、各時間帯の乗車直後の待機人数のうち、最大となる値を求めることにした。\n図3のプログラムの実行後に、図4のプログラムを実行する。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "max_waiting = 0",
+            "i を 0 から 要素数(Queue) - 1 まで 1 ずつ増やしながら繰り返す:",
+            "    もし Queue[i] {{blank:H}} max_waiting ならば:",
+            "        max_waiting = {{blank:I}}",
+            "表示する(max_waiting)"
+          ],
+          "blanks": [
+            {
+              "id": "H",
+              "label": "ク",
+              "size": "medium"
+            },
+            {
+              "id": "I",
+              "label": "ケ",
+              "size": "medium"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": "待ち時間を推定する"
+        },
+        {
+          "type": "text",
+          "content": "ユウトさんは、乗車直後に待機している人数から、列の最後尾にいる来園者が乗車できるまでの時間を推定することにした。\n例えば、一度に20人が乗車できるアトラクションにおいて、乗車直後に25人が待機している場合について考える。"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "headers": [
+            "次の運行",
+            "乗車人数",
+            "残る人数"
+          ],
+          "rows": [
+            [
+              "1回目",
+              "20",
+              "5"
+            ],
+            [
+              "2回目",
+              "5",
+              "0"
+            ]
+          ],
+          "caption": "図5：25人が待機している場合"
+        },
+        {
+          "type": "text",
+          "content": "この場合、25人全員が乗車するためには、あと2回の運行が必要である。したがって、最後尾の来園者が乗車できるまでの時間は20分となる。\nこのように、待機人数を一度に乗車できる最大人数で割り、余りがある場合には商に1を加えることで、必要な運行回数を求めることができる。\n図5と同様の考え方で、最大待機人数から推定待ち時間を求めるプログラムを図6に示す。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "times = max_waiting ÷ capacity",
+            "もし max_waiting % capacity {{blank:J}} 0 ならば:",
+            "    times = times + 1",
+            "wait_time = times * 10",
+            "表示する(wait_time)"
+          ],
+          "blanks": [
+            {
+              "id": "J",
+              "label": "コ",
+              "size": "medium"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "一度に乗車できる最大人数が20人の場合、表1のデータを使用して図3、図4、図6のプログラムを順番に実行すると、推定待ち時間は{{blank:K}}分となる。",
+          "blanks": [
+            {
+              "id": "K",
+              "label": "サ",
+              "size": "medium"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "content": "問4｜適切な乗車定員を考える"
+        },
+        {
+          "type": "text",
+          "content": "ユウトさんは、アトラクションの運営担当者と会話した。"
+        },
+        {
+          "type": "text",
+          "content": "ユウト：一度に乗車できる人数を増やすことで、待ち時間を短くできるのではないでしょうか。"
+        },
+        {
+          "type": "text",
+          "content": "運営担当者：そうですね。ただし、乗車できる人数を増やすためには、追加の設備や人員が必要になります。そのため、必要以上に人数を増やすことは避けたいですね。"
+        },
+        {
+          "type": "text",
+          "content": "ユウト：それでは、一度に乗車できる人数を変えながらシミュレーションを行い、推定待ち時間が10分以内となる最小の乗車定員を調べてみましょう。"
+        },
+        {
+          "type": "text",
+          "content": "今回は、一度に乗車できる最大人数を15人、20人、25人、30人のいずれかに設定できるものとする。\nユウトさんは、これまでに作成したプログラムをもとに、推定待ち時間を求める関数「待ち時間取得()」を作成した。"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "headers": [
+            "項目",
+            "内容"
+          ],
+          "rows": [
+            [
+              "第1引数",
+              "各時間帯の到着人数を格納した配列"
+            ],
+            [
+              "第2引数",
+              "一度に乗車できる最大人数"
+            ],
+            [
+              "戻り値",
+              "最大待機人数から求めた推定待ち時間（分）"
+            ]
+          ],
+          "caption": "関数「待ち時間取得()」の仕様"
+        },
+        {
+          "type": "text",
+          "content": "この関数では、呼び出されるたびに待機人数と最大待機人数を0に初期化し、シミュレーションを行う。\n関数の処理の概要を図7に示す。"
+        },
+        {
+          "type": "text",
+          "content": "図7：初期化 → 各時間帯の待機人数を計算 → 最大待機人数を取得 → 推定待ち時間を求める → 戻り値として返す。"
+        },
+        {
+          "type": "text",
+          "content": "ユウトさんは、乗車定員の候補を配列Capacityに格納し、条件を満たす最小の乗車定員を求めるプログラムを作成した。\n条件を満たす乗車定員が存在しない場合には、変数best_capacityの値が0のままとなるようにする。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "Arrival = [15, 30, 25, 35, 10, 5]",
+            "Capacity = [15, 20, 25, 30]",
+            "best_capacity = 0",
+            "i を 0 から 要素数(Capacity) - 1 まで 1 ずつ増やしながら繰り返す:",
+            "    wait_time = 待ち時間取得(Arrival, {{blank:L}})",
+            "    もし wait_time <= 10 and {{blank:M}} ならば:",
+            "        best_capacity = Capacity[i]",
+            "表示する(best_capacity)"
+          ],
+          "blanks": [
+            {
+              "id": "L",
+              "label": "シ",
+              "size": "medium"
+            },
+            {
+              "id": "M",
+              "label": "ス",
+              "size": "medium"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "図8のプログラムを実行したとき、表示される値は{{blank:N}}である。",
+          "blanks": [
+            {
+              "id": "N",
+              "label": "セ",
+              "size": "medium"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "配列の添字は0から始まる。÷は整数の商、%は余りを求める演算子とする。推定待ち時間は各運行直後の待機人数から求めた最後尾の来園者の乗車までの時間の最大値であり、来園者全体の平均待ち時間ではない。"
+        }
+      ]
+    }
+  },
+  "response_spec": {
+    "version": 1,
+    "blanks": [
+      {
+        "id": "A",
+        "label": "ア",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "B",
+        "label": "イ",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "C",
+        "label": "ウ",
+        "answer_group_key": "G02"
+      },
+      {
+        "id": "D",
+        "label": "エ",
+        "answer_group_key": "G03"
+      },
+      {
+        "id": "E",
+        "label": "オ",
+        "answer_group_key": "G03"
+      },
+      {
+        "id": "F",
+        "label": "カ",
+        "answer_group_key": "G03"
+      },
+      {
+        "id": "G",
+        "label": "キ",
+        "answer_group_key": "G04"
+      },
+      {
+        "id": "H",
+        "label": "ク",
+        "answer_group_key": "G05"
+      },
+      {
+        "id": "I",
+        "label": "ケ",
+        "answer_group_key": "G06"
+      },
+      {
+        "id": "J",
+        "label": "コ",
+        "answer_group_key": "G07"
+      },
+      {
+        "id": "K",
+        "label": "サ",
+        "answer_group_key": "G08"
+      },
+      {
+        "id": "L",
+        "label": "シ",
+        "answer_group_key": "G09"
+      },
+      {
+        "id": "M",
+        "label": "ス",
+        "answer_group_key": "G10"
+      },
+      {
+        "id": "N",
+        "label": "セ",
+        "answer_group_key": "G11"
+      }
+    ]
+  },
+  "choices": [
+    {
+      "answer_group_key": "G01",
+      "option_key": "0",
+      "choice": "0",
+      "commentary": "空欄ア：誤り。30人全員は乗車できない。\n空欄イ：誤り。35人全員は乗車できない。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "1",
+      "choice": "5",
+      "commentary": "空欄ア：誤り。30－20は10である。\n空欄イ：誤り。前の待機人数10人を考慮していない。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "2",
+      "choice": "10",
+      "commentary": "空欄ア：正しい。0＋30－20＝10となる。\n空欄イ：誤り。前の待機人数をそのまま使用している。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "3",
+      "choice": "15",
+      "commentary": "空欄ア：誤り。計算結果は10人である。\n空欄イ：正しい。10＋25－20＝15となる。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "4",
+      "choice": "20",
+      "commentary": "空欄ア：誤り。乗車定員と待機人数を混同している。\n空欄イ：誤り。計算結果は15人である。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "5",
+      "choice": "25",
+      "commentary": "空欄ア：誤り。計算結果は10人である。\n空欄イ：誤り。新たな到着人数であり、待機人数ではない。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "0",
+      "choice": "0",
+      "commentary": "正しい。開始時点の待機人数は0人である。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "1",
+      "choice": "1",
+      "commentary": "誤り。存在しない待機者を1人加えてしまう。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "2",
+      "choice": "20",
+      "commentary": "誤り。乗車定員と初期の待機人数は異なる。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "3",
+      "choice": "Arrival[0]",
+      "commentary": "誤り。最初の到着人数が二重に加算される。"
+    },
+    {
+      "answer_group_key": "G03",
+      "option_key": "0",
+      "choice": "i",
+      "commentary": "空欄エ：誤り。iは添字であり待機人数ではない。\n空欄オ：誤り。乗車定員ではなく添字を差し引いてしまう。\n空欄カ：誤り。配列の添字を記録してしまう。"
+    },
+    {
+      "answer_group_key": "G03",
+      "option_key": "1",
+      "choice": "waiting",
+      "commentary": "空欄エ：正しい。前の時間帯から引き継いだ待機人数を利用する。\n空欄オ：誤り。自分自身を引くため0になる。\n空欄カ：正しい。補正後の待機人数を記録する。"
+    },
+    {
+      "answer_group_key": "G03",
+      "option_key": "2",
+      "choice": "capacity",
+      "commentary": "空欄エ：誤り。乗車定員を加算してしまう。\n空欄オ：正しい。乗車定員を差し引く。\n空欄カ：誤り。乗車定員を記録してしまう。"
+    },
+    {
+      "answer_group_key": "G03",
+      "option_key": "3",
+      "choice": "Arrival[i]",
+      "commentary": "空欄エ：誤り。到着人数を二重に加算してしまう。\n空欄オ：誤り。新たな到着人数を差し引いてしまう。\n空欄カ：誤り。新たな到着人数を記録してしまう。"
+    },
+    {
+      "answer_group_key": "G03",
+      "option_key": "4",
+      "choice": "Queue[i]",
+      "commentary": "空欄エ：誤り。まだ更新されていないQueue[i]の値を利用することになる。\n空欄オ：誤り。乗車定員を差し引く処理にならない。\n空欄カ：誤り。元の値を代入するだけになる。"
+    },
+    {
+      "answer_group_key": "G03",
+      "option_key": "5",
+      "choice": "waiting + 1",
+      "commentary": "空欄エ：誤り。余分に1人を加算してしまう。\n空欄オ：誤り。差引後の計算結果が常に-1となる。\n空欄カ：誤り。待機人数より1人多く記録してしまう。"
+    },
+    {
+      "answer_group_key": "G04",
+      "option_key": "0",
+      "choice": "[0, 10, 5, 15, 0, 0]",
+      "commentary": "誤り。前の時間帯からの待機人数を引き継いでいない。"
+    },
+    {
+      "answer_group_key": "G04",
+      "option_key": "1",
+      "choice": "[0, 10, 15, 30, 20, 5]",
+      "commentary": "正しい。前の待機人数を引き継ぎながら計算している。"
+    },
+    {
+      "answer_group_key": "G04",
+      "option_key": "2",
+      "choice": "[0, 10, 15, 30, 20, 0]",
+      "commentary": "誤り。最後の時間帯の計算が誤っている。20＋5－20＝5となる。"
+    },
+    {
+      "answer_group_key": "G04",
+      "option_key": "3",
+      "choice": "[15, 30, 25, 35, 10, 5]",
+      "commentary": "誤り。到着人数をそのまま格納している。"
+    },
+    {
+      "answer_group_key": "G04",
+      "option_key": "4",
+      "choice": "[-5, 5, 10, 25, 15, 0]",
+      "commentary": "誤り。負の値を0に補正していない場合の結果である。"
+    },
+    {
+      "answer_group_key": "G05",
+      "option_key": "0",
+      "choice": "==",
+      "commentary": "誤り。等しい値の場合にしか更新されない。"
+    },
+    {
+      "answer_group_key": "G05",
+      "option_key": "1",
+      "choice": "!=",
+      "commentary": "誤り。異なる値であれば小さい値でも更新される。"
+    },
+    {
+      "answer_group_key": "G05",
+      "option_key": "2",
+      "choice": ">",
+      "commentary": "正しい。現在の最大値より大きい場合に更新する。"
+    },
+    {
+      "answer_group_key": "G05",
+      "option_key": "3",
+      "choice": "<",
+      "commentary": "誤り。小さい値の場合に更新する条件である。"
+    },
+    {
+      "answer_group_key": "G06",
+      "option_key": "0",
+      "choice": "i",
+      "commentary": "誤り。配列の添字を記録してしまう。"
+    },
+    {
+      "answer_group_key": "G06",
+      "option_key": "1",
+      "choice": "waiting",
+      "commentary": "誤り。waitingには図3の処理終了時の待機人数5人が格納されている。"
+    },
+    {
+      "answer_group_key": "G06",
+      "option_key": "2",
+      "choice": "Queue[i]",
+      "commentary": "正しい。新たに見つかった最大値を記録する。"
+    },
+    {
+      "answer_group_key": "G06",
+      "option_key": "3",
+      "choice": "max_waiting + 1",
+      "commentary": "誤り。最大値を1ずつ増やす処理であり、正しい最大値を取得できない。"
+    },
+    {
+      "answer_group_key": "G07",
+      "option_key": "0",
+      "choice": "==",
+      "commentary": "誤り。余りがない場合に運行回数を増やしてしまう。"
+    },
+    {
+      "answer_group_key": "G07",
+      "option_key": "1",
+      "choice": "!=",
+      "commentary": "正しい。余りがある場合に運行回数を1回増やす。"
+    },
+    {
+      "answer_group_key": "G07",
+      "option_key": "2",
+      "choice": "<",
+      "commentary": "誤り。非負の整数を正の整数で割った余りは負にならない。"
+    },
+    {
+      "answer_group_key": "G07",
+      "option_key": "3",
+      "choice": "<=",
+      "commentary": "誤り。余りが0の場合に運行回数を増やしてしまう。"
+    },
+    {
+      "answer_group_key": "G08",
+      "option_key": "0",
+      "choice": "0",
+      "commentary": "誤り。待機している来園者が存在する。"
+    },
+    {
+      "answer_group_key": "G08",
+      "option_key": "1",
+      "choice": "10",
+      "commentary": "誤り。余りを考慮していない。"
+    },
+    {
+      "answer_group_key": "G08",
+      "option_key": "2",
+      "choice": "15",
+      "commentary": "誤り。連続的な時間として計算しているが、運行は10分間隔である。"
+    },
+    {
+      "answer_group_key": "G08",
+      "option_key": "3",
+      "choice": "20",
+      "commentary": "正しい。2回の運行が必要である。"
+    },
+    {
+      "answer_group_key": "G08",
+      "option_key": "4",
+      "choice": "30",
+      "commentary": "誤り。最大待機人数と推定待ち時間を混同している。"
+    },
+    {
+      "answer_group_key": "G09",
+      "option_key": "0",
+      "choice": "i",
+      "commentary": "誤り。乗車定員ではなく配列の添字を渡している。"
+    },
+    {
+      "answer_group_key": "G09",
+      "option_key": "1",
+      "choice": "Capacity[i]",
+      "commentary": "正しい。調べたい乗車定員を関数に渡す。"
+    },
+    {
+      "answer_group_key": "G09",
+      "option_key": "2",
+      "choice": "best_capacity",
+      "commentary": "誤り。既に記録した定員を渡してしまう。初期値0も定員として不適切である。"
+    },
+    {
+      "answer_group_key": "G09",
+      "option_key": "3",
+      "choice": "Arrival[i]",
+      "commentary": "誤り。到着人数を乗車定員として渡してしまう。"
+    },
+    {
+      "answer_group_key": "G10",
+      "option_key": "0",
+      "choice": "best_capacity == 0",
+      "commentary": "正しい。まだ条件を満たす値が記録されていない場合にだけ更新する。"
+    },
+    {
+      "answer_group_key": "G10",
+      "option_key": "1",
+      "choice": "best_capacity != 0",
+      "commentary": "誤り。初期値が0なので、一度も更新されない。"
+    },
+    {
+      "answer_group_key": "G10",
+      "option_key": "2",
+      "choice": "Capacity[i] > best_capacity",
+      "commentary": "誤り。条件を満たす、より大きな定員で上書きしてしまう。"
+    },
+    {
+      "answer_group_key": "G10",
+      "option_key": "3",
+      "choice": "wait_time == 0",
+      "commentary": "誤り。推定待ち時間が10分以内ではなく、0分の場合だけに限定してしまう。"
+    },
+    {
+      "answer_group_key": "G11",
+      "option_key": "0",
+      "choice": "0",
+      "commentary": "誤り。条件を満たす乗車定員が存在する。"
+    },
+    {
+      "answer_group_key": "G11",
+      "option_key": "1",
+      "choice": "15",
+      "commentary": "誤り。推定待ち時間は30分である。"
+    },
+    {
+      "answer_group_key": "G11",
+      "option_key": "2",
+      "choice": "20",
+      "commentary": "誤り。推定待ち時間は20分である。"
+    },
+    {
+      "answer_group_key": "G11",
+      "option_key": "3",
+      "choice": "25",
+      "commentary": "正しい。条件を満たす最小の乗車定員である。"
+    },
+    {
+      "answer_group_key": "G11",
+      "option_key": "4",
+      "choice": "30",
+      "commentary": "誤り。条件は満たすが、最小の乗車定員ではない。"
+    }
+  ],
+  "answer": {
+    "correct_responses": {
+      "A": "2",
+      "B": "3",
+      "C": "0",
+      "D": "1",
+      "E": "2",
+      "F": "1",
+      "G": "1",
+      "H": "2",
+      "I": "2",
+      "J": "1",
+      "K": "3",
+      "L": "1",
+      "M": "0",
+      "N": "3"
+    },
+    "content_blocks": {
+      "version": 1,
+      "explanation_layout": "four_principles",
+      "blocks": [
+        {
+          "type": "section",
+          "title": "SECTION1｜正解・重要ポイント",
+          "collapsible": false,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "正解：ア ②、イ ③、ウ ⓪、エ ①、オ ②、カ ①、キ ①、ク ②、ケ ②、コ ①、サ ③、シ ①、ス ⓪、セ ③"
+            },
+            {
+              "type": "text",
+              "content": "ア：10／イ：15／ウ：0／エ：waiting／オ：capacity／カ：waiting／キ：[0, 10, 15, 30, 20, 5]／ク：>／ケ：Queue[i]／コ：!=／サ：20／シ：Capacity[i]／ス：best_capacity == 0／セ：25"
+            },
+            {
+              "type": "text",
+              "content": "前の繰り返し処理で求めた値を、次の繰り返し処理で利用する。"
+            },
+            {
+              "type": "text",
+              "content": "計算結果が現実の条件に合わない場合には、条件分岐によって補正する。"
+            },
+            {
+              "type": "text",
+              "content": "整数の商と余りを利用して、必要な運行回数を求める。"
+            },
+            {
+              "type": "text",
+              "content": "複数の条件でシミュレーションを行い、その結果を比較する。"
+            },
+            {
+              "type": "text",
+              "content": "条件を満たした最初の値を保存し、それ以降は上書きしないようにする。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "Arrival = [15, 30, 25, 35, 10, 5]",
+                "Queue = [0, 0, 0, 0, 0, 0]",
+                "capacity = 20",
+                "waiting = 0",
+                "i を 0 から 要素数(Arrival) - 1 まで 1 ずつ増やしながら繰り返す:",
+                "    waiting = waiting + Arrival[i]",
+                "    waiting = waiting - capacity",
+                "    もし waiting < 0 ならば:",
+                "        waiting = 0",
+                "    Queue[i] = waiting",
+                "表示する(Queue)"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "実行結果：[0, 10, 15, 30, 20, 5]"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "max_waiting = 0",
+                "i を 0 から 要素数(Queue) - 1 まで 1 ずつ増やしながら繰り返す:",
+                "    もし Queue[i] > max_waiting ならば:",
+                "        max_waiting = Queue[i]",
+                "表示する(max_waiting)"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "実行結果：30"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "times = max_waiting ÷ capacity",
+                "もし max_waiting % capacity != 0 ならば:",
+                "    times = times + 1",
+                "wait_time = times * 10",
+                "表示する(wait_time)"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "実行結果：20"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "Arrival = [15, 30, 25, 35, 10, 5]",
+                "Capacity = [15, 20, 25, 30]",
+                "best_capacity = 0",
+                "i を 0 から 要素数(Capacity) - 1 まで 1 ずつ増やしながら繰り返す:",
+                "    wait_time = 待ち時間取得(Arrival, Capacity[i])",
+                "    もし wait_time <= 10 and best_capacity == 0 ならば:",
+                "        best_capacity = Capacity[i]",
+                "表示する(best_capacity)"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "実行結果：25"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION2｜4原則に基づく解説",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "section",
+              "title": "原則①：何を解決したいのかをつかむ",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "今回の問題では、遊園地のアトラクションで発生する混雑を解消することを目指している。ただし、いきなり適切な乗車定員を求めることは難しい。そこで、問題をいくつかの段階に分けて考えている。"
+                },
+                {
+                  "type": "text",
+                  "content": "これは、情報Ⅰで学習する「モデル化とシミュレーション」の基本的な考え方でもある。プログラムを作成すること自体が最終的な目的なのではなく、プログラムを利用して現実の問題を解決することが目的である。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則②：「やろうとしていること」をコードから見つけよう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "問題文を手掛かりに、処理を具体的に考える"
+                },
+                {
+                  "type": "text",
+                  "content": "待機人数を求める計算式を考える"
+                },
+                {
+                  "type": "text",
+                  "content": "ある時間帯の乗車直後の待機人数は、前の時間帯からの待機人数に新たな到着人数を加え、乗車定員を差し引くことで求めることができる。ただし、計算結果が負の値になる場合には0に補正する。"
+                },
+                {
+                  "type": "code",
+                  "language": "pseudocode",
+                  "start_line": 1,
+                  "line_numbers": false,
+                  "indent_style": "scope",
+                  "indent_size": 4,
+                  "lines": [
+                    "waiting = waiting + Arrival[i]",
+                    "waiting = waiting - capacity"
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "ここで重要なのは、代入式の右辺にあるwaitingには、それまでの計算結果が格納されているということである。"
+                },
+                {
+                  "type": "text",
+                  "content": "変数waitingは、繰り返し処理が終わるたびに初期化されるわけではない。そのため、前の時間帯の待機人数を次の時間帯の計算に利用できる。"
+                },
+                {
+                  "type": "text",
+                  "content": "現実には起こらない計算結果を補正する"
+                },
+                {
+                  "type": "text",
+                  "content": "例えば、待機人数が0人、新たな到着人数が15人、乗車定員が20人の場合について考える。"
+                },
+                {
+                  "type": "text",
+                  "content": "0 + 15 - 20 = -5"
+                },
+                {
+                  "type": "text",
+                  "content": "しかし、待機人数がマイナス5人になることはない。そこで、次の処理を行う。"
+                },
+                {
+                  "type": "code",
+                  "language": "pseudocode",
+                  "start_line": 1,
+                  "line_numbers": false,
+                  "indent_style": "scope",
+                  "indent_size": 4,
+                  "lines": [
+                    "もし waiting < 0 ならば:",
+                    "    waiting = 0"
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "今回のように、現実の現象をプログラムで表現する際には、計算式だけでなく、その計算結果が現実の条件を満たしているかどうかについても考える必要がある。"
+                },
+                {
+                  "type": "text",
+                  "content": "問題文とコードを対応させる"
+                },
+                {
+                  "type": "text",
+                  "content": "次の処理内容を選択し、プログラムのどの部分に対応しているか確認してみよう。"
+                },
+                {
+                  "type": "code_link",
+                  "title": "問題文の処理とコードの対応",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "Arrival = [15, 30, 25, 35, 10, 5]",
+                      "Queue = [0, 0, 0, 0, 0, 0]",
+                      "capacity = 20",
+                      "waiting = 0",
+                      "i を 0 から 要素数(Arrival) - 1 まで 1 ずつ増やしながら繰り返す:",
+                      "    waiting = waiting + Arrival[i]",
+                      "    waiting = waiting - capacity",
+                      "    もし waiting < 0 ならば:",
+                      "        waiting = 0",
+                      "    Queue[i] = waiting",
+                      "表示する(Queue)"
+                    ]
+                  },
+                  "items": [
+                    {
+                      "id": "p1",
+                      "label": "到着人数を用意する",
+                      "targets": [
+                        {
+                          "line": 1
+                        }
+                      ],
+                      "explanation": "各時間帯に到着する人数を配列Arrivalに格納する。"
+                    },
+                    {
+                      "id": "p2",
+                      "label": "最初の待機人数を0人とする",
+                      "targets": [
+                        {
+                          "line": 4
+                        }
+                      ],
+                      "explanation": "シミュレーション開始前には待機している人がいないため、waitingを0に初期化する。"
+                    },
+                    {
+                      "id": "p3",
+                      "label": "各時間帯について順番に調べる",
+                      "targets": [
+                        {
+                          "line": 5
+                        }
+                      ],
+                      "explanation": "配列Arrivalの添字を変化させ、時間帯ごとに同じ処理を行う。"
+                    },
+                    {
+                      "id": "p4",
+                      "label": "新たに到着した人数を加える",
+                      "targets": [
+                        {
+                          "line": 6
+                        }
+                      ],
+                      "explanation": "前の時間帯から引き継いだwaitingに、新たな到着人数を加える。"
+                    },
+                    {
+                      "id": "p5",
+                      "label": "乗車定員を差し引く",
+                      "targets": [
+                        {
+                          "line": 7
+                        }
+                      ],
+                      "explanation": "乗車によって減少する人数を計算する。"
+                    },
+                    {
+                      "id": "p6",
+                      "label": "負の値になった場合は0にする",
+                      "targets": [
+                        {
+                          "line": 8
+                        },
+                        {
+                          "line": 9
+                        }
+                      ],
+                      "explanation": "待機人数は負の値にならないため、条件分岐によって補正する。"
+                    },
+                    {
+                      "id": "p7",
+                      "label": "乗車直後の待機人数を記録する",
+                      "targets": [
+                        {
+                          "line": 10
+                        }
+                      ],
+                      "explanation": "計算結果を配列Queueの対応する要素に格納する。"
+                    },
+                    {
+                      "id": "p8",
+                      "label": "すべての計算結果を表示する",
+                      "targets": [
+                        {
+                          "line": 11
+                        }
+                      ],
+                      "explanation": "繰り返し処理終了後に、配列Queueを表示する。"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "商と余りを利用して待ち時間を求める"
+                },
+                {
+                  "type": "text",
+                  "content": "最大待機人数が30人、一度に乗車できる最大人数が20人の場合について考える。"
+                },
+                {
+                  "type": "text",
+                  "content": "30 ÷ 20 = 1 余り10"
+                },
+                {
+                  "type": "text",
+                  "content": "1回の運行では20人しか乗車できないため、残りの10人が乗車するには、さらに1回の運行が必要である。したがって、必要な運行回数は2回となる。"
+                },
+                {
+                  "type": "code",
+                  "language": "pseudocode",
+                  "start_line": 1,
+                  "line_numbers": false,
+                  "indent_style": "scope",
+                  "indent_size": 4,
+                  "lines": [
+                    "times = max_waiting ÷ capacity",
+                    "もし max_waiting % capacity != 0 ならば:",
+                    "    times = times + 1"
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "このように、整数の商と余りを利用して、割り算の結果を整数に切り上げることができる。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則③：図やトレース表を書こう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "待機人数の変化をトレースする"
+                },
+                {
+                  "type": "text",
+                  "content": "今回のプログラムでは、変数waitingの値が次の繰り返し処理に引き継がれる。このようなプログラムでは、トレース表を作成することで、処理の流れを整理しやすくなる。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "i",
+                    "処理前のwaiting",
+                    "Arrival[i]",
+                    "加算後",
+                    "定員差引後",
+                    "補正後のwaiting"
+                  ],
+                  "rows": [
+                    [
+                      "0",
+                      "0",
+                      "15",
+                      "15",
+                      "-5",
+                      "0"
+                    ],
+                    [
+                      "1",
+                      "0",
+                      "30",
+                      "30",
+                      "10",
+                      "10"
+                    ],
+                    [
+                      "2",
+                      "10",
+                      "25",
+                      "35",
+                      "15",
+                      "15"
+                    ],
+                    [
+                      "3",
+                      "15",
+                      "35",
+                      "50",
+                      "30",
+                      "30"
+                    ],
+                    [
+                      "4",
+                      "30",
+                      "10",
+                      "40",
+                      "20",
+                      "20"
+                    ],
+                    [
+                      "5",
+                      "20",
+                      "5",
+                      "25",
+                      "5",
+                      "5"
+                    ]
+                  ],
+                  "caption": "待機人数の変化"
+                },
+                {
+                  "type": "text",
+                  "content": "ここで、補正後のwaitingの値が、次の行の処理前のwaitingに引き継がれていることに注目しよう。"
+                },
+                {
+                  "type": "text",
+                  "content": "プログラムの動きを確認する"
+                },
+                {
+                  "type": "text",
+                  "content": "ここでは、実際に繰り返し処理を1回ずつ進めてみよう。乗車定員を変更することもできるため、条件によって待機人数がどのように変化するのか確認してみよう。"
+                },
+                {
+                  "type": "text",
+                  "content": "最大値の変化を確認する"
+                },
+                {
+                  "type": "text",
+                  "content": "問3では、配列Queueの各要素を順番に調べ、最大値を求めている。この処理についてもトレース表を作成してみよう。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "i",
+                    "Queue[i]",
+                    "更新前のmax_waiting",
+                    "更新後のmax_waiting"
+                  ],
+                  "rows": [
+                    [
+                      "0",
+                      "0",
+                      "0",
+                      "0"
+                    ],
+                    [
+                      "1",
+                      "10",
+                      "0",
+                      "10"
+                    ],
+                    [
+                      "2",
+                      "15",
+                      "10",
+                      "15"
+                    ],
+                    [
+                      "3",
+                      "30",
+                      "15",
+                      "30"
+                    ],
+                    [
+                      "4",
+                      "20",
+                      "30",
+                      "30"
+                    ],
+                    [
+                      "5",
+                      "5",
+                      "30",
+                      "30"
+                    ]
+                  ],
+                  "caption": "最大待機人数の更新"
+                },
+                {
+                  "type": "text",
+                  "content": "待機人数は増加することも減少することもある。一方、変数max_waitingには、それまでに調べた値のうち最大の値が格納されているため、値が減少することはない。"
+                },
+                {
+                  "type": "step_trace",
+                  "title": "定員20人の待機人数の変化",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "Arrival = [15, 30, 25, 35, 10, 5]",
+                      "Queue = [0, 0, 0, 0, 0, 0]",
+                      "capacity = 20",
+                      "waiting = 0",
+                      "i を 0 から 要素数(Arrival) - 1 まで 1 ずつ増やしながら繰り返す:",
+                      "    waiting = waiting + Arrival[i]",
+                      "    waiting = waiting - capacity",
+                      "    もし waiting < 0 ならば:",
+                      "        waiting = 0",
+                      "    Queue[i] = waiting",
+                      "表示する(Queue)"
+                    ]
+                  },
+                  "variables": [
+                    {
+                      "id": "i",
+                      "label": "i"
+                    },
+                    {
+                      "id": "arrival",
+                      "label": "arrival"
+                    },
+                    {
+                      "id": "waiting",
+                      "label": "waiting"
+                    },
+                    {
+                      "id": "Queue",
+                      "label": "Queue"
+                    }
+                  ],
+                  "display": {
+                    "variables": true,
+                    "arrows": false,
+                    "trace_table": true,
+                    "compact": true,
+                    "trace_initial": false
+                  },
+                  "steps": [
+                    {
+                      "label": "実行前",
+                      "targets": [],
+                      "values": {
+                        "i": null,
+                        "arrival": null,
+                        "waiting": null,
+                        "Queue": "未設定"
+                      },
+                      "explanation": "開始前。"
+                    },
+                    {
+                      "label": "初期化",
+                      "targets": [
+                        {
+                          "line": 1
+                        },
+                        {
+                          "line": 2
+                        },
+                        {
+                          "line": 3
+                        },
+                        {
+                          "line": 4
+                        }
+                      ],
+                      "values": {
+                        "i": null,
+                        "arrival": null,
+                        "waiting": 0,
+                        "Queue": "[0, 0, 0, 0, 0, 0]"
+                      },
+                      "explanation": "乗車定員20人、待機人数0人。"
+                    },
+                    {
+                      "label": "1回目の運行",
+                      "targets": [
+                        {
+                          "line": 5
+                        },
+                        {
+                          "line": 6
+                        },
+                        {
+                          "line": 7
+                        },
+                        {
+                          "line": 8
+                        },
+                        {
+                          "line": 9
+                        },
+                        {
+                          "line": 10
+                        }
+                      ],
+                      "values": {
+                        "i": 0,
+                        "arrival": 15,
+                        "waiting": 0,
+                        "Queue": "[0, 0, 0, 0, 0, 0]"
+                      },
+                      "explanation": "0+15－20を計算し、負なら0に補正する。"
+                    },
+                    {
+                      "label": "2回目の運行",
+                      "targets": [
+                        {
+                          "line": 5
+                        },
+                        {
+                          "line": 6
+                        },
+                        {
+                          "line": 7
+                        },
+                        {
+                          "line": 8
+                        },
+                        {
+                          "line": 10
+                        }
+                      ],
+                      "values": {
+                        "i": 1,
+                        "arrival": 30,
+                        "waiting": 10,
+                        "Queue": "[0, 10, 0, 0, 0, 0]"
+                      },
+                      "explanation": "0+30－20を計算し、負なら0に補正する。"
+                    },
+                    {
+                      "label": "3回目の運行",
+                      "targets": [
+                        {
+                          "line": 5
+                        },
+                        {
+                          "line": 6
+                        },
+                        {
+                          "line": 7
+                        },
+                        {
+                          "line": 8
+                        },
+                        {
+                          "line": 10
+                        }
+                      ],
+                      "values": {
+                        "i": 2,
+                        "arrival": 25,
+                        "waiting": 15,
+                        "Queue": "[0, 10, 15, 0, 0, 0]"
+                      },
+                      "explanation": "10+25－20を計算し、負なら0に補正する。"
+                    },
+                    {
+                      "label": "4回目の運行",
+                      "targets": [
+                        {
+                          "line": 5
+                        },
+                        {
+                          "line": 6
+                        },
+                        {
+                          "line": 7
+                        },
+                        {
+                          "line": 8
+                        },
+                        {
+                          "line": 10
+                        }
+                      ],
+                      "values": {
+                        "i": 3,
+                        "arrival": 35,
+                        "waiting": 30,
+                        "Queue": "[0, 10, 15, 30, 0, 0]"
+                      },
+                      "explanation": "15+35－20を計算し、負なら0に補正する。"
+                    },
+                    {
+                      "label": "5回目の運行",
+                      "targets": [
+                        {
+                          "line": 5
+                        },
+                        {
+                          "line": 6
+                        },
+                        {
+                          "line": 7
+                        },
+                        {
+                          "line": 8
+                        },
+                        {
+                          "line": 10
+                        }
+                      ],
+                      "values": {
+                        "i": 4,
+                        "arrival": 10,
+                        "waiting": 20,
+                        "Queue": "[0, 10, 15, 30, 20, 0]"
+                      },
+                      "explanation": "30+10－20を計算し、負なら0に補正する。"
+                    },
+                    {
+                      "label": "6回目の運行",
+                      "targets": [
+                        {
+                          "line": 5
+                        },
+                        {
+                          "line": 6
+                        },
+                        {
+                          "line": 7
+                        },
+                        {
+                          "line": 8
+                        },
+                        {
+                          "line": 10
+                        }
+                      ],
+                      "values": {
+                        "i": 5,
+                        "arrival": 5,
+                        "waiting": 5,
+                        "Queue": "[0, 10, 15, 30, 20, 5]"
+                      },
+                      "explanation": "20+5－20を計算し、負なら0に補正する。"
+                    },
+                    {
+                      "label": "結果を表示",
+                      "targets": [
+                        {
+                          "line": 11
+                        }
+                      ],
+                      "values": {
+                        "i": 5,
+                        "arrival": 5,
+                        "waiting": 5,
+                        "Queue": "[0, 10, 15, 30, 20, 5]"
+                      },
+                      "explanation": "配列Queueを表示する。"
+                    }
+                  ]
+                },
+                {
+                  "type": "step_trace",
+                  "title": "最大待機人数の更新",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "max_waiting = 0",
+                      "i を 0 から 要素数(Queue) - 1 まで 1 ずつ増やしながら繰り返す:",
+                      "    もし Queue[i] > max_waiting ならば:",
+                      "        max_waiting = Queue[i]",
+                      "表示する(max_waiting)"
+                    ]
+                  },
+                  "variables": [
+                    {
+                      "id": "i",
+                      "label": "i"
+                    },
+                    {
+                      "id": "current",
+                      "label": "current"
+                    },
+                    {
+                      "id": "max_waiting",
+                      "label": "max_waiting"
+                    }
+                  ],
+                  "display": {
+                    "variables": true,
+                    "arrows": false,
+                    "trace_table": true,
+                    "compact": true,
+                    "trace_initial": false
+                  },
+                  "steps": [
+                    {
+                      "label": "実行前",
+                      "targets": [],
+                      "values": {
+                        "i": null,
+                        "current": null,
+                        "max_waiting": null
+                      },
+                      "explanation": "開始前。"
+                    },
+                    {
+                      "label": "初期化",
+                      "targets": [
+                        {
+                          "line": 1
+                        }
+                      ],
+                      "values": {
+                        "i": null,
+                        "current": null,
+                        "max_waiting": 0
+                      },
+                      "explanation": "最大値を0に初期化。"
+                    },
+                    {
+                      "label": "Queue[0]を比較",
+                      "targets": [
+                        {
+                          "line": 2
+                        },
+                        {
+                          "line": 3
+                        }
+                      ],
+                      "values": {
+                        "i": 0,
+                        "current": 0,
+                        "max_waiting": 0
+                      },
+                      "explanation": "現在の最大値は0人。"
+                    },
+                    {
+                      "label": "Queue[1]を比較",
+                      "targets": [
+                        {
+                          "line": 2
+                        },
+                        {
+                          "line": 3
+                        },
+                        {
+                          "line": 4
+                        }
+                      ],
+                      "values": {
+                        "i": 1,
+                        "current": 10,
+                        "max_waiting": 10
+                      },
+                      "explanation": "現在の最大値は10人。"
+                    },
+                    {
+                      "label": "Queue[2]を比較",
+                      "targets": [
+                        {
+                          "line": 2
+                        },
+                        {
+                          "line": 3
+                        },
+                        {
+                          "line": 4
+                        }
+                      ],
+                      "values": {
+                        "i": 2,
+                        "current": 15,
+                        "max_waiting": 15
+                      },
+                      "explanation": "現在の最大値は15人。"
+                    },
+                    {
+                      "label": "Queue[3]を比較",
+                      "targets": [
+                        {
+                          "line": 2
+                        },
+                        {
+                          "line": 3
+                        },
+                        {
+                          "line": 4
+                        }
+                      ],
+                      "values": {
+                        "i": 3,
+                        "current": 30,
+                        "max_waiting": 30
+                      },
+                      "explanation": "現在の最大値は30人。"
+                    },
+                    {
+                      "label": "Queue[4]を比較",
+                      "targets": [
+                        {
+                          "line": 2
+                        },
+                        {
+                          "line": 3
+                        }
+                      ],
+                      "values": {
+                        "i": 4,
+                        "current": 20,
+                        "max_waiting": 30
+                      },
+                      "explanation": "現在の最大値は30人。"
+                    },
+                    {
+                      "label": "Queue[5]を比較",
+                      "targets": [
+                        {
+                          "line": 2
+                        },
+                        {
+                          "line": 3
+                        }
+                      ],
+                      "values": {
+                        "i": 5,
+                        "current": 5,
+                        "max_waiting": 30
+                      },
+                      "explanation": "現在の最大値は30人。"
+                    },
+                    {
+                      "label": "最大値を表示",
+                      "targets": [
+                        {
+                          "line": 5
+                        }
+                      ],
+                      "values": {
+                        "i": 5,
+                        "current": 5,
+                        "max_waiting": 30
+                      },
+                      "explanation": "最大待機人数30人。"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則④：「具体例」を「一般的な処理」に置き換える",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "条件を変えて同じ処理を行う"
+                },
+                {
+                  "type": "text",
+                  "content": "問4では、一度に乗車できる最大人数を変えながら、シミュレーションを行っている。まず、繰り返し処理を使わずに考えてみよう。"
+                },
+                {
+                  "type": "code",
+                  "language": "pseudocode",
+                  "start_line": 1,
+                  "line_numbers": false,
+                  "indent_style": "scope",
+                  "indent_size": 4,
+                  "lines": [
+                    "待ち時間取得(Arrival, 15)",
+                    "待ち時間取得(Arrival, 20)",
+                    "待ち時間取得(Arrival, 25)",
+                    "待ち時間取得(Arrival, 30)"
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "この4行では、関数に渡す第2引数だけが異なっている。そこで、変化する値を配列に格納する。"
+                },
+                {
+                  "type": "text",
+                  "content": "そして、添字iを利用することで、4行の処理を次のように一般化できる。"
+                },
+                {
+                  "type": "code",
+                  "language": "pseudocode",
+                  "start_line": 1,
+                  "line_numbers": false,
+                  "indent_style": "scope",
+                  "indent_size": 4,
+                  "lines": [
+                    "i を 0 から 要素数(Capacity) - 1 まで 1 ずつ増やしながら繰り返す:",
+                    "    wait_time = 待ち時間取得(Arrival, Capacity[i])"
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "これまで何度も登場してきたインデックスループの考え方である。"
+                },
+                {
+                  "type": "text",
+                  "content": "条件を満たす最初の値を記録する"
+                },
+                {
+                  "type": "text",
+                  "content": "今回の問題では、単に推定待ち時間が10分以内となる乗車定員を求めるのではなく、その中で最小の乗車定員を求める必要がある。各乗車定員におけるシミュレーション結果を比較してみよう。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "乗車定員（人）",
+                    "最大待機人数（人）",
+                    "推定待ち時間（分）",
+                    "条件を満たすか"
+                  ],
+                  "rows": [
+                    [
+                      "15",
+                      "45",
+                      "30",
+                      "×"
+                    ],
+                    [
+                      "20",
+                      "30",
+                      "20",
+                      "×"
+                    ],
+                    [
+                      "25",
+                      "15",
+                      "10",
+                      "○"
+                    ],
+                    [
+                      "30",
+                      "5",
+                      "10",
+                      "○"
+                    ]
+                  ],
+                  "caption": "乗車定員別のシミュレーション結果"
+                },
+                {
+                  "type": "text",
+                  "content": "乗車定員25人と30人の両方が条件を満たしているが、求めたいのは最小の乗車定員である。そこで、乗車定員25人が条件を満たした時点で、その値を記録し、それ以降は上書きしないようにする。"
+                },
+                {
+                  "type": "code",
+                  "language": "pseudocode",
+                  "start_line": 1,
+                  "line_numbers": false,
+                  "indent_style": "scope",
+                  "indent_size": 4,
+                  "lines": [
+                    "もし wait_time <= 10 and best_capacity == 0 ならば:",
+                    "    best_capacity = Capacity[i]"
+                  ]
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "i",
+                    "Capacity[i]",
+                    "wait_time",
+                    "10分以内か",
+                    "更新後のbest_capacity"
+                  ],
+                  "rows": [
+                    [
+                      "0",
+                      "15",
+                      "30",
+                      "×",
+                      "0"
+                    ],
+                    [
+                      "1",
+                      "20",
+                      "20",
+                      "×",
+                      "0"
+                    ],
+                    [
+                      "2",
+                      "25",
+                      "10",
+                      "○",
+                      "25"
+                    ],
+                    [
+                      "3",
+                      "30",
+                      "10",
+                      "○",
+                      "25"
+                    ]
+                  ],
+                  "caption": "条件を満たす最小の乗車定員の探索"
+                },
+                {
+                  "type": "text",
+                  "content": "最後の繰り返し処理では、推定待ち時間が10分以内であっても、best_capacityには既に25が格納されている。そのため、条件式全体が成立せず、値は更新されない。"
+                },
+                {
+                  "type": "text",
+                  "content": "配列Capacityが小さい値から順番に並んでいることも重要な条件である。問題文に示されたデータの並び方にも注目しよう。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION4｜この問題から学べること",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "前の処理結果を引き継ぐプログラム"
+            },
+            {
+              "type": "text",
+              "content": "今回の問題で利用した、前の処理結果を次の処理に引き継ぐ考え方は、さまざまなシミュレーションで利用される。"
+            },
+            {
+              "type": "text",
+              "content": "貯水量のシミュレーション：前の貯水量＋流入量－使用量"
+            },
+            {
+              "type": "text",
+              "content": "商品の在庫管理：前の在庫数＋入荷数－販売数"
+            },
+            {
+              "type": "text",
+              "content": "預金残高の変化：前の残高＋入金額－出金額"
+            },
+            {
+              "type": "text",
+              "content": "今回の値＝前回の値＋増加量－減少量"
+            },
+            {
+              "type": "text",
+              "content": "題材が異なっていても、プログラムの基本的な構造は共通している。ただし、在庫の不足や預金残高の扱いなど、計算結果をどのように補正するかは、それぞれのモデルによって異なる。"
+            },
+            {
+              "type": "text",
+              "content": "複数の処理を一つの繰り返し処理にまとめる"
+            },
+            {
+              "type": "text",
+              "content": "問2と問3では、待機人数の取得と最大待機人数の取得を、それぞれ別の繰り返し処理で行った。しかし、最大待機人数だけを取得したいのであれば、待機人数を計算するたびに最大値を更新する方法も考えられる。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "waiting = 0",
+                "max_waiting = 0",
+                "i を 0 から 要素数(Arrival) - 1 まで 1 ずつ増やしながら繰り返す:",
+                "    waiting = waiting + Arrival[i] - capacity",
+                "    もし waiting < 0 ならば:",
+                "        waiting = 0",
+                "    もし waiting > max_waiting ならば:",
+                "        max_waiting = waiting",
+                "表示する(max_waiting)"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "Arrivalとcapacityには問2と同じ値が格納されているものとする。"
+            },
+            {
+              "type": "text",
+              "content": "変更前：待機人数の計算6回＋最大値の取得6回＝12回。\n変更後：待機人数の計算と最大値の取得を同じ繰り返し処理で行うため6回。"
+            },
+            {
+              "type": "text",
+              "content": "また、最大待機人数だけが必要であれば、配列Queueを用意する必要もなくなる。ただし、待機人数の変化をグラフで表示したい場合には、配列Queueに各時間帯の値を記録しておくことにも意味がある。"
+            },
+            {
+              "type": "text",
+              "content": "処理回数だけでなく、何のためにデータを保存するのかについても考えることが重要である。"
+            },
+            {
+              "type": "text",
+              "content": "繰り返し回数が半分になることは、実行時間が必ず半分になることを意味するわけではない。"
+            },
+            {
+              "type": "text",
+              "content": "モデル化とシミュレーションの限界"
+            },
+            {
+              "type": "text",
+              "content": "今回のシミュレーションでは、来園者が途中で列から離れないことや、10分ごとに必ず運行することなどを条件としている。しかし、実際の遊園地では、さまざまな現象が考えられる。"
+            },
+            {
+              "type": "text",
+              "content": "シミュレーションによって得られた結果は、設定した条件やモデルに基づいたものである。そのため、結果を現実に利用する際には、モデルの前提条件が適切であるかどうかについても考える必要がある。"
+            },
+            {
+              "type": "table",
+              "style": "standard",
+              "headers": [
+                "今回のモデル",
+                "実際に考えられる現象"
+              ],
+              "rows": [
+                [
+                  "到着人数はあらかじめ決まっている",
+                  "天候や曜日によって変化する"
+                ],
+                [
+                  "運行間隔は一定",
+                  "点検やトラブルによって変化する"
+                ],
+                [
+                  "待機中に列から離れない",
+                  "待ち時間が長いと列から離れる"
+                ],
+                [
+                  "定員まで乗車できる",
+                  "グループの人数などによって空席が生じる"
+                ],
+                [
+                  "10分単位で人数を集計する",
+                  "来園者はさまざまな時刻に到着する"
+                ]
+              ],
+              "caption": "今回のモデルと実際に考えられる現象"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

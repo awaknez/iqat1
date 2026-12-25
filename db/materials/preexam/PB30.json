@@ -1,0 +1,1384 @@
+{
+  "version": 1,
+  "material_series": "preexam_2027_basic",
+  "material_code": "PB30",
+  "material_title": "金額予想ゲーム",
+  "material_difficulty": 5,
+  "question": {
+    "text": "金額予想ゲーム",
+    "hint": "コードを初期化、注文処理、集計処理、結果表示の四つに分けて考えよう。それぞれの処理で、どの変数や配列を利用しているかに注目しよう。",
+    "content_blocks": {
+      "version": 1,
+      "blocks": [
+        {
+          "type": "text",
+          "content": "ハルトさんのクラスでは、文化祭で「金額予想ゲーム」というイベントを開催することになった。\nこのゲームでは、参加者が注文した商品の合計金額を、あらかじめ設定された金額にできるだけ近づけることを目指す。"
+        },
+        {
+          "type": "text",
+          "content": "①設定金額は1,000円とする。\n②参加者は、次のメニュー表から注文する商品を選ぶ。ただし、メニュー表には商品の金額が書かれていない。\n③商品を一つ注文するたびに、その商品の金額を予想して入力する。\n④自分が注文した商品の予想金額の合計が設定金額に近づくように、注文する商品や個数を調整する。\n⑤参加者は「注文をストップする」を選択するまで、何度でも注文することができる。ただし、最低1品は注文しなければならない。\n⑥注文終了後、予想金額の合計と実際の金額の合計を表示する。さらに、実際の金額の合計と設定金額との差額の絶対値を表示する。\n⑦複数の参加者の中で、差額が最も大きかった人が負けとなる。差額が等しい場合は同順位とする。"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "headers": [
+            "注文番号",
+            "商品名",
+            "価格"
+          ],
+          "rows": [
+            [
+              "1",
+              "ライス",
+              "？？？円"
+            ],
+            [
+              "2",
+              "お味噌汁",
+              "？？？円"
+            ],
+            [
+              "3",
+              "カツ丼",
+              "？？？円"
+            ],
+            [
+              "4",
+              "月見うどん",
+              "？？？円"
+            ],
+            [
+              "5",
+              "シーザーサラダ",
+              "？？？円"
+            ],
+            [
+              "6",
+              "カフェオレ",
+              "？？？円"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "ハルトさんは、このゲームをプログラムで実現するために、先生と話をしている。\nハルトさん：参加者によって注文する商品の数が異なりますね。どのようにプログラムを作成すればよいでしょうか。\n先生：注文を続けるかどうかを変数で管理すれば、注文する商品の数が決まっていなくても対応できますね。\nハルトさん：なるほど。また、注文した商品ごとの予想金額と実際の金額を記録するために、二つの配列を利用できそうです。\n先生：そうですね。注文が終了した後、それぞれの配列の要素を利用して合計金額を求めればよいですね。"
+        },
+        {
+          "type": "text",
+          "content": "そこで、ハルトさんはプログラムを次の四つの処理に分けて作成することにした。\n処理1：初期化。変数と配列を準備する。\n処理2：注文処理。商品を注文し、予想金額と実際の金額を配列に記録する。\n処理3：集計処理。二つの配列から、それぞれの合計金額を求める。\n処理4：結果表示。設定金額との差額を求め、結果を表示する。"
+        },
+        {
+          "type": "text",
+          "content": "関数 金額取得(注文番号) は、引数として指定された注文番号に対応する商品名を表示し、その商品の実際の金額を返す関数である。"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "headers": [
+            "注文番号",
+            "表示する商品名",
+            "返す値"
+          ],
+          "rows": [
+            [
+              "1",
+              "ライス",
+              "150"
+            ],
+            [
+              "2",
+              "お味噌汁",
+              "180"
+            ],
+            [
+              "3",
+              "カツ丼",
+              "450"
+            ],
+            [
+              "4",
+              "月見うどん",
+              "400"
+            ],
+            [
+              "5",
+              "シーザーサラダ",
+              "450"
+            ],
+            [
+              "6",
+              "カフェオレ",
+              "200"
+            ]
+          ]
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": false,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "price = 金額取得(3)"
+          ]
+        },
+        {
+          "type": "text",
+          "content": "画面には「注文商品はカツ丼です」と表示され、変数priceには450が代入される。なお、関数が返した金額は、この時点では参加者の画面に表示されないものとする。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "# 変数と配列の初期化",
+            "order_or_stop = 1",
+            "Yosou_kingaku = []",
+            "Jissai_kingaku = []",
+            "yosou_total = 0",
+            "jissai_total = 0",
+            "settei = 1000",
+            "x = 0",
+            "# 金額を予想しながら注文する",
+            "order_or_stop == {{blank:A}} の間繰り返す:",
+            "    表示する(\"注文番号を入力してください\")",
+            "    order_num = 【外部からの入力】",
+            "    jissai_price = 金額取得(order_num)",
+            "    Jissai_kingaku[x] = jissai_price",
+            "    表示する(\"予想金額を入力してください\")",
+            "    yosou_price = 【外部からの入力】",
+            "    Yosou_kingaku[{{blank:B}}] = {{blank:C}}",
+            "    表示する(\"予想金額を追加しました\")",
+            "    x = x + 1",
+            "    表示する(\"注文する：1、ストップする：0\")",
+            "    order_or_stop = 【外部からの入力】",
+            "# 予想金額の合計を求める",
+            "i を 0 から 要素数(Yosou_kingaku) - 1 まで 1 ずつ増やしながら繰り返す:",
+            "    yosou_total = {{blank:D}} + Yosou_kingaku[i]",
+            "# 実際の金額の合計を求める",
+            "n を 0 から 要素数(Jissai_kingaku) - 1 まで 1 ずつ増やしながら繰り返す:",
+            "    jissai_total = jissai_total + Jissai_kingaku[n]",
+            "sagaku = 絶対値({{blank:E}} - {{blank:F}})",
+            "表示する(\"予想金額の合計は\", yosou_total, \"円です\")",
+            "表示する(\"実際の金額の合計は\", jissai_total, \"円です\")",
+            "表示する(\"設定金額との差額は\", sagaku, \"円です\")"
+          ],
+          "blanks": [
+            {
+              "id": "A",
+              "label": "ア",
+              "size": "medium"
+            },
+            {
+              "id": "B",
+              "label": "イ",
+              "size": "medium"
+            },
+            {
+              "id": "C",
+              "label": "ウ",
+              "size": "medium"
+            },
+            {
+              "id": "D",
+              "label": "エ",
+              "size": "medium"
+            },
+            {
+              "id": "E",
+              "label": "オ",
+              "size": "medium"
+            },
+            {
+              "id": "F",
+              "label": "カ",
+              "size": "medium"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "注文番号は1以上6以下の整数とする。\n予想金額は0以上の整数とする。\n注文を続ける場合は1、注文を終了する場合は0を入力する。\n配列の現在の要素数と等しい添字を指定して代入した場合は、配列の末尾に新しい要素が追加されるものとする。\n関数 絶対値(a) は、引数aの絶対値を返す関数とする。"
+        },
+        {
+          "type": "text",
+          "content": "空欄ア～カに入れるものとして最も適当なものを、次の解答群からそれぞれ選べ。ただし、28行目では、実際の金額の合計から設定金額を引いた値の絶対値を求めるものとする。"
+        }
+      ]
+    }
+  },
+  "response_spec": {
+    "version": 1,
+    "blanks": [
+      {
+        "id": "A",
+        "label": "ア",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "B",
+        "label": "イ",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "C",
+        "label": "ウ",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "D",
+        "label": "エ",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "E",
+        "label": "オ",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "F",
+        "label": "カ",
+        "answer_group_key": "G01"
+      }
+    ]
+  },
+  "choices": [
+    {
+      "answer_group_key": "G01",
+      "option_key": "0",
+      "choice": "0",
+      "commentary": "0は注文終了を示す。最初はorder_or_stopが1なので0を継続条件にすると注文処理が一度も実行されない。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "1",
+      "choice": "1",
+      "commentary": "注文する状態を1で表しているため、order_or_stopが1である間、繰り返す。① 1 が適切。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "2",
+      "choice": "x",
+      "commentary": "注文するたびに異なる位置に値を保存する必要があるため、カウンター変数② x が適切。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "3",
+      "choice": "i",
+      "commentary": "iは予想金額を集計するループで使用する添字。注文時には注文回数を管理するxを使用する。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "4",
+      "choice": "n",
+      "commentary": "nは実際の金額を集計するループで使用する添字。注文時の添字xとは異なる。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "5",
+      "choice": "jissai_price",
+      "commentary": "jissai_priceは商品の実際の金額。予想金額の配列にはyosou_priceを保存する。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "6",
+      "choice": "yosou_price",
+      "commentary": "予想金額を格納する配列なので、⑥ yosou_price を代入する。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "7",
+      "choice": "Jissai_kingaku",
+      "commentary": "Jissai_kingakuは実際の金額を格納する配列全体である。個々の金額や集計結果を保持する変数とは異なる。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "8",
+      "choice": "Yosou_kingaku",
+      "commentary": "Yosou_kingakuは予想金額を格納する配列全体である。個々の金額や合計を保持する変数とは異なる。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "9",
+      "choice": "settei",
+      "commentary": "設定金額を格納している変数⑨ settei が適切。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "10",
+      "choice": "sagaku",
+      "commentary": "sagakuは計算した差額を保持する変数。差額を求める際に使う設定金額や実際の合計金額ではない。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "11",
+      "choice": "jissai_total",
+      "commentary": "設定金額と比較するのは実際の金額の合計なので、⑪ jissai_total が適切。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "12",
+      "choice": "yosou_total",
+      "commentary": "それまでの予想金額の合計に新しい金額を加えるため、⑫ yosou_total が適切。"
+    }
+  ],
+  "answer": {
+    "correct_responses": {
+      "A": "1",
+      "B": "2",
+      "C": "6",
+      "D": "12",
+      "E": "11",
+      "F": "9"
+    },
+    "content_blocks": {
+      "version": 1,
+      "explanation_layout": "four_principles",
+      "blocks": [
+        {
+          "type": "section",
+          "title": "SECTION1｜正解・重要ポイント",
+          "collapsible": false,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "ア：① 1\nイ：② x\nウ：⑥ yosou_price\nエ：⑫ yosou_total\nオ：⑪ jissai_total\nカ：⑨ settei"
+            },
+            {
+              "type": "text",
+              "content": "長いプログラムを読み解く際には、最初からすべてのコードを細かく読もうとするのではなく、目的ごとの処理のまとまりを見つけることが重要である。それぞれの処理について、使用する変数や配列、繰り返しの目的を整理しよう。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "# 変数と配列の初期化",
+                "order_or_stop = 1",
+                "Yosou_kingaku = []",
+                "Jissai_kingaku = []",
+                "yosou_total = 0",
+                "jissai_total = 0",
+                "settei = 1000",
+                "x = 0",
+                "# 金額を予想しながら注文する",
+                "order_or_stop == 1 の間繰り返す:",
+                "    表示する(\"注文番号を入力してください\")",
+                "    order_num = 【外部からの入力】",
+                "    jissai_price = 金額取得(order_num)",
+                "    Jissai_kingaku[x] = jissai_price",
+                "    表示する(\"予想金額を入力してください\")",
+                "    yosou_price = 【外部からの入力】",
+                "    Yosou_kingaku[x] = yosou_price",
+                "    表示する(\"予想金額を追加しました\")",
+                "    x = x + 1",
+                "    表示する(\"注文する：1、ストップする：0\")",
+                "    order_or_stop = 【外部からの入力】",
+                "# 予想金額の合計を求める",
+                "i を 0 から 要素数(Yosou_kingaku) - 1 まで 1 ずつ増やしながら繰り返す:",
+                "    yosou_total = yosou_total + Yosou_kingaku[i]",
+                "# 実際の金額の合計を求める",
+                "n を 0 から 要素数(Jissai_kingaku) - 1 まで 1 ずつ増やしながら繰り返す:",
+                "    jissai_total = jissai_total + Jissai_kingaku[n]",
+                "sagaku = 絶対値(jissai_total - settei)",
+                "表示する(\"予想金額の合計は\", yosou_total, \"円です\")",
+                "表示する(\"実際の金額の合計は\", jissai_total, \"円です\")",
+                "表示する(\"設定金額との差額は\", sagaku, \"円です\")"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION2｜4原則に基づく解説",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "section",
+              "title": "原則①：何を解決したいのかをつかむ",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "注文した商品の実際の合計金額を設定金額に近づけるゲームである。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "注文回数",
+                    "商品",
+                    "予想金額",
+                    "実際の金額"
+                  ],
+                  "rows": [
+                    [
+                      "1",
+                      "カツ丼",
+                      "500",
+                      "450"
+                    ],
+                    [
+                      "2",
+                      "月見うどん",
+                      "300",
+                      "400"
+                    ],
+                    [
+                      "3",
+                      "カフェオレ",
+                      "200",
+                      "200"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則②：「やろうとしていること」をコードから見つけよう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "今回のコードは31行あるが、大きく四つの処理に分けることができる。長いプログラムであっても、問題文に書かれている処理を手掛かりにすることで、コードを読み解きやすくなる。"
+                },
+                {
+                  "type": "code_link",
+                  "title": "問題文の処理とコードの対応",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "# 変数と配列の初期化",
+                      "order_or_stop = 1",
+                      "Yosou_kingaku = []",
+                      "Jissai_kingaku = []",
+                      "yosou_total = 0",
+                      "jissai_total = 0",
+                      "settei = 1000",
+                      "x = 0",
+                      "# 金額を予想しながら注文する",
+                      "order_or_stop == 1 の間繰り返す:",
+                      "    表示する(\"注文番号を入力してください\")",
+                      "    order_num = 【外部からの入力】",
+                      "    jissai_price = 金額取得(order_num)",
+                      "    Jissai_kingaku[x] = jissai_price",
+                      "    表示する(\"予想金額を入力してください\")",
+                      "    yosou_price = 【外部からの入力】",
+                      "    Yosou_kingaku[x] = yosou_price",
+                      "    表示する(\"予想金額を追加しました\")",
+                      "    x = x + 1",
+                      "    表示する(\"注文する：1、ストップする：0\")",
+                      "    order_or_stop = 【外部からの入力】",
+                      "# 予想金額の合計を求める",
+                      "i を 0 から 要素数(Yosou_kingaku) - 1 まで 1 ずつ増やしながら繰り返す:",
+                      "    yosou_total = yosou_total + Yosou_kingaku[i]",
+                      "# 実際の金額の合計を求める",
+                      "n を 0 から 要素数(Jissai_kingaku) - 1 まで 1 ずつ増やしながら繰り返す:",
+                      "    jissai_total = jissai_total + Jissai_kingaku[n]",
+                      "sagaku = 絶対値(jissai_total - settei)",
+                      "表示する(\"予想金額の合計は\", yosou_total, \"円です\")",
+                      "表示する(\"実際の金額の合計は\", jissai_total, \"円です\")",
+                      "表示する(\"設定金額との差額は\", sagaku, \"円です\")"
+                    ]
+                  },
+                  "items": [
+                    {
+                      "id": "p1",
+                      "label": "処理1：初期化",
+                      "targets": [
+                        {
+                          "line": 1
+                        },
+                        {
+                          "line": 2
+                        },
+                        {
+                          "line": 3
+                        },
+                        {
+                          "line": 4
+                        },
+                        {
+                          "line": 5
+                        },
+                        {
+                          "line": 6
+                        },
+                        {
+                          "line": 7
+                        },
+                        {
+                          "line": 8
+                        }
+                      ],
+                      "explanation": "処理1：初期化処理を確認する。"
+                    },
+                    {
+                      "id": "p2",
+                      "label": "処理2：注文処理",
+                      "targets": [
+                        {
+                          "line": 9
+                        },
+                        {
+                          "line": 10
+                        },
+                        {
+                          "line": 11
+                        },
+                        {
+                          "line": 12
+                        },
+                        {
+                          "line": 13
+                        },
+                        {
+                          "line": 14
+                        },
+                        {
+                          "line": 15
+                        },
+                        {
+                          "line": 16
+                        },
+                        {
+                          "line": 17
+                        },
+                        {
+                          "line": 18
+                        },
+                        {
+                          "line": 19
+                        },
+                        {
+                          "line": 20
+                        },
+                        {
+                          "line": 21
+                        }
+                      ],
+                      "explanation": "処理2：注文処理処理を確認する。"
+                    },
+                    {
+                      "id": "p3",
+                      "label": "処理3：集計処理",
+                      "targets": [
+                        {
+                          "line": 22
+                        },
+                        {
+                          "line": 23
+                        },
+                        {
+                          "line": 24
+                        },
+                        {
+                          "line": 25
+                        },
+                        {
+                          "line": 26
+                        },
+                        {
+                          "line": 27
+                        }
+                      ],
+                      "explanation": "処理3：集計処理処理を確認する。"
+                    },
+                    {
+                      "id": "p4",
+                      "label": "処理4：結果表示",
+                      "targets": [
+                        {
+                          "line": 28
+                        },
+                        {
+                          "line": 29
+                        },
+                        {
+                          "line": 30
+                        },
+                        {
+                          "line": 31
+                        }
+                      ],
+                      "explanation": "処理4：結果表示処理を確認する。"
+                    },
+                    {
+                      "id": "p5",
+                      "label": "注文する状態にする",
+                      "targets": [
+                        {
+                          "line": 2
+                        }
+                      ],
+                      "explanation": "注文する状態にする処理を確認する。"
+                    },
+                    {
+                      "id": "p6",
+                      "label": "二つの配列を準備する",
+                      "targets": [
+                        {
+                          "line": 3
+                        },
+                        {
+                          "line": 4
+                        }
+                      ],
+                      "explanation": "二つの配列を準備する処理を確認する。"
+                    },
+                    {
+                      "id": "p7",
+                      "label": "合計金額を初期化する",
+                      "targets": [
+                        {
+                          "line": 5
+                        },
+                        {
+                          "line": 6
+                        }
+                      ],
+                      "explanation": "合計金額を初期化する処理を確認する。"
+                    },
+                    {
+                      "id": "p8",
+                      "label": "設定金額を代入する",
+                      "targets": [
+                        {
+                          "line": 7
+                        }
+                      ],
+                      "explanation": "設定金額を代入する処理を確認する。"
+                    },
+                    {
+                      "id": "p9",
+                      "label": "カウンター変数を初期化する",
+                      "targets": [
+                        {
+                          "line": 8
+                        }
+                      ],
+                      "explanation": "カウンター変数を初期化する処理を確認する。"
+                    },
+                    {
+                      "id": "p10",
+                      "label": "注文を続ける条件を確認する",
+                      "targets": [
+                        {
+                          "line": 10
+                        }
+                      ],
+                      "explanation": "注文を続ける条件を確認する処理を確認する。"
+                    },
+                    {
+                      "id": "p11",
+                      "label": "商品を選択する",
+                      "targets": [
+                        {
+                          "line": 11
+                        },
+                        {
+                          "line": 12
+                        }
+                      ],
+                      "explanation": "商品を選択する処理を確認する。"
+                    },
+                    {
+                      "id": "p12",
+                      "label": "商品の実際の金額を取得する",
+                      "targets": [
+                        {
+                          "line": 13
+                        }
+                      ],
+                      "explanation": "商品の実際の金額を取得する処理を確認する。"
+                    },
+                    {
+                      "id": "p13",
+                      "label": "実際の金額を配列に保存する",
+                      "targets": [
+                        {
+                          "line": 14
+                        }
+                      ],
+                      "explanation": "実際の金額を配列に保存する処理を確認する。"
+                    },
+                    {
+                      "id": "p14",
+                      "label": "予想金額を入力する",
+                      "targets": [
+                        {
+                          "line": 15
+                        },
+                        {
+                          "line": 16
+                        }
+                      ],
+                      "explanation": "予想金額を入力する処理を確認する。"
+                    },
+                    {
+                      "id": "p15",
+                      "label": "予想金額を配列に保存する",
+                      "targets": [
+                        {
+                          "line": 17
+                        }
+                      ],
+                      "explanation": "予想金額を配列に保存する処理を確認する。"
+                    },
+                    {
+                      "id": "p16",
+                      "label": "カウンター変数を1増やす",
+                      "targets": [
+                        {
+                          "line": 19
+                        }
+                      ],
+                      "explanation": "カウンター変数を1増やす処理を確認する。"
+                    },
+                    {
+                      "id": "p17",
+                      "label": "注文を続けるかどうかを選択する",
+                      "targets": [
+                        {
+                          "line": 20
+                        },
+                        {
+                          "line": 21
+                        }
+                      ],
+                      "explanation": "注文を続けるかどうかを選択する処理を確認する。"
+                    },
+                    {
+                      "id": "p18",
+                      "label": "予想金額の合計を求める",
+                      "targets": [
+                        {
+                          "line": 23
+                        },
+                        {
+                          "line": 24
+                        }
+                      ],
+                      "explanation": "予想金額の合計を求める処理を確認する。"
+                    },
+                    {
+                      "id": "p19",
+                      "label": "実際の金額の合計を求める",
+                      "targets": [
+                        {
+                          "line": 26
+                        },
+                        {
+                          "line": 27
+                        }
+                      ],
+                      "explanation": "実際の金額の合計を求める処理を確認する。"
+                    },
+                    {
+                      "id": "p20",
+                      "label": "設定金額との差額を求める",
+                      "targets": [
+                        {
+                          "line": 28
+                        }
+                      ],
+                      "explanation": "設定金額との差額を求める処理を確認する。"
+                    },
+                    {
+                      "id": "p21",
+                      "label": "二つの合計金額を表示する",
+                      "targets": [
+                        {
+                          "line": 29
+                        },
+                        {
+                          "line": 30
+                        }
+                      ],
+                      "explanation": "二つの合計金額を表示する処理を確認する。"
+                    },
+                    {
+                      "id": "p22",
+                      "label": "差額を表示する",
+                      "targets": [
+                        {
+                          "line": 31
+                        }
+                      ],
+                      "explanation": "差額を表示する処理を確認する。"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則③：図やトレース表を書こう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "まず、カツ丼を注文し、その金額を500円と予想した場合を考えてみよう。関数が画面に表示する内容と、関数が返す値は異なる。画面には商品名が表示されるが、変数jissai_priceには金額450が代入される。"
+                },
+                {
+                  "type": "code",
+                  "language": "pseudocode",
+                  "start_line": 1,
+                  "line_numbers": false,
+                  "indent_style": "scope",
+                  "indent_size": 4,
+                  "lines": [
+                    "order_num = 3",
+                    "jissai_price = 金額取得(order_num)"
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "最初の注文では、カウンター変数xの値は0である。したがって、二つの配列の添字0の位置に、それぞれの金額が追加される。次の商品を注文した際には、添字1の位置にそれぞれの金額を保存する。"
+                },
+                {
+                  "type": "text",
+                  "content": "次のように3品の商品を注文した場合を考えてみよう。注文ごとの金額を二つの配列に保存する。3品目の注文終了後、参加者が0を入力すると、order_or_stopの値が0になるため、10行目の繰り返し条件が成立しなくなる。したがって、注文処理が終了し、次の集計処理に進む。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "注文回数",
+                    "商品",
+                    "予想金額",
+                    "実際の金額"
+                  ],
+                  "rows": [
+                    [
+                      "1",
+                      "カツ丼",
+                      "500",
+                      "450"
+                    ],
+                    [
+                      "2",
+                      "月見うどん",
+                      "300",
+                      "400"
+                    ],
+                    [
+                      "3",
+                      "カフェオレ",
+                      "200",
+                      "200"
+                    ]
+                  ]
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "処理",
+                    "x（処理後）",
+                    "Yosou_kingaku",
+                    "Jissai_kingaku"
+                  ],
+                  "rows": [
+                    [
+                      "初期状態",
+                      "0",
+                      "[]",
+                      "[]"
+                    ],
+                    [
+                      "1品目",
+                      "1",
+                      "[500]",
+                      "[450]"
+                    ],
+                    [
+                      "2品目",
+                      "2",
+                      "[500,300]",
+                      "[450,400]"
+                    ],
+                    [
+                      "3品目",
+                      "3",
+                      "[500,300,200]",
+                      "[450,400,200]"
+                    ]
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "注文終了後、二つの配列について、それぞれインデックスループを利用して合計金額を求める。23～24行目では予想金額の合計を、26～27行目では実際の金額の合計を求める。"
+                },
+                {
+                  "type": "text",
+                  "content": "Yosou_kingaku=[500,300,200]\n23～24行目のインデックスループ\n500 + 300 + 200 = 1000\nJissai_kingaku=[450,400,200]\n26～27行目のインデックスループ\n450 + 400 + 200 = 1050"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "処理",
+                    "添字",
+                    "取得値",
+                    "yosou_total",
+                    "jissai_total"
+                  ],
+                  "rows": [
+                    [
+                      "初期状態",
+                      "―",
+                      "―",
+                      "0",
+                      "0"
+                    ],
+                    [
+                      "予想金額の集計",
+                      "0",
+                      "500",
+                      "500",
+                      "0"
+                    ],
+                    [
+                      "予想金額の集計",
+                      "1",
+                      "300",
+                      "800",
+                      "0"
+                    ],
+                    [
+                      "予想金額の集計",
+                      "2",
+                      "200",
+                      "1000",
+                      "0"
+                    ],
+                    [
+                      "実際の金額の集計",
+                      "0",
+                      "450",
+                      "1000",
+                      "450"
+                    ],
+                    [
+                      "実際の金額の集計",
+                      "1",
+                      "400",
+                      "1000",
+                      "850"
+                    ],
+                    [
+                      "実際の金額の集計",
+                      "2",
+                      "200",
+                      "1000",
+                      "1050"
+                    ]
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "今回のゲームでは、設定金額を上回った場合も、下回った場合も、設定金額からどれだけ離れているかを比較する必要がある。絶対値を利用することで、設定金額からの差を正負に関係なく比較することができる。"
+                },
+                {
+                  "type": "text",
+                  "content": "|950 - 1000| = 50\n|1050 - 1000| = 50"
+                },
+                {
+                  "type": "text",
+                  "content": "予想金額の合計は1000円です\n実際の金額の合計は1050円です\n設定金額との差額は50円です"
+                },
+                {
+                  "type": "step_trace",
+                  "title": "3品分の注文と集計",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "# 変数と配列の初期化",
+                      "order_or_stop = 1",
+                      "Yosou_kingaku = []",
+                      "Jissai_kingaku = []",
+                      "yosou_total = 0",
+                      "jissai_total = 0",
+                      "settei = 1000",
+                      "x = 0",
+                      "# 金額を予想しながら注文する",
+                      "order_or_stop == 1 の間繰り返す:",
+                      "    表示する(\"注文番号を入力してください\")",
+                      "    order_num = 【外部からの入力】",
+                      "    jissai_price = 金額取得(order_num)",
+                      "    Jissai_kingaku[x] = jissai_price",
+                      "    表示する(\"予想金額を入力してください\")",
+                      "    yosou_price = 【外部からの入力】",
+                      "    Yosou_kingaku[x] = yosou_price",
+                      "    表示する(\"予想金額を追加しました\")",
+                      "    x = x + 1",
+                      "    表示する(\"注文する：1、ストップする：0\")",
+                      "    order_or_stop = 【外部からの入力】",
+                      "# 予想金額の合計を求める",
+                      "i を 0 から 要素数(Yosou_kingaku) - 1 まで 1 ずつ増やしながら繰り返す:",
+                      "    yosou_total = yosou_total + Yosou_kingaku[i]",
+                      "# 実際の金額の合計を求める",
+                      "n を 0 から 要素数(Jissai_kingaku) - 1 まで 1 ずつ増やしながら繰り返す:",
+                      "    jissai_total = jissai_total + Jissai_kingaku[n]",
+                      "sagaku = 絶対値(jissai_total - settei)",
+                      "表示する(\"予想金額の合計は\", yosou_total, \"円です\")",
+                      "表示する(\"実際の金額の合計は\", jissai_total, \"円です\")",
+                      "表示する(\"設定金額との差額は\", sagaku, \"円です\")"
+                    ]
+                  },
+                  "variables": [
+                    {
+                      "id": "x",
+                      "label": "x"
+                    },
+                    {
+                      "id": "yosou_total",
+                      "label": "yosou_total"
+                    },
+                    {
+                      "id": "jissai_total",
+                      "label": "jissai_total"
+                    },
+                    {
+                      "id": "order_or_stop",
+                      "label": "order_or_stop"
+                    },
+                    {
+                      "id": "sagaku",
+                      "label": "sagaku"
+                    }
+                  ],
+                  "display": {
+                    "variables": true,
+                    "arrows": false,
+                    "trace_table": true,
+                    "compact": true,
+                    "trace_initial": false
+                  },
+                  "steps": [
+                    {
+                      "label": "実行前",
+                      "targets": [],
+                      "values": {
+                        "x": 0,
+                        "yosou_total": 0,
+                        "jissai_total": 0,
+                        "order_or_stop": 1,
+                        "sagaku": null
+                      },
+                      "explanation": "変数と配列を初期化した状態。"
+                    },
+                    {
+                      "label": "カツ丼を注文",
+                      "targets": [
+                        {
+                          "line": 10
+                        },
+                        {
+                          "line": 12
+                        },
+                        {
+                          "line": 13
+                        },
+                        {
+                          "line": 14
+                        },
+                        {
+                          "line": 16
+                        },
+                        {
+                          "line": 17
+                        },
+                        {
+                          "line": 19
+                        },
+                        {
+                          "line": 21
+                        }
+                      ],
+                      "values": {
+                        "x": 1,
+                        "yosou_total": 0,
+                        "jissai_total": 0,
+                        "order_or_stop": 1,
+                        "sagaku": null
+                      },
+                      "explanation": "予想500円、実際450円を添字0に格納し、注文継続を選ぶ。"
+                    },
+                    {
+                      "label": "月見うどんを注文",
+                      "targets": [
+                        {
+                          "line": 10
+                        },
+                        {
+                          "line": 12
+                        },
+                        {
+                          "line": 13
+                        },
+                        {
+                          "line": 14
+                        },
+                        {
+                          "line": 16
+                        },
+                        {
+                          "line": 17
+                        },
+                        {
+                          "line": 19
+                        },
+                        {
+                          "line": 21
+                        }
+                      ],
+                      "values": {
+                        "x": 2,
+                        "yosou_total": 0,
+                        "jissai_total": 0,
+                        "order_or_stop": 1,
+                        "sagaku": null
+                      },
+                      "explanation": "予想300円、実際400円を添字1に格納し、注文継続を選ぶ。"
+                    },
+                    {
+                      "label": "カフェオレを注文",
+                      "targets": [
+                        {
+                          "line": 10
+                        },
+                        {
+                          "line": 12
+                        },
+                        {
+                          "line": 13
+                        },
+                        {
+                          "line": 14
+                        },
+                        {
+                          "line": 16
+                        },
+                        {
+                          "line": 17
+                        },
+                        {
+                          "line": 19
+                        },
+                        {
+                          "line": 21
+                        }
+                      ],
+                      "values": {
+                        "x": 3,
+                        "yosou_total": 0,
+                        "jissai_total": 0,
+                        "order_or_stop": 0,
+                        "sagaku": null
+                      },
+                      "explanation": "予想200円、実際200円を添字2に格納し、注文終了を選ぶ。"
+                    },
+                    {
+                      "label": "予想金額を集計",
+                      "targets": [
+                        {
+                          "line": 23
+                        },
+                        {
+                          "line": 24
+                        }
+                      ],
+                      "values": {
+                        "x": 3,
+                        "yosou_total": 1000,
+                        "jissai_total": 0,
+                        "order_or_stop": 0,
+                        "sagaku": null
+                      },
+                      "explanation": "500 + 300 + 200 = 1000。"
+                    },
+                    {
+                      "label": "実際の金額を集計",
+                      "targets": [
+                        {
+                          "line": 26
+                        },
+                        {
+                          "line": 27
+                        }
+                      ],
+                      "values": {
+                        "x": 3,
+                        "yosou_total": 1000,
+                        "jissai_total": 1050,
+                        "order_or_stop": 0,
+                        "sagaku": null
+                      },
+                      "explanation": "450 + 400 + 200 = 1050。"
+                    },
+                    {
+                      "label": "差額を求めて表示",
+                      "targets": [
+                        {
+                          "line": 28
+                        },
+                        {
+                          "line": 29
+                        },
+                        {
+                          "line": 30
+                        },
+                        {
+                          "line": 31
+                        }
+                      ],
+                      "values": {
+                        "x": 3,
+                        "yosou_total": 1000,
+                        "jissai_total": 1050,
+                        "order_or_stop": 0,
+                        "sagaku": 50
+                      },
+                      "explanation": "絶対値(1050 - 1000) = 50。"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則④：「具体例」を「一般的な処理」に置き換える",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "今回の具体例では3品の商品を注文している。しかし、参加者によって注文する商品の数は異なる。配列の要素数を利用することで、注文する商品の数が変化しても対応できる。これが、配列とインデックスループを組み合わせる大きな利点の一つである。"
+                },
+                {
+                  "type": "text",
+                  "content": "1品注文した場合：[500]、要素数1、最後の添字0\n3品注文した場合：[500,300,200]、要素数3、最後の添字2\n5品注文した場合：[500,300,200,150,100]、要素数5、最後の添字4\nいずれの場合も最後の添字は要素数-1で表すことができる。"
+                },
+                {
+                  "type": "code",
+                  "language": "pseudocode",
+                  "start_line": 1,
+                  "line_numbers": false,
+                  "indent_style": "scope",
+                  "indent_size": 4,
+                  "lines": [
+                    "i を 0 から 要素数(Yosou_kingaku) - 1 まで 1 ずつ増やしながら繰り返す:",
+                    "    yosou_total = yosou_total + Yosou_kingaku[i]"
+                  ]
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "変数",
+                    "使用する処理",
+                    "役割"
+                  ],
+                  "rows": [
+                    [
+                      "x",
+                      "注文処理",
+                      "金額を保存する位置"
+                    ],
+                    [
+                      "i",
+                      "予想金額の集計",
+                      "予想金額を取得する位置"
+                    ],
+                    [
+                      "n",
+                      "実際の金額の集計",
+                      "実際の金額を取得する位置"
+                    ]
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "同じカウンター変数であっても、どの処理で使用されているのかを確認することが重要である。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION4｜この問題から学べること",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "今回のプログラムでは、注文した商品の金額を配列に保存し、注文終了後に合計金額を求めている。しかし、注文ごとの金額を後から利用する必要がなく、最終的な合計金額だけを求めたいのであれば、注文するたびに合計金額を更新する方法も考えられる。"
+            },
+            {
+              "type": "text",
+              "content": "今回の方法：商品を注文する→配列に金額を保存する→注文終了後に集計する。\n別の方法：商品を注文する→その場で合計金額に加える→注文終了後に結果を表示する。\n今回の方法では注文ごとの金額を後から確認できる。別の方法では合計だけが必要なら配列を用意しなくてもよい。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "order_or_stop = 1",
+                "yosou_total = 0",
+                "jissai_total = 0",
+                "settei = 1000",
+                "order_or_stop == 1 の間繰り返す:",
+                "    表示する(\"注文番号を入力してください\")",
+                "    order_num = 【外部からの入力】",
+                "    jissai_price = 金額取得(order_num)",
+                "    表示する(\"予想金額を入力してください\")",
+                "    yosou_price = 【外部からの入力】",
+                "    jissai_total = jissai_total + jissai_price",
+                "    yosou_total = yosou_total + yosou_price",
+                "    表示する(\"注文する：1、ストップする：0\")",
+                "    order_or_stop = 【外部からの入力】",
+                "sagaku = 絶対値(jissai_total - settei)",
+                "表示する(\"予想金額の合計は\", yosou_total, \"円です\")",
+                "表示する(\"実際の金額の合計は\", jissai_total, \"円です\")",
+                "表示する(\"設定金額との差額は\", sagaku, \"円です\")"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "この方法でも、同じ合計金額と差額を求めることができる。一方、配列を利用する方法では、注文ごとの金額を後から確認したり、注文内容について詳しく分析したりすることができる。なお、配列に金額を保存しながら、その場で合計金額も更新するという方法も考えられる。どのような情報を後から利用する必要があるのかによって、適切なプログラムの作り方は変化する。単にコードが短いという理由だけでなく、解決したい問題や必要となる機能に応じて、処理方法を考えることが重要である。"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

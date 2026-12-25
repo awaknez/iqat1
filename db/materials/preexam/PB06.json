@@ -1,0 +1,516 @@
+{
+  "version": 1,
+  "material_series": "preexam_2027_basic",
+  "material_code": "PB06",
+  "material_title": "余りを利用した条件判定",
+  "material_difficulty": 3,
+  "question": {
+    "text": "余りを利用した条件判定",
+    "hint": "10で割った余りは0～9の10通りである。それぞれについて、10の倍数との差が2以内となるかを考えよう。",
+    "content_blocks": {
+      "version": 1,
+      "blocks": [
+        {
+          "type": "text",
+          "content": "ハルトさんは、入力された正の整数が、10の倍数（0、10、20、30、……）のいずれかとの差の絶対値が2以内であるかを判定するプログラムを作成することにした。\n条件を満たす場合は「True」、満たさない場合は「False」と表示する。"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "headers": [
+            "入力値",
+            "最も近い10の倍数",
+            "差の絶対値",
+            "表示結果"
+          ],
+          "rows": [
+            [
+              "19",
+              "20",
+              "1",
+              "True"
+            ],
+            [
+              "22",
+              "20",
+              "2",
+              "True"
+            ],
+            [
+              "53",
+              "50",
+              "3",
+              "False"
+            ]
+          ],
+          "caption": "具体例"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさんは、入力された整数を10で割ったときの余りに着目した。"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "headers": [
+            "20",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25",
+            "26",
+            "27",
+            "28",
+            "29",
+            "30"
+          ],
+          "rows": [
+            [
+              "○",
+              "○",
+              "○",
+              "×",
+              "×",
+              "×",
+              "×",
+              "×",
+              "○",
+              "○",
+              "○"
+            ]
+          ],
+          "caption": "20～30と10の倍数との差（○：2以内）"
+        },
+        {
+          "type": "text",
+          "content": "例えば、整数を10で割ったときの余りが1であれば、一つ前の10の倍数との差は1である。\n一方、余りが9であれば、次の10の倍数との差は1となる。\nこの性質を利用し、10で割った余りを変数remainderに代入して条件を判定する。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "num = 【外部からの入力】",
+            "remainder = num {{blank:A}} 10",
+            "もし {{blank:B}} ならば:",
+            "    表示する(\"True\")",
+            "そうでなければ:",
+            "    表示する(\"False\")"
+          ],
+          "blanks": [
+            {
+              "id": "A",
+              "label": "ア",
+              "size": "medium"
+            },
+            {
+              "id": "B",
+              "label": "イ",
+              "size": "medium"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "空欄ア、イに入れるものとして最も適当なものを、それぞれの解答群から選べ。"
+        }
+      ]
+    }
+  },
+  "response_spec": {
+    "version": 1,
+    "blanks": [
+      {
+        "id": "A",
+        "label": "ア",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "B",
+        "label": "イ",
+        "answer_group_key": "G02"
+      }
+    ]
+  },
+  "choices": [
+    {
+      "answer_group_key": "G01",
+      "option_key": "0",
+      "choice": "+",
+      "commentary": "+ は加算を行う演算子である。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "1",
+      "choice": "-",
+      "commentary": "- は減算を行う演算子である。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "2",
+      "choice": "*",
+      "commentary": "* は乗算を行う演算子である。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "3",
+      "choice": "÷",
+      "commentary": "÷ は整数の商を求める演算子である。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "4",
+      "choice": "/",
+      "commentary": "/ は除算を行う演算子である。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "5",
+      "choice": "%",
+      "commentary": "% は余りを求める演算子である。正解。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "0",
+      "choice": "remainder <= 2 and remainder >= 8",
+      "commentary": "余りが2以下であり、同時に8以上であることはないため、常にFalseとなる。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "1",
+      "choice": "remainder <= 2 or remainder >= 8",
+      "commentary": "どちらか一方を満たせばTrueとなる。正解。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "2",
+      "choice": "remainder > 2 and remainder < 8",
+      "commentary": "余りが3～7の場合にTrueとなる。求めたい条件とは反対である。"
+    }
+  ],
+  "answer": {
+    "correct_responses": {
+      "A": "5",
+      "B": "1"
+    },
+    "content_blocks": {
+      "version": 1,
+      "explanation_layout": "four_principles",
+      "blocks": [
+        {
+          "type": "section",
+          "title": "SECTION1｜正解・重要ポイント",
+          "collapsible": false,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "ア：⑤／イ：①"
+            },
+            {
+              "type": "text",
+              "content": "10で割った余りが0、1、2、8、9のいずれかであれば、10の倍数との差は2以内となる。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "num = 【外部からの入力】",
+                "remainder = num % 10",
+                "もし remainder <= 2 or remainder >= 8 ならば:",
+                "    表示する(\"True\")",
+                "そうでなければ:",
+                "    表示する(\"False\")"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION2｜4原則に基づく解説",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "section",
+              "title": "原則①：何を解決したいのかをつかむ",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "入力された整数が、10の倍数のいずれかに十分近い値であるかを判定したい。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則②：「やろうとしていること」をコードから見つけよう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "問題文には、10で割った余りを利用して判定すると書かれている。ここで、10の倍数との差が2以内となる余りを考える。小さい側の10の倍数に近い場合は余りが2以下、大きい側の10の倍数に近い場合は余りが8以上となる。両方の条件を同時に満たす必要はないため、論理演算子orを使用する。"
+                },
+                {
+                  "type": "code_link",
+                  "title": "問題文の処理とコードの対応",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "num = 【外部からの入力】",
+                      "remainder = num % 10",
+                      "もし remainder <= 2 or remainder >= 8 ならば:",
+                      "    表示する(\"True\")",
+                      "そうでなければ:",
+                      "    表示する(\"False\")"
+                    ]
+                  },
+                  "items": [
+                    {
+                      "id": "p1",
+                      "label": "10で割った余りを求める",
+                      "targets": [
+                        {
+                          "line": 2
+                        }
+                      ],
+                      "explanation": "num % 10"
+                    },
+                    {
+                      "id": "p2",
+                      "label": "余りを変数remainderに代入する",
+                      "targets": [
+                        {
+                          "line": 2
+                        }
+                      ],
+                      "explanation": "02行目で余りを保存する。"
+                    },
+                    {
+                      "id": "p3",
+                      "label": "10の倍数との差が2以内か判定する",
+                      "targets": [
+                        {
+                          "line": 3
+                        }
+                      ],
+                      "explanation": "余りが2以下、または8以上。"
+                    },
+                    {
+                      "id": "p4",
+                      "label": "条件を満たす場合",
+                      "targets": [
+                        {
+                          "line": 4
+                        }
+                      ],
+                      "explanation": "Trueを表示する。"
+                    },
+                    {
+                      "id": "p5",
+                      "label": "条件を満たさない場合",
+                      "targets": [
+                        {
+                          "line": 5
+                        },
+                        {
+                          "line": 6
+                        }
+                      ],
+                      "explanation": "Falseを表示する。"
+                    }
+                  ]
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "問題文の表現",
+                    "対応するコード"
+                  ],
+                  "rows": [
+                    [
+                      "10で割った余りを求める",
+                      "num % 10"
+                    ],
+                    [
+                      "余りを変数remainderに代入する",
+                      "02行目"
+                    ],
+                    [
+                      "10の倍数との差が2以内か判定する",
+                      "03行目"
+                    ],
+                    [
+                      "条件を満たす場合",
+                      "04行目"
+                    ],
+                    [
+                      "条件を満たさない場合",
+                      "05～06行目"
+                    ]
+                  ],
+                  "caption": "文章とコードの対応"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則③：図やトレース表を書こう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "10で割った余りは0～9の10通りである。すべての場合について調べてみよう。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "余り",
+                    "2以下",
+                    "8以上",
+                    "orの結果"
+                  ],
+                  "rows": [
+                    [
+                      "0",
+                      "True",
+                      "False",
+                      "True"
+                    ],
+                    [
+                      "1",
+                      "True",
+                      "False",
+                      "True"
+                    ],
+                    [
+                      "2",
+                      "True",
+                      "False",
+                      "True"
+                    ],
+                    [
+                      "3",
+                      "False",
+                      "False",
+                      "False"
+                    ],
+                    [
+                      "4",
+                      "False",
+                      "False",
+                      "False"
+                    ],
+                    [
+                      "5",
+                      "False",
+                      "False",
+                      "False"
+                    ],
+                    [
+                      "6",
+                      "False",
+                      "False",
+                      "False"
+                    ],
+                    [
+                      "7",
+                      "False",
+                      "False",
+                      "False"
+                    ],
+                    [
+                      "8",
+                      "False",
+                      "True",
+                      "True"
+                    ],
+                    [
+                      "9",
+                      "False",
+                      "True",
+                      "True"
+                    ]
+                  ],
+                  "caption": "余りと条件式の関係"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則④：「具体例」を「一般的な処理」に置き換える",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "例えば、100の倍数との差が5以内であるかを判定したい場合も、同じ考え方を利用できる。さらに、基準となる倍数をbase、許容する差をdistanceとすることで一般化できる。baseは正の整数、distanceは0以上の整数とする。"
+                },
+                {
+                  "type": "code",
+                  "language": "pseudocode",
+                  "start_line": 1,
+                  "line_numbers": false,
+                  "indent_style": "scope",
+                  "indent_size": 4,
+                  "lines": [
+                    "remainder = num % 100",
+                    "もし remainder <= 5 or remainder >= 95 ならば:",
+                    "    表示する(\"True\")",
+                    "そうでなければ:",
+                    "    表示する(\"False\")"
+                  ]
+                },
+                {
+                  "type": "code",
+                  "language": "pseudocode",
+                  "start_line": 1,
+                  "line_numbers": false,
+                  "indent_style": "scope",
+                  "indent_size": 4,
+                  "lines": [
+                    "remainder = num % base",
+                    "もし remainder <= distance or remainder >= base - distance ならば:",
+                    "    表示する(\"True\")",
+                    "そうでなければ:",
+                    "    表示する(\"False\")"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION4｜この問題から学べること",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "条件式が複雑な場合は、いきなり比較演算子や論理演算子を当てはめようとせず、まず具体的な数値を書き出して考える。今回の問題では、余りの0～9をすべて書き出すことで、必要な条件を見つけられる。この方法は、条件分岐や論理演算子を扱う問題全般に活用できる。"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

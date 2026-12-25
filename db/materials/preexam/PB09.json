@@ -1,0 +1,335 @@
+{
+  "version": 1,
+  "material_series": "preexam_2027_basic",
+  "material_code": "PB09",
+  "material_title": "文字列の文字数を取得する",
+  "material_difficulty": 1,
+  "question": {
+    "text": "文字列の文字数を取得する",
+    "hint": "GoodとMorningの間にある空白にも注目しよう。",
+    "content_blocks": {
+      "version": 1,
+      "blocks": [
+        {
+          "type": "text",
+          "content": "ハルトさんは、ある文字列に含まれる文字の数を調べるプログラムを作成した。\nプログラムでは、関数「文字数取得」を利用して文字数を求め、その結果を変数kazuに代入した後、画面に表示する。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "kazu = 文字数取得(\"Good Morning\")",
+            "表示する(kazu)"
+          ]
+        },
+        {
+          "type": "text",
+          "content": "文字数取得(文字列)：引数として渡された文字列の文字数を返す。\n例えば、文字数取得(\"hello\") は5を返す。\nなお、文字列に含まれる空白（スペース）も1文字として数える。"
+        },
+        {
+          "type": "text",
+          "content": "このプログラムを実行したとき、画面に表示されるものとして最も適当なものを選べ。"
+        },
+        {
+          "type": "text",
+          "content": "画面に表示されるもの： {{blank:A}}",
+          "blanks": [
+            {
+              "id": "A",
+              "label": "ア",
+              "size": "medium"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "response_spec": {
+    "version": 1,
+    "blanks": [
+      {
+        "id": "A",
+        "label": "ア",
+        "answer_group_key": "G01"
+      }
+    ]
+  },
+  "choices": [
+    {
+      "answer_group_key": "G01",
+      "option_key": "0",
+      "choice": "11",
+      "commentary": "空白を数えなかった場合の文字数。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "1",
+      "choice": "12",
+      "commentary": "空白を含めて数えた正しい文字数。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "2",
+      "choice": "13",
+      "commentary": "文字列に含まれる文字数より1文字多い。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "3",
+      "choice": "14",
+      "commentary": "両端のダブルクォーテーションまで数えた場合の文字数。"
+    }
+  ],
+  "answer": {
+    "correct_responses": {
+      "A": "1"
+    },
+    "content_blocks": {
+      "version": 1,
+      "explanation_layout": "four_principles",
+      "blocks": [
+        {
+          "type": "section",
+          "title": "SECTION1｜正解・重要ポイント",
+          "collapsible": false,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "①：12"
+            },
+            {
+              "type": "text",
+              "content": "文字列に含まれる空白も1文字として数える。一方、文字列の両端を囲むダブルクォーテーションは、文字列そのものには含まれない。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "kazu = 文字数取得(\"Good Morning\")",
+                "表示する(kazu)"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "実行結果：12"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION2｜4原則に基づく解説",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "section",
+              "title": "原則①：何を解決したいのかをつかむ",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "文字列「Good Morning」に含まれる文字数を求め、画面に表示したい。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則②：「やろうとしていること」をコードから見つけよう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "01行目では、関数の処理結果が変数kazuに代入される。関数の処理方法を詳しく知らなくても、関数の説明を読めば、どのような値が返されるのかを判断できる。"
+                },
+                {
+                  "type": "code_link",
+                  "title": "問題文の処理とコードの対応",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "kazu = 文字数取得(\"Good Morning\")",
+                      "表示する(kazu)"
+                    ]
+                  },
+                  "items": [
+                    {
+                      "id": "p1",
+                      "label": "文字数を求める",
+                      "targets": [
+                        {
+                          "line": 1
+                        }
+                      ],
+                      "explanation": "文字数取得(\"Good Morning\")"
+                    },
+                    {
+                      "id": "p2",
+                      "label": "結果を変数kazuに代入する",
+                      "targets": [
+                        {
+                          "line": 1
+                        }
+                      ],
+                      "explanation": "関数の戻り値をkazuに代入する。"
+                    },
+                    {
+                      "id": "p3",
+                      "label": "画面に表示する",
+                      "targets": [
+                        {
+                          "line": 2
+                        }
+                      ],
+                      "explanation": "表示する(kazu)"
+                    }
+                  ]
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "問題文の表現",
+                    "対応するコード"
+                  ],
+                  "rows": [
+                    [
+                      "文字数を求める",
+                      "文字数取得(\"Good Morning\")"
+                    ],
+                    [
+                      "結果を変数kazuに代入する",
+                      "kazu ="
+                    ],
+                    [
+                      "画面に表示する",
+                      "表示する(kazu)"
+                    ]
+                  ],
+                  "caption": "文章とコードの対応"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則③：図やトレース表を書こう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "文字列を1文字ずつ分けて考えてみよう。Goodは4文字、空白は1文字、Morningは7文字である。合計は12文字となる。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "1",
+                    "2",
+                    "3",
+                    "4",
+                    "5",
+                    "6",
+                    "7",
+                    "8",
+                    "9",
+                    "10",
+                    "11",
+                    "12"
+                  ],
+                  "rows": [
+                    [
+                      "G",
+                      "o",
+                      "o",
+                      "d",
+                      "␣",
+                      "M",
+                      "o",
+                      "r",
+                      "n",
+                      "i",
+                      "n",
+                      "g"
+                    ]
+                  ],
+                  "caption": "␣は空白を表す"
+                },
+                {
+                  "type": "text",
+                  "content": "空白を含む文字列や、文字が一つも含まれていない空文字列についても確認してみよう。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則④：「具体例」を「一般的な処理」に置き換える",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "関数の処理結果を変数に代入する処理は、結果 = 関数名(引数) と一般化できる。例えば、No.08で使用した絶対値を求める関数も、同じ仕組みである。"
+                },
+                {
+                  "type": "code",
+                  "language": "pseudocode",
+                  "start_line": 1,
+                  "line_numbers": false,
+                  "indent_style": "scope",
+                  "indent_size": 4,
+                  "lines": [
+                    "結果 = 関数名(引数)"
+                  ]
+                },
+                {
+                  "type": "code",
+                  "language": "pseudocode",
+                  "start_line": 1,
+                  "line_numbers": true,
+                  "indent_style": "scope",
+                  "indent_size": 4,
+                  "lines": [
+                    "value = 絶対値(-5)",
+                    "表示する(value)"
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "関数が返した5という値が変数valueに代入される。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION4｜この問題から学べること",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "共通テストでは、問題文の中で独自の関数が定義される場合がある。その関数を知らないからといって、問題が解けないわけではない。\n関数の説明を読んで、次の3点を確認することが重要である。\n・何を関数に渡すのか（引数）。\n・どのような処理を行うのか。\n・どのような値が返されるのか（戻り値）。\n関数の内部の仕組みまで考える必要がない場合は、入力と出力の関係に注目しよう。"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,493 @@
+{
+  "version": 1,
+  "material_series": "preexam_2027_basic",
+  "material_code": "PB05",
+  "material_title": "商と余りを利用した数字の取り出し",
+  "material_difficulty": 2,
+  "question": {
+    "text": "商と余りを利用した数字の取り出し",
+    "hint": "423を10で割った商は42である。もとの10の位の数字がどの位に移ったのかを考えよう。",
+    "content_blocks": {
+      "version": 1,
+      "blocks": [
+        {
+          "type": "text",
+          "content": "2桁以上の自然数を入力し、10の位と1の位の数字を使って、次の計算を行うプログラムを作成する。\n1. 10の位と1の位の数字の和を求める。\n2. 10の位と1の位の数字の積を求める。\n3. 手順1と手順2で求めた値を足し合わせる。\n例えば、423を入力した場合は、次のように計算する。"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "headers": [
+            "100の位",
+            "10の位",
+            "1の位"
+          ],
+          "rows": [
+            [
+              4,
+              2,
+              3
+            ]
+          ],
+          "caption": "423の各桁"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "headers": [
+            "処理",
+            "計算"
+          ],
+          "rows": [
+            [
+              "和",
+              "2 + 3 = 5"
+            ],
+            [
+              "積",
+              "2 × 3 = 6"
+            ],
+            [
+              "最終結果",
+              "5 + 6 = 11"
+            ]
+          ],
+          "caption": "計算例"
+        },
+        {
+          "type": "text",
+          "content": "ここで、整数を10で割ったときの商と余りに着目する。\n10で割ったときの余りは、もとの整数の1の位の数字となる。また、10で割ったときの商では、もとの整数の各桁が一つずつ下の位に移る。\nこの性質を利用して、10の位の数字を変数xに、1の位の数字を変数yに代入する。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "# 2桁以上の自然数を入力する",
+            "number = 【外部からの入力】",
+            "# 10の位と1の位の数字を取り出す",
+            "x = {{blank:A}}",
+            "y = {{blank:B}}",
+            "result1 = x + y",
+            "result2 = x * y",
+            "result3 = result1 + result2",
+            "表示する({{blank:C}})"
+          ],
+          "blanks": [
+            {
+              "id": "A",
+              "label": "ア",
+              "size": "medium"
+            },
+            {
+              "id": "B",
+              "label": "イ",
+              "size": "medium"
+            },
+            {
+              "id": "C",
+              "label": "ウ",
+              "size": "medium"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "なお、演算子 ÷ は整数の商を、% は余りを求める演算子とする。"
+        },
+        {
+          "type": "text",
+          "content": "空欄ア～ウに入れるものとして最も適当なものを、それぞれの解答群から選べ。"
+        }
+      ]
+    }
+  },
+  "response_spec": {
+    "version": 1,
+    "blanks": [
+      {
+        "id": "A",
+        "label": "ア",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "B",
+        "label": "イ",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "C",
+        "label": "ウ",
+        "answer_group_key": "G02"
+      }
+    ]
+  },
+  "choices": [
+    {
+      "answer_group_key": "G01",
+      "option_key": "0",
+      "choice": "number ÷ 1",
+      "commentary": "423を入力した場合の計算結果は423。1で割った商では値が変化しない。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "1",
+      "choice": "number ÷ 10",
+      "commentary": "423を入力した場合の計算結果は42。10の位だけでなく、それより上の桁も残る。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "2",
+      "choice": "number % 10",
+      "commentary": "423を入力した場合の計算結果は3。1の位を取り出せる。イの正解。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "3",
+      "choice": "(number ÷ 10) % 10",
+      "commentary": "423を入力した場合の計算結果は2。10の位を取り出せる。アの正解。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "0",
+      "choice": "result1",
+      "commentary": "result1には2つの数字の和が格納されている。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "1",
+      "choice": "result2",
+      "commentary": "result2には2つの数字の積が格納されている。"
+    },
+    {
+      "answer_group_key": "G02",
+      "option_key": "2",
+      "choice": "result3",
+      "commentary": "result3には和と積を足し合わせた値が格納されている。正解。"
+    }
+  ],
+  "answer": {
+    "correct_responses": {
+      "A": "3",
+      "B": "2",
+      "C": "2"
+    },
+    "content_blocks": {
+      "version": 1,
+      "explanation_layout": "four_principles",
+      "blocks": [
+        {
+          "type": "section",
+          "title": "SECTION1｜正解・重要ポイント",
+          "collapsible": false,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "ア：③／イ：②／ウ：②"
+            },
+            {
+              "type": "text",
+              "content": "10で割った商を求めると、各桁が一つずつ下の位に移る。10で割った余りを求めると、1の位の数字を取り出せる。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "# 2桁以上の自然数を入力する",
+                "number = 【外部からの入力】",
+                "# 10の位と1の位の数字を取り出す",
+                "x = (number ÷ 10) % 10",
+                "y = number % 10",
+                "result1 = x + y",
+                "result2 = x * y",
+                "result3 = result1 + result2",
+                "表示する(result3)"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION2｜4原則に基づく解説",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "section",
+              "title": "原則①：何を解決したいのかをつかむ",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "入力された整数から10の位と1の位の数字だけを取り出し、それらの和と積を足し合わせたい。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則②：「やろうとしていること」をコードから見つけよう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "10の位を取り出すためには、まず10の位を1の位に移し、その後に1の位を取り出せばよい。したがって、商を求める処理と余りを求める処理を組み合わせる。"
+                },
+                {
+                  "type": "code_link",
+                  "title": "問題文の処理とコードの対応",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "# 2桁以上の自然数を入力する",
+                      "number = 【外部からの入力】",
+                      "# 10の位と1の位の数字を取り出す",
+                      "x = (number ÷ 10) % 10",
+                      "y = number % 10",
+                      "result1 = x + y",
+                      "result2 = x * y",
+                      "result3 = result1 + result2",
+                      "表示する(result3)"
+                    ]
+                  },
+                  "items": [
+                    {
+                      "id": "p1",
+                      "label": "各桁を一つずつ下の位に移す",
+                      "targets": [
+                        {
+                          "line": 4
+                        }
+                      ],
+                      "explanation": "number ÷ 10"
+                    },
+                    {
+                      "id": "p2",
+                      "label": "1の位の数字を取り出す",
+                      "targets": [
+                        {
+                          "line": 4
+                        },
+                        {
+                          "line": 5
+                        }
+                      ],
+                      "explanation": "% 10"
+                    },
+                    {
+                      "id": "p3",
+                      "label": "10の位を変数xに代入する",
+                      "targets": [
+                        {
+                          "line": 4
+                        }
+                      ],
+                      "explanation": "商を求めてから余りを求める。"
+                    },
+                    {
+                      "id": "p4",
+                      "label": "1の位を変数yに代入する",
+                      "targets": [
+                        {
+                          "line": 5
+                        }
+                      ],
+                      "explanation": "number % 10"
+                    },
+                    {
+                      "id": "p5",
+                      "label": "2つの数字の和を求める",
+                      "targets": [
+                        {
+                          "line": 6
+                        }
+                      ],
+                      "explanation": "result1に代入する。"
+                    },
+                    {
+                      "id": "p6",
+                      "label": "2つの数字の積を求める",
+                      "targets": [
+                        {
+                          "line": 7
+                        }
+                      ],
+                      "explanation": "result2に代入する。"
+                    },
+                    {
+                      "id": "p7",
+                      "label": "和と積を足し合わせる",
+                      "targets": [
+                        {
+                          "line": 8
+                        }
+                      ],
+                      "explanation": "result3に代入する。"
+                    },
+                    {
+                      "id": "p8",
+                      "label": "最終結果を表示する",
+                      "targets": [
+                        {
+                          "line": 9
+                        }
+                      ],
+                      "explanation": "result3を表示する。"
+                    }
+                  ]
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "問題文の表現",
+                    "対応するコード"
+                  ],
+                  "rows": [
+                    [
+                      "各桁を一つずつ下の位に移す",
+                      "number ÷ 10"
+                    ],
+                    [
+                      "1の位の数字を取り出す",
+                      "% 10"
+                    ],
+                    [
+                      "10の位を変数xに代入する",
+                      "04行目"
+                    ],
+                    [
+                      "1の位を変数yに代入する",
+                      "05行目"
+                    ],
+                    [
+                      "2つの数字の和を求める",
+                      "06行目"
+                    ],
+                    [
+                      "2つの数字の積を求める",
+                      "07行目"
+                    ],
+                    [
+                      "和と積を足し合わせる",
+                      "08行目"
+                    ],
+                    [
+                      "最終結果を表示する",
+                      "09行目"
+                    ]
+                  ],
+                  "caption": "文章とコードの対応"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則③：図やトレース表を書こう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "423から10の位の数字を取り出す過程を図で確認しよう。\n(423 ÷ 10) % 10 = 42 % 10 = 2"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "段階",
+                    "値",
+                    "処理"
+                  ],
+                  "rows": [
+                    [
+                      "入力",
+                      "423",
+                      ""
+                    ],
+                    [
+                      "商",
+                      "42",
+                      "423 ÷ 10"
+                    ],
+                    [
+                      "余り",
+                      "2",
+                      "42 % 10"
+                    ]
+                  ],
+                  "caption": "10の位の取り出し"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則④：「具体例」を「一般的な処理」に置き換える",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "同じ考え方を使えば、100の位や1000の位の数字も取り出せる。取り出したい数字を1の位まで移し、余りを求めるという考え方は共通している。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "取り出したい数字",
+                    "計算式"
+                  ],
+                  "rows": [
+                    [
+                      "1の位",
+                      "number % 10"
+                    ],
+                    [
+                      "10の位",
+                      "(number ÷ 10) % 10"
+                    ],
+                    [
+                      "100の位",
+                      "(number ÷ 100) % 10"
+                    ],
+                    [
+                      "1000の位",
+                      "(number ÷ 1000) % 10"
+                    ]
+                  ],
+                  "caption": "桁の取り出し"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION4｜この問題から学べること",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "商と余りには、単なる割り算の結果を求める以外の使い道がある。桁の取り出し、時刻の換算、倍数の判定、周期的な処理などにも活用できる。"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,345 @@
+{
+  "version": 1,
+  "material_series": "preexam_2027_basic",
+  "material_code": "PB04",
+  "material_title": "収入に対する食費の割合",
+  "material_difficulty": 2,
+  "question": {
+    "text": "収入に対する食費の割合",
+    "hint": "1日の食費を1か月分に換算してから、外食費を加えよう。割合を求める際の分母は何になるだろうか。",
+    "content_blocks": {
+      "version": 1,
+      "blocks": [
+        {
+          "type": "text",
+          "content": "ハルトさんは、毎月の収入のうち、どの程度を食費に充てているのかを調べるプログラムを作成することにした。\nプログラムでは、次の3つのデータを入力する。"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "headers": [
+            "入力するデータ",
+            "変数"
+          ],
+          "rows": [
+            [
+              "1か月の収入（円）",
+              "income"
+            ],
+            [
+              "1日の食費（外食費を除く）（円）",
+              "food_costs"
+            ],
+            [
+              "1か月の外食費（円）",
+              "eating_out_costs"
+            ]
+          ],
+          "caption": "入力データ"
+        },
+        {
+          "type": "text",
+          "content": "1か月を30日として、1日分の食費を1か月分に換算し、1か月の外食費を加える。\nこうして求めた1か月の食費の合計が、1か月の収入に対して何％に当たるのかを計算し、結果を表示する。\nなお、収入は正の整数、食費と外食費は0以上の整数とする。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "表示する(\"1か月の収入[円]:\")",
+            "income = 【外部からの入力】",
+            "表示する(\"1日の食費[円]:\")",
+            "food_costs = 【外部からの入力】",
+            "表示する(\"1か月の外食費[円]:\")",
+            "eating_out_costs = 【外部からの入力】",
+            "food_rate = {{blank:A}}",
+            "表示する(\"収入に対する食費の割合[%]:\", food_rate)"
+          ],
+          "blanks": [
+            {
+              "id": "A",
+              "label": "ア",
+              "size": "medium"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "空欄アに入れるものとして最も適当なものを選べ。"
+        }
+      ]
+    }
+  },
+  "response_spec": {
+    "version": 1,
+    "blanks": [
+      {
+        "id": "A",
+        "label": "ア",
+        "answer_group_key": "G01"
+      }
+    ]
+  },
+  "choices": [
+    {
+      "answer_group_key": "G01",
+      "option_key": "0",
+      "choice": "(food_costs / 30 + eating_out_costs) * income * 100",
+      "commentary": "1日分の食費を30で割っており、1か月分に換算できていない。また、収入を掛けている点も誤り。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "1",
+      "choice": "(income * 30 + eating_out_costs) / food_costs * 100",
+      "commentary": "収入を30倍している。また、割合を求める際の分母が食費になっている。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "2",
+      "choice": "(food_costs * 30 + income) / eating_out_costs * 100",
+      "commentary": "1か月分の食費に収入を加えている。また、外食費を分母としている。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "3",
+      "choice": "(food_costs * 30 + eating_out_costs) / income * 100",
+      "commentary": "正解。1か月の食費の合計を収入で割り、100倍している。"
+    }
+  ],
+  "answer": {
+    "correct_responses": {
+      "A": "3"
+    },
+    "content_blocks": {
+      "version": 1,
+      "explanation_layout": "four_principles",
+      "blocks": [
+        {
+          "type": "section",
+          "title": "SECTION1｜正解・重要ポイント",
+          "collapsible": false,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "ア：③"
+            },
+            {
+              "type": "text",
+              "content": "複数の計算を一つの式にまとめるときは、計算の順序を考え、必要に応じて括弧を用いる。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "表示する(\"1か月の収入[円]:\")",
+                "income = 【外部からの入力】",
+                "表示する(\"1日の食費[円]:\")",
+                "food_costs = 【外部からの入力】",
+                "表示する(\"1か月の外食費[円]:\")",
+                "eating_out_costs = 【外部からの入力】",
+                "food_rate = (food_costs * 30 + eating_out_costs) / income * 100",
+                "表示する(\"収入に対する食費の割合[%]:\", food_rate)"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION2｜4原則に基づく解説",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "section",
+              "title": "原則①：何を解決したいのかをつかむ",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "1か月の収入に対して、1か月の食費が占める割合を百分率で求めたい。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則②：「やろうとしていること」をコードから見つけよう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "問題文に書かれている計算手順を、一つずつ式に置き換えてみよう。\n1日分の食費を1か月分に換算するため、food_costs * 30 とする。\n1か月分の食費と外食費を足し合わせるため、(food_costs * 30 + eating_out_costs) とする。\n食費の合計を収入で割り、収入に対する割合を求める。\n最後に100倍して百分率で表す。\n問題文の計算手順を順番に式へ置き換えることで、空欄アに入る式を組み立てられる。"
+                },
+                {
+                  "type": "code_link",
+                  "title": "問題文の処理とコードの対応",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "表示する(\"1か月の収入[円]:\")",
+                      "income = 【外部からの入力】",
+                      "表示する(\"1日の食費[円]:\")",
+                      "food_costs = 【外部からの入力】",
+                      "表示する(\"1か月の外食費[円]:\")",
+                      "eating_out_costs = 【外部からの入力】",
+                      "food_rate = (food_costs * 30 + eating_out_costs) / income * 100",
+                      "表示する(\"収入に対する食費の割合[%]:\", food_rate)"
+                    ]
+                  },
+                  "items": [
+                    {
+                      "id": "p1",
+                      "label": "1日分の食費を1か月分に換算する",
+                      "targets": [
+                        {
+                          "line": 7,
+                          "text": "food_costs * 30"
+                        }
+                      ],
+                      "explanation": "food_costs * 30 とする。"
+                    },
+                    {
+                      "id": "p2",
+                      "label": "1か月分の食費と外食費を足し合わせる",
+                      "targets": [
+                        {
+                          "line": 7,
+                          "text": "(food_costs * 30 + eating_out_costs)"
+                        }
+                      ],
+                      "explanation": "(food_costs * 30 + eating_out_costs) とする。"
+                    },
+                    {
+                      "id": "p3",
+                      "label": "食費の合計を収入で割る",
+                      "targets": [
+                        {
+                          "line": 7,
+                          "text": "/ income"
+                        }
+                      ],
+                      "explanation": "食費の合計をincomeで割り、収入に対する割合を求める。"
+                    },
+                    {
+                      "id": "p4",
+                      "label": "百分率で表す",
+                      "targets": [
+                        {
+                          "line": 7,
+                          "text": "* 100"
+                        }
+                      ],
+                      "explanation": "最後に100倍する。"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則③：図やトレース表を書こう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "1か月の収入を200,000円、1日の食費を1,500円、1か月の外食費を5,000円とする。\n1,500 × 30 = 45,000円\n45,000 + 5,000 = 50,000円\n50,000 / 200,000 × 100 = 25％\nしたがって、収入に対する食費の割合は25％となる。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "項目",
+                    "金額・割合"
+                  ],
+                  "rows": [
+                    [
+                      "1か月分の食費（外食費を除く）",
+                      "45,000円"
+                    ],
+                    [
+                      "外食費",
+                      "5,000円"
+                    ],
+                    [
+                      "食費合計",
+                      "50,000円"
+                    ],
+                    [
+                      "収入",
+                      "200,000円"
+                    ],
+                    [
+                      "食費の割合",
+                      "25%"
+                    ],
+                    [
+                      "収入と食費の差額の割合",
+                      "75%"
+                    ]
+                  ],
+                  "caption": "計算結果"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則④：「具体例」を「一般的な処理」に置き換える",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "割合（％）＝対象となる量÷基準となる量×100。\nプログラムでは rate = target / base * 100 と表現できる。\n正答率や達成率などを求める問題にも活用できる。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION4｜この問題から学べること",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "複雑な計算式をいきなり作ろうとせず、まずは処理を分割して考える。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": false,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "monthly_food = food_costs * 30",
+                "total_food = monthly_food + eating_out_costs",
+                "food_rate = total_food / income * 100"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "これらの処理を一つの式にまとめることもできる。式を分割して考える方法は、複雑な計算を含むプログラミング問題全般に活用できる。"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

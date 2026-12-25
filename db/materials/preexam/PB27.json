@@ -1,0 +1,737 @@
+{
+  "version": 1,
+  "material_series": "preexam_2027_basic",
+  "material_code": "PB27",
+  "material_title": "文字列の置き換え",
+  "material_difficulty": 4,
+  "question": {
+    "text": "文字列の置き換え",
+    "hint": "左から3番目の位置は添字2に対応する。最初の繰り返しでiが0のとき、配列Mojiのどの要素を、配列Okikaeのどの要素に代入すればよいかを考えよう。",
+    "content_blocks": {
+      "version": 1,
+      "blocks": [
+        {
+          "type": "text",
+          "content": "ハルトさんは、10文字分の表示領域の中に、任意の位置から「hello」という文字列を表示するプログラムを作成することにした。\nこのプログラムでは、次の二つの配列を使用する。"
+        },
+        {
+          "type": "text",
+          "content": "配列Okikae：表示する文字を格納する配列であり、初めはすべての要素に「_」（アンダーバー）が格納されている。"
+        },
+        {
+          "type": "text",
+          "content": "配列Moji：表示したい文字列「hello」を1文字ずつ格納した配列である。"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "headers": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ],
+          "rows": [
+            [
+              "_",
+              "_",
+              "_",
+              "_",
+              "_",
+              "_",
+              "_",
+              "_",
+              "_",
+              "_"
+            ]
+          ],
+          "caption": "Okikae"
+        },
+        {
+          "type": "table",
+          "style": "standard",
+          "headers": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "rows": [
+            [
+              "h",
+              "e",
+              "l",
+              "l",
+              "o"
+            ]
+          ],
+          "caption": "Moji"
+        },
+        {
+          "type": "text",
+          "content": "配列Okikaeの要素を先頭から順番に表示すると、次のようになる。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": false,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "__________"
+          ]
+        },
+        {
+          "type": "text",
+          "content": "ここで、左から3番目の位置を指定した場合は、次のように表示させたい。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": false,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "__hello___"
+          ]
+        },
+        {
+          "type": "text",
+          "content": "同様に、左から5番目の位置を指定した場合は、次のように表示させたい。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": false,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "____hello_"
+          ]
+        },
+        {
+          "type": "text",
+          "content": "ハルトさんは、この処理について先生と話をしている。"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさん：配列Mojiの要素を先頭から順番に取得し、配列Okikaeの要素に代入していけばよさそうですね。"
+        },
+        {
+          "type": "text",
+          "content": "先生：そうですね。ただし、二つの配列で同じ添字を使用してよいのでしょうか。"
+        },
+        {
+          "type": "text",
+          "content": "ハルトさん：配列Mojiは先頭から取得しますが、配列Okikaeでは、入力された位置から代入する必要がありますね。"
+        },
+        {
+          "type": "text",
+          "content": "先生：そのとおりです。例えば、左から3番目の位置を指定した場合、配列Okikaeのどの添字から代入を始めればよいかを考えてみましょう。"
+        },
+        {
+          "type": "text",
+          "content": "そこで、ハルトさんは次の手順で処理を行うことにした。\n①二つの配列を初期化する。\n②文字列を表示し始める位置を入力する。\n③配列Mojiの要素を先頭から順番に取得する。\n④取得した要素を、配列Okikaeの対応する位置に代入する。\n⑤すべての文字を置き換えた後、配列Okikaeの要素を先頭から順番に表示する。"
+        },
+        {
+          "type": "code",
+          "language": "pseudocode",
+          "start_line": 1,
+          "line_numbers": true,
+          "indent_style": "scope",
+          "indent_size": 4,
+          "lines": [
+            "# 配列の初期化",
+            "Okikae = [\"_\", \"_\", \"_\", \"_\", \"_\", \"_\", \"_\", \"_\", \"_\", \"_\"]",
+            "Moji = [\"h\", \"e\", \"l\", \"l\", \"o\"]",
+            "# 表示し始める位置を入力する",
+            "n = 【外部からの入力】",
+            "# 配列の要素を置き換える",
+            "i を 0 から {{blank:A}} - 1 まで 1 ずつ増やしながら繰り返す:",
+            "    Okikae[{{blank:B}}] = Moji[{{blank:C}}]",
+            "# 置き換え後の配列の要素を表示する",
+            "j を 0 から {{blank:D}} - 1 まで 1 ずつ増やしながら繰り返す:",
+            "    表示する(Okikae[{{blank:E}}])"
+          ],
+          "blanks": [
+            {
+              "id": "A",
+              "label": "ア",
+              "size": "medium"
+            },
+            {
+              "id": "B",
+              "label": "イ",
+              "size": "medium"
+            },
+            {
+              "id": "C",
+              "label": "ウ",
+              "size": "medium"
+            },
+            {
+              "id": "D",
+              "label": "エ",
+              "size": "medium"
+            },
+            {
+              "id": "E",
+              "label": "オ",
+              "size": "medium"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "入力する位置nは1以上6以下の整数とする。また、11行目では文字を改行せずに続けて表示するものとする。"
+        },
+        {
+          "type": "text",
+          "content": "空欄ア～オに入れるものとして最も適当なものを、次の解答群からそれぞれ選べ。"
+        }
+      ]
+    }
+  },
+  "response_spec": {
+    "version": 1,
+    "blanks": [
+      {
+        "id": "A",
+        "label": "ア",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "B",
+        "label": "イ",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "C",
+        "label": "ウ",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "D",
+        "label": "エ",
+        "answer_group_key": "G01"
+      },
+      {
+        "id": "E",
+        "label": "オ",
+        "answer_group_key": "G01"
+      }
+    ]
+  },
+  "choices": [
+    {
+      "answer_group_key": "G01",
+      "option_key": "0",
+      "choice": "要素数(Moji)",
+      "commentary": "要素数(Moji)は5である。文字を取得する繰り返しの回数を決めるために使用する。空欄アの正解。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "1",
+      "choice": "要素数(Okikae)",
+      "commentary": "要素数(Okikae)は10である。置き換え後の配列の全要素を表示するために使用する。空欄エの正解。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "2",
+      "choice": "n",
+      "commentary": "nは入力された開始位置である。添字としてそのまま使用すると位置が一つずれ、繰り返しても代入先が変化しない。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "3",
+      "choice": "n + i",
+      "commentary": "n + iでは、左から何番目かを表すnをそのまま添字の計算に使用しているため、代入する位置が一つ右にずれる。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "4",
+      "choice": "n + i - 1",
+      "commentary": "n + i - 1は、開始位置を添字に変換し、移動量iを加えたものである。空欄イの正解。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "5",
+      "choice": "i",
+      "commentary": "iは最初の繰り返しのカウンター変数である。Mojiの要素を順番に取得するために使用する。空欄ウの正解。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "6",
+      "choice": "i + j",
+      "commentary": "i + jでは二つの繰り返しのカウンター変数を加えており、今回の処理に必要な添字を求めることができない。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "7",
+      "choice": "j",
+      "commentary": "jは二つ目の繰り返しのカウンター変数である。Okikaeの要素を順番に表示するために使用する。空欄オの正解。"
+    },
+    {
+      "answer_group_key": "G01",
+      "option_key": "8",
+      "choice": "j + 1",
+      "commentary": "j + 1では添字0の要素が表示されず、最後に配列の範囲外を参照することになる。"
+    }
+  ],
+  "answer": {
+    "correct_responses": {
+      "A": "0",
+      "B": "4",
+      "C": "5",
+      "D": "1",
+      "E": "7"
+    },
+    "content_blocks": {
+      "version": 1,
+      "explanation_layout": "four_principles",
+      "blocks": [
+        {
+          "type": "section",
+          "title": "SECTION1｜正解・重要ポイント",
+          "collapsible": false,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "ア：⓪／イ：④／ウ：⑤／エ：①／オ：⑦"
+            },
+            {
+              "type": "text",
+              "content": "二つの配列の要素を対応付ける際には、それぞれの配列の添字がどのように変化するのかを考えることが重要である。"
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "# 配列の初期化",
+                "Okikae = [\"_\", \"_\", \"_\", \"_\", \"_\", \"_\", \"_\", \"_\", \"_\", \"_\"]",
+                "Moji = [\"h\", \"e\", \"l\", \"l\", \"o\"]",
+                "# 表示し始める位置を入力する",
+                "n = 【外部からの入力】",
+                "# 配列の要素を置き換える",
+                "i を 0 から 要素数(Moji) - 1 まで 1 ずつ増やしながら繰り返す:",
+                "    Okikae[n + i - 1] = Moji[i]",
+                "# 置き換え後の配列の要素を表示する",
+                "j を 0 から 要素数(Okikae) - 1 まで 1 ずつ増やしながら繰り返す:",
+                "    表示する(Okikae[j])"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION2｜4原則に基づく解説",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "section",
+              "title": "原則①：何を解決したいのかをつかむ",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "今回のプログラムでは、大きく分けて二つの処理を行っている。"
+                },
+                {
+                  "type": "text",
+                  "content": "配列の要素を置き換える。\nOkikaeの初期状態：__________\nn = 3の場合の置き換え後：__hello___"
+                },
+                {
+                  "type": "text",
+                  "content": "配列の要素を先頭から順番に表示する。\n実行結果：__hello___"
+                },
+                {
+                  "type": "text",
+                  "content": "配列の要素を置き換える処理と、配列の要素を表示する処理は、それぞれ目的が異なる。そのため、二つの繰り返し構文を分けて考える必要がある。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則②：「やろうとしていること」をコードから見つけよう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "code_link",
+                  "title": "問題文の処理とコードの対応",
+                  "code": {
+                    "type": "code",
+                    "language": "pseudocode",
+                    "start_line": 1,
+                    "line_numbers": true,
+                    "indent_style": "scope",
+                    "indent_size": 4,
+                    "lines": [
+                      "# 配列の初期化",
+                      "Okikae = [\"_\", \"_\", \"_\", \"_\", \"_\", \"_\", \"_\", \"_\", \"_\", \"_\"]",
+                      "Moji = [\"h\", \"e\", \"l\", \"l\", \"o\"]",
+                      "# 表示し始める位置を入力する",
+                      "n = 【外部からの入力】",
+                      "# 配列の要素を置き換える",
+                      "i を 0 から 要素数(Moji) - 1 まで 1 ずつ増やしながら繰り返す:",
+                      "    Okikae[n + i - 1] = Moji[i]",
+                      "# 置き換え後の配列の要素を表示する",
+                      "j を 0 から 要素数(Okikae) - 1 まで 1 ずつ増やしながら繰り返す:",
+                      "    表示する(Okikae[j])"
+                    ]
+                  },
+                  "items": [
+                    {
+                      "id": "p1",
+                      "label": "二つの配列を初期化する",
+                      "targets": [
+                        {
+                          "line": 2
+                        },
+                        {
+                          "line": 3
+                        }
+                      ],
+                      "explanation": "OkikaeとMojiに初期値を格納する。"
+                    },
+                    {
+                      "id": "p2",
+                      "label": "文字列を表示し始める位置を入力する",
+                      "targets": [
+                        {
+                          "line": 5
+                        }
+                      ],
+                      "explanation": "左から何番目かをnに代入する。"
+                    },
+                    {
+                      "id": "p3",
+                      "label": "配列Mojiのすべての要素を調べる",
+                      "targets": [
+                        {
+                          "line": 7
+                        }
+                      ],
+                      "explanation": "Mojiの要素数だけ繰り返す。"
+                    },
+                    {
+                      "id": "p4",
+                      "label": "配列Mojiの要素を先頭から取得する",
+                      "targets": [
+                        {
+                          "line": 8
+                        }
+                      ],
+                      "explanation": "右辺の配列から文字を取得する。"
+                    },
+                    {
+                      "id": "p5",
+                      "label": "配列Okikaeの対応する位置に代入する",
+                      "targets": [
+                        {
+                          "line": 8
+                        }
+                      ],
+                      "explanation": "左辺の添字を計算して代入先を指定する。"
+                    },
+                    {
+                      "id": "p6",
+                      "label": "置き換え後の配列を順番に表示する",
+                      "targets": [
+                        {
+                          "line": 10
+                        },
+                        {
+                          "line": 11
+                        }
+                      ],
+                      "explanation": "Okikaeの要素数だけ繰り返し、各要素を表示する。"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "特に08行目では、右辺と左辺の役割を区別して考えることが重要である。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則③：図やトレース表を書こう",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "二つの配列の対応関係を整理する。左から3番目の位置を指定した場合を考えてみよう。"
+                },
+                {
+                  "type": "text",
+                  "content": "配列Mojiは添字0から取得する。一方、配列Okikaeでは、左から3番目の位置、つまり添字2から代入を始める。"
+                },
+                {
+                  "type": "text",
+                  "content": "トレース表にまとめる。n = 3の場合について、最初の繰り返し処理を整理する。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "i",
+                    "Moji[i]",
+                    "n + i - 1",
+                    "代入先",
+                    "置き換え後"
+                  ],
+                  "rows": [
+                    [
+                      "0",
+                      "h",
+                      "2",
+                      "Okikae[2]",
+                      "__h_______"
+                    ],
+                    [
+                      "1",
+                      "e",
+                      "3",
+                      "Okikae[3]",
+                      "__he______"
+                    ],
+                    [
+                      "2",
+                      "l",
+                      "4",
+                      "Okikae[4]",
+                      "__hel_____"
+                    ],
+                    [
+                      "3",
+                      "l",
+                      "5",
+                      "Okikae[5]",
+                      "__hell____"
+                    ],
+                    [
+                      "4",
+                      "o",
+                      "6",
+                      "Okikae[6]",
+                      "__hello___"
+                    ]
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "トレース表を書くことで、変数iが1増えるたびに、二つの配列の添字もそれぞれ1ずつ増えていることが分かる。"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "原則④：「具体例」を「一般的な処理」に置き換える",
+              "collapsible": true,
+              "initially_open": false,
+              "blocks": [
+                {
+                  "type": "text",
+                  "content": "添字の関係を見つける。入力された位置が3の場合、代入先の添字は2から始まる。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "i",
+                    "代入先の添字"
+                  ],
+                  "rows": [
+                    [
+                      "0",
+                      "2 + 0"
+                    ],
+                    [
+                      "1",
+                      "2 + 1"
+                    ],
+                    [
+                      "2",
+                      "2 + 2"
+                    ],
+                    [
+                      "3",
+                      "2 + 3"
+                    ],
+                    [
+                      "4",
+                      "2 + 4"
+                    ]
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "したがって、代入先の添字は2 + iと表現できる。"
+                },
+                {
+                  "type": "text",
+                  "content": "入力された位置に対応できるようにする。開始位置は必ず3であるとは限らない。入力された位置をnとすると、代入を始める添字はn - 1となる。"
+                },
+                {
+                  "type": "text",
+                  "content": "代入先の添字＝(n - 1) + i\nこれを整理するとn + i - 1となる。"
+                },
+                {
+                  "type": "text",
+                  "content": "n - 1：代入を始める添字。\ni：開始位置からの移動量。\n二つを加えることで実際の代入先の添字n + i - 1を求める。"
+                },
+                {
+                  "type": "text",
+                  "content": "入力可能な位置の範囲を考える。配列Okikaeの要素数は10、配列Mojiの要素数は5である。そのため、文字列全体が配列内に収まる最後の開始位置は、左から6番目となる。"
+                },
+                {
+                  "type": "text",
+                  "content": "文字列の最後の要素を代入する際、i = 4となる。\n代入先の添字はn + 4 - 1 = n + 3となる。\n配列Okikaeの最後の添字は9なので、n + 3 <= 9となる。\nこれを整理するとn <= 6となる。"
+                },
+                {
+                  "type": "text",
+                  "content": "これが、入力できる位置を1以上6以下としている理由である。"
+                },
+                {
+                  "type": "table",
+                  "style": "standard",
+                  "headers": [
+                    "選択肢",
+                    "n = 3、i = 0の場合",
+                    "解説"
+                  ],
+                  "rows": [
+                    [
+                      "② n",
+                      "3",
+                      "添字が変化しない"
+                    ],
+                    [
+                      "③ n + i",
+                      "3",
+                      "位置が一つ右にずれる"
+                    ],
+                    [
+                      "④ n + i - 1",
+                      "2",
+                      "正しい位置から代入できる"
+                    ],
+                    [
+                      "⑤ i",
+                      "0",
+                      "入力された位置が反映されない"
+                    ]
+                  ]
+                },
+                {
+                  "type": "text",
+                  "content": "最初の繰り返しで添字がどのようになるのかを確認するだけでも、誤った選択肢を見つけられる場合がある。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "SECTION4｜この問題から学べること",
+          "collapsible": true,
+          "initially_open": false,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "配列内のある位置から処理を始める場合は、添字＝開始位置の添字＋移動量と考えることができる。"
+            },
+            {
+              "type": "text",
+              "content": "配列Dataの左から4番目の要素から、3個の要素を取得する場合を考えてみよう。"
+            },
+            {
+              "type": "table",
+              "style": "standard",
+              "headers": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6"
+              ],
+              "rows": [
+                [
+                  12,
+                  35,
+                  24,
+                  48,
+                  17,
+                  52,
+                  31
+                ]
+              ],
+              "caption": "Data",
+              "highlights": [
+                {
+                  "row": 0,
+                  "column": 3,
+                  "variant": "focus"
+                },
+                {
+                  "row": 0,
+                  "column": 4,
+                  "variant": "focus"
+                },
+                {
+                  "row": 0,
+                  "column": 5,
+                  "variant": "focus"
+                }
+              ]
+            },
+            {
+              "type": "code",
+              "language": "pseudocode",
+              "start_line": 1,
+              "line_numbers": true,
+              "indent_style": "scope",
+              "indent_size": 4,
+              "lines": [
+                "Data = [12, 35, 24, 48, 17, 52, 31]",
+                "start = 4",
+                "i を 0 から 2 まで 1 ずつ増やしながら繰り返す:",
+                "    表示する(Data[start + i - 1])"
+              ]
+            },
+            {
+              "type": "text",
+              "content": "48、17、52"
+            },
+            {
+              "type": "text",
+              "content": "カウンター変数をそのまま添字として使用するだけでなく、カウンター変数を利用して添字を計算する方法も理解しておこう。"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
