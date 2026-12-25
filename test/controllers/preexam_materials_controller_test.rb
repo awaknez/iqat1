@@ -1,4 +1,5 @@
 require "test_helper"
+require "json"
 
 class PreexamMaterialsControllerTest <
   ActionDispatch::IntegrationTest
@@ -310,7 +311,108 @@ class PreexamMaterialsControllerTest <
 
   end
 
+  # P-5-01F
+  test "practice PP03 renders four pages inside a single response form" do
+    material, data = create_pp03_for_test
+    get preexam_material_path(material)
+    assert_response :success
+    assert_select "#preexam-answer-form", count: 1
+    assert_select "[data-preexam-page]", count: 4 do |pages|
+      assert_equal [3, 4, 5, 3],
+                   pages.map { |page| page.css("[data-preexam-blank]").length }
+    end
+    assert_select "[data-preexam-intro]", count: 1
+    assert_select "[data-preexam-page-jump]", count: 4
+    assert_select "[data-preexam-previous]", count: 1
+    assert_select "[data-preexam-next]", count: 1
+    assert_select "#preexam-submit", count: 1
+    assert_select "#preexam-answer-form input[type=radio]" do |inputs|
+      expected = data["response_spec"]["blanks"].map { |blank| "responses[#{blank["id"]}]" }
+      assert_equal expected.sort, inputs.map { |input| input["name"] }.uniq.sort
+      assert_equal inputs.size, inputs.map { |input| input["id"] }.uniq.size
+      assert inputs.none? { |input| input["disabled"] }
+    end
+    assert_select "#preexam-explanation", count: 0
+    assert_select "#preexam-choice-explanations", count: 0
+  end
+
+  test "practice PP03 uses the existing grader for all subquestions" do
+    material, data = create_pp03_for_test
+    correct = data["answer"]["correct_responses"]
+    post grade_preexam_material_path(material), params: { responses: correct }
+    assert_response :success
+    assert_select "#preexam-result", text: /100.0%/
+    assert_select "#preexam-explanation", count: 1
+  end
+
+  test "practice PP03 rejects missing answers and keeps earlier answers checked" do
+    material, data = create_pp03_for_test
+    answer = data["answer"]["correct_responses"]["A"]
+    post grade_preexam_material_path(material),
+         params: { responses: { "A" => answer } }
+    assert_response :unprocessable_entity
+    assert_select "[data-preexam-page]", count: 4
+    assert_select "[data-preexam-restore]", count: 1
+    assert_select 'input[name="responses[A]"][checked]', count: 1 do |inputs|
+      assert_equal answer, inputs.first["value"]
+    end
+    assert_select "#preexam-result", count: 0
+    assert_select "#preexam-explanation", count: 0
+  end
+
+  test "basic material keeps its existing single screen" do
+    get preexam_material_path(@published)
+    assert_response :success
+    assert_select "[data-preexam-pages]", count: 0
+    assert_select "[data-preexam-blank]", count: 3
+    assert_select "#preexam-submit", count: 1
+  end
+
+  test "practice with no explicit numbered heading keeps the single screen" do
+    @published.update!(material_series: "preexam_2027_practice")
+    get preexam_material_path(@published)
+    assert_response :success
+    assert_select "[data-preexam-pages]", count: 0
+    assert_select "[data-preexam-blank]", count: 3
+  end
+
   private
+
+  def create_pp03_for_test
+    data = JSON.parse(
+      File.read(Rails.root.join("db/materials/preexam/PP03.json"), encoding: "bom|utf-8")
+    )
+    question = Question.create!(
+      genre_id: @genre.id,
+      level_id: @level.id,
+      text: data["question"]["text"],
+      material_code: "TESTPP03",
+      material_title: data["material_title"],
+      material_series: "preexam_2027_practice",
+      material_difficulty: data["material_difficulty"],
+      published_at: 1.day.ago,
+      content_blocks: data["question"]["content_blocks"],
+      response_spec: data["response_spec"]
+    )
+    data["choices"].each do |choice|
+      question.choices.create!(
+        answer_group_key: choice["answer_group_key"],
+        option_key: choice["option_key"],
+        choice: choice["choice"],
+        content_blocks: choice["content_blocks"],
+        commentary: choice["commentary"],
+        commentary_blocks: choice["commentary_blocks"],
+        is_answer: false
+      )
+    end
+    Answer.create!(
+      question_id: question.id,
+      answer: data["answer"]["answer"],
+      correct_responses: data["answer"]["correct_responses"],
+      content_blocks: data["answer"]["content_blocks"]
+    )
+    [question, data]
+  end
 
   def create_material(code, published_at)
 

@@ -97,6 +97,14 @@ class PreexamMaterialsController < ApplicationController
       choices.sort_by! { |choice| choice.option_key.to_i }
     end
 
+    # P-5-01F: 実践力養成編のみ小問単位に表示する。
+    # 分割できない既存データは従来の一括表示にフォールバック。
+    if @question.material_series == "preexam_2027_practice"
+      @practice_pages = Preexam::QuestionPages.build(
+        @question.content_blocks, @blanks
+      )
+    end
+
   end
 
   def prepare_explanation

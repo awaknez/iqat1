@@ -7,6 +7,10 @@
       @question.material_code %>
 </h1>
 
+<% if @practice_pages %>
+  <%= render "practice_question" %>
+<% else %>
+
 <section class="preexam-panel">
 
   <h2 class="preexam-subheading">問題</h2>
@@ -122,3 +126,4 @@
   <% end %>
 
 </section>
+<% end %>

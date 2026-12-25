@@ -1,0 +1,123 @@
+<%# P-5-01F: 全小問を単一フォームに保持し、JSで表示区間を切り替える。 %>
+<% pages = @practice_pages.fetch(:pages) %>
+
+<%= form_with url: grade_preexam_material_path(@question),
+              method: :post,
+              local: true,
+              id: "preexam-answer-form" do %>
+
+  <div data-preexam-pages>
+
+    <div class="preexam-panel preexam-practice-navigation"
+         data-preexam-navigation hidden>
+      <p class="preexam-practice-position"
+         data-preexam-page-position aria-live="polite">問1 / 全<%= pages.length %>問</p>
+
+      <div class="preexam-practice-tabs"
+           role="group" aria-label="小問の移動">
+        <% pages.each_with_index do |page, index| %>
+          <button type="button"
+                  class="preexam-practice-tab"
+                  data-preexam-page-jump="<%= index %>"
+                  aria-controls="preexam-page-<%= index %>">
+            問<%= page.fetch(:number) %>
+          </button>
+        <% end %>
+      </div>
+
+      <p class="preexam-practice-current-progress"
+         data-preexam-current-progress aria-live="polite"></p>
+    </div>
+
+    <% if @error.present? %>
+      <p class="preexam-error" role="alert" data-preexam-restore>
+        <%= @error %>
+      </p>
+    <% end %>
+
+    <% if @practice_pages.fetch(:intro).any? %>
+      <details class="preexam-panel preexam-practice-intro"
+               data-preexam-intro open>
+        <summary>共通の問題文</summary>
+        <%= render_material({ "version" => 1, "blocks" => @practice_pages.fetch(:intro) }) %>
+      </details>
+    <% end %>
+
+    <% pages.each_with_index do |page, index| %>
+      <% page_blanks = page.fetch(:blanks) %>
+      <section id="preexam-page-<%= index %>"
+               data-preexam-page
+               aria-labelledby="preexam-page-heading-<%= index %>">
+        <div class="preexam-panel">
+          <h2 class="preexam-subheading"
+              id="preexam-page-heading-<%= index %>"
+              data-preexam-page-heading tabindex="-1">
+            <%= page.fetch(:title) %>
+          </h2>
+          <%= render_material({ "version" => 1, "blocks" => page.fetch(:blocks) }) %>
+        </div>
+
+        <% page_blanks.group_by { |blank| blank["answer_group_key"] }.each do |group, blanks| %>
+          <div class="preexam-panel">
+            <h3 class="preexam-subheading">
+              空欄<%= blanks.map { |blank| blank["label"] }.join("・") %> の解答群
+            </h3>
+            <% @choices_by_group.fetch(group).each do |choice| %>
+              <div class="preexam-option">
+                <span class="preexam-option-number">
+                  <%= preexam_option_label(choice.option_key) %>
+                </span>
+                <div class="preexam-option-content">
+                  <%= render_material_or_legacy(choice.content_blocks) do %>
+                    <%= simple_format(choice.choice) %>
+                  <% end %>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        <% end %>
+
+        <div class="preexam-panel">
+          <h3 class="preexam-subheading">問<%= page.fetch(:number) %>の回答</h3>
+          <p>各空欄に入る選択肢の番号を選んでください。</p>
+
+          <% page_blanks.each do |blank| %>
+            <fieldset class="preexam-answer-row" data-preexam-blank>
+              <legend>空欄 <%= blank["label"] %></legend>
+              <div class="preexam-radio-list">
+                <% @choices_by_group.fetch(blank["answer_group_key"]).each do |choice| %>
+                  <label class="preexam-radio-choice">
+                    <%= radio_button_tag(
+                          "responses[#{blank["id"]}]",
+                          choice.option_key,
+                          @responses[blank["id"]] == choice.option_key,
+                          required: true
+                        ) %>
+                    <%= preexam_option_label(choice.option_key) %>
+                  </label>
+                <% end %>
+              </div>
+            </fieldset>
+          <% end %>
+        </div>
+      </section>
+    <% end %>
+
+    <div class="preexam-panel">
+      <p id="preexam-progress" aria-live="polite">全空欄に回答してください。</p>
+
+      <div class="preexam-practice-actions">
+        <button type="button" class="preexam-button preexam-practice-previous"
+                data-preexam-previous hidden>前の問題</button>
+        <button type="button" class="preexam-button"
+                data-preexam-next hidden>次の問題へ</button>
+        <%= submit_tag "回答する",
+              class: "preexam-button",
+              id: "preexam-submit" %>
+      </div>
+      <noscript>
+        <p>全小問に回答した後、「回答する」を押してください。</p>
+      </noscript>
+    </div>
+  </div>
+<% end %>
