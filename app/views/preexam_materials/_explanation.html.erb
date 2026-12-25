@@ -11,7 +11,9 @@
       解説データを表示できませんでした。
     </p>
 
-    <%= render "choice_explanations" %>
+    <div class="preexam-choice-explanations-scope">
+      <%= render "choice_explanations" %>
+    </div>
 
   <% elsif @explanation_document.structured? %>
 
@@ -23,7 +25,9 @@
           @explanation_document.section_document("section2")
         ) %>
 
-    <%= render "choice_explanations" %>
+    <div class="preexam-choice-explanations-scope">
+      <%= render "choice_explanations" %>
+    </div>
 
     <%= render_material(
           @explanation_document.section_document("section4")
@@ -39,7 +43,9 @@
 
     <% end %>
 
-    <%= render "choice_explanations" %>
+    <div class="preexam-choice-explanations-scope">
+      <%= render "choice_explanations" %>
+    </div>
 
   <% end %>
 

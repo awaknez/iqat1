@@ -91,12 +91,9 @@ function initializePracticePages(form, root) {
     });
   }
 
-  // 未完了の小問を飛び越えては進めない。
-  function accessible(index) {
-    return index >= 0 && index < pages.length &&
-      pageBlanks.slice(0, index).every(function(_, i) {
-        return completed(i);
-      });
+  // P-5-06-R01: 回答状況に関係なく、範囲内の小問に移動できる。
+  function validPageIndex(index) {
+    return Number.isInteger(index) && index >= 0 && index < pages.length;
   }
 
   let current = 0;
@@ -108,6 +105,7 @@ function initializePracticePages(form, root) {
   function updateProgress() {
     const completeCount = answered(allBlanks);
     const last = current === pages.length - 1;
+    const allCompleted = completeCount === allBlanks.length;
 
     position.textContent = `問${current + 1} / 全${pages.length}問`;
     localProgress.textContent =
@@ -115,7 +113,7 @@ function initializePracticePages(form, root) {
     progress.textContent = `全体の回答済み：${completeCount} / ${allBlanks.length}`;
 
     jumps.forEach(function(button, index) {
-      button.disabled = !accessible(index);
+      button.disabled = false;
       button.setAttribute("data-complete", String(completed(index)));
       button.setAttribute("aria-label", `問${index + 1}：${completed(index) ? "回答済み" : "未完了"}`);
       if (index === current) {
@@ -127,13 +125,15 @@ function initializePracticePages(form, root) {
 
     previous.disabled = current === 0;
     next.hidden = last;
-    next.disabled = last || !completed(current);
-    submit.hidden = !last;
-    submit.disabled = !last || completeCount !== allBlanks.length;
+    next.disabled = last;
+    // 最終小問では未完了時も無効な送信ボタンを表示する。
+    // 全空欄が揃った後は、どの小問からでも採点に進める。
+    submit.hidden = !last && !allCompleted;
+    submit.disabled = !allCompleted;
   }
 
   function showPage(index, moveFocus) {
-    if (!accessible(index)) return false;
+    if (!validPageIndex(index)) return false;
 
     const changed = index !== current;
     current = index;
@@ -161,7 +161,7 @@ function initializePracticePages(form, root) {
   });
 
   next.addEventListener("click", function() {
-    if (completed(current)) showPage(current + 1, true);
+    showPage(current + 1, true);
   });
 
   jumps.forEach(function(button, index) {
@@ -174,18 +174,15 @@ function initializePracticePages(form, root) {
 
   form.addEventListener("submit", function(event) {
     const incomplete = firstIncomplete();
-    if (incomplete !== -1 || current !== pages.length - 1) {
+    if (incomplete !== -1) {
       event.preventDefault();
-      if (incomplete !== -1) showPage(incomplete, true);
+      showPage(incomplete, true);
     }
   });
 
   window.addEventListener("pageshow", function() {
-    if (!accessible(current)) {
-      showPage(firstIncomplete(), false);
-    } else {
-      updateProgress();
-    }
+    // 履歴から復帰しても、未回答を理由に表示中の小問を移動させない。
+    updateProgress();
   });
 
   // 非表示のrequired入力にブラウザがフォーカスして失敗することを避ける。

@@ -1,4 +1,4 @@
-// Dependency-free DOM mock tests for P-5-01F.
+// Dependency-free DOM mock tests for P-5-06-R01.
 // This exercises the real pack's event logic, not browser layout or Rails rendering.
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -115,47 +115,75 @@ function setup({ practice = true, restore = false } = {}) {
   assert.equal(s.position.textContent, "問1 / 全4問");
   assert.equal(s.navigation.hidden, false);
   assert.equal(s.previous.disabled, true);
-  assert.equal(s.next.disabled, true);
-  assert.equal(s.submit.hidden, true);
-  assert.equal(s.jumps[2].disabled, true);
-  assert.equal(s.intro.open, true);
-  s.jumps[2].fire("click"); // even a synthetic click cannot jump past an unanswered question
-  assert.deepEqual(s.visible(), [0]);
-  assert.equal(s.form.fire("submit").defaultPrevented, true);
-  s.answer(0);
   assert.equal(s.next.disabled, false);
-  s.next.fire("click");
-  assert.deepEqual(s.visible(), [1]);
+  assert.equal(s.submit.hidden, true);
+  assert.equal(s.submit.disabled, true);
+  assert.equal(s.jumps.every(button => !button.disabled), true);
+  assert.equal(s.intro.open, true);
+  // 未回答の問1を飛ばして問3へ直接移動する。
+  s.jumps[2].fire("click");
+  assert.deepEqual(s.visible(), [2]);
   assert.equal(s.intro.open, false);
-  assert.equal(s.localProgress.textContent, "この小問の回答済み：0 / 4");
-  s.previous.fire("click");
-  assert.deepEqual(s.visible(), [0]);
-  assert.equal(s.rows[0].selected, s.rows[0].values[0]);
-  s.rows[0].selected = s.rows[0].values.at(-1);
-  s.form.fire("change");
-  s.jumps[1].fire("click");
-  assert.deepEqual(s.visible(), [1]);
-  s.answer(1);
-  s.next.fire("click");
-  s.answer(2);
+  assert.equal(s.localProgress.textContent, "この小問の回答済み：0 / 5");
+  // 「次の問題へ」も未回答で進める。
   s.next.fire("click");
   assert.deepEqual(s.visible(), [3]);
   assert.equal(s.next.hidden, true);
+  assert.equal(s.next.disabled, true);
   assert.equal(s.submit.hidden, false);
   assert.equal(s.submit.disabled, true);
+  // 範囲外への移動は無視する。
+  s.next.fire("click");
+  assert.deepEqual(s.visible(), [3]);
+  // 問4から先に回答できる。
   s.answer(3);
+  assert.equal(s.jumps[3].attrs["data-complete"], "true");
+  assert.equal(s.submit.disabled, true);
+  // 未完了のまま送信はできない。最初の未回答小問に戻す。
+  assert.equal(s.form.fire("submit").defaultPrevented, true);
+  assert.deepEqual(s.visible(), [0]);
+  s.previous.fire("click");
+  assert.deepEqual(s.visible(), [0]);
+  s.answer(0);
+  const original = s.rows[0].selected;
+  s.jumps[2].fire("click");
+  s.answer(2);
+  s.previous.fire("click");
+  assert.deepEqual(s.visible(), [1]);
+  s.jumps[0].fire("click");
+  assert.equal(s.rows[0].selected, original);
+  s.rows[0].selected = s.rows[0].values.at(-1);
+  s.form.fire("change");
+  assert.equal(s.jumps[3].attrs["data-complete"], "true");
+  assert.equal(s.rows.slice(12).every(row => row.selected !== null), true);
+  // 履歴復帰時は未回答の小問が残っていても現在ページを維持する。
+  s.jumps[3].fire("click");
+  s.window.fire("pageshow");
+  assert.deepEqual(s.visible(), [3]);
+  assert.equal(s.submit.disabled, true);
+  // 最後に問2を埋めても、その場から提出できる。
+  s.jumps[1].fire("click");
+  s.answer(1);
+  assert.equal(s.submit.hidden, false);
   assert.equal(s.submit.disabled, false);
   assert.equal(s.progress.textContent, "全体の回答済み：15 / 15");
   assert.equal(s.form.fire("submit").defaultPrevented, false);
   assert.equal(s.rows.filter(row => row.selected !== null).length, 15);
   assert.equal(s.rows.every(row => !row.disabled), true);
   assert.equal(s.rows[0].selected, s.rows[0].values.at(-1));
+  // 回答が欠けると、どの小問でも提出不可に戻る。
   s.rows[0].selected = null;
   s.window.fire("pageshow");
-  assert.deepEqual(s.visible(), [0]);
-  assert.equal(s.next.disabled, true);
+  assert.deepEqual(s.visible(), [1]);
+  assert.equal(s.submit.hidden, true);
+  assert.equal(s.submit.disabled, true);
+  assert.equal(s.jumps[0].attrs["data-complete"], "false");
   assert.equal(s.form.fire("submit").defaultPrevented, true);
-  console.log("PASS: 4 pages, gating, previous/edit, all 15 responses, invalid submit, pageshow");
+  assert.deepEqual(s.visible(), [0]);
+  s.answer(0);
+  assert.equal(s.submit.disabled, false);
+  assert.equal(s.form.fire("submit").defaultPrevented, false);
+  console.log("PASS: free navigation, edit/retain, all 15 responses, submit guard, pageshow");
 }
 {
   const s = setup({restore: true});

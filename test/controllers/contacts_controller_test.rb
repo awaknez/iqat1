@@ -1,14 +1,20 @@
 require 'test_helper'
 
 class ContactsControllerTest < ActionDispatch::IntegrationTest
-  test "should get new" do
-    get contacts_new_url
+
+  test "should get contact form" do
+    get "/contacts"
     assert_response :success
   end
 
-  test "should get create" do
-    get contacts_create_url
-    assert_response :success
+  test "should route contact submission" do
+    route = Rails.application.routes.recognize_path(
+      "/contacts",
+      method: :post
+    )
+
+    assert_equal "contacts", route[:controller]
+    assert_equal "create", route[:action]
   end
 
 end
