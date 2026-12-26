@@ -15,7 +15,38 @@
   <%= stylesheet_link_tag "application", media: "all" %>
   <%= javascript_pack_tag "preexam", defer: true %>
 
+  <% if Rails.env.production? %>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3940443246012720"
+            crossorigin="anonymous"></script>
+  <% end %>
+
   <style>
+    .preexam-ad {
+      width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      margin: 32px 0;
+    }
+
+    .preexam-ad-preview {
+      min-height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px dashed #94a3b8;
+      background: #f8fafc;
+      color: #475569;
+      font-size: 14px;
+    }
+
+    .preexam-ad:has(> ins[data-ad-status="unfilled"]) {
+      display: none;
+    }
+
+    @media print {
+      .preexam-ad { display: none !important; }
+    }
+
 
     .preexam-page {
       margin: 0;

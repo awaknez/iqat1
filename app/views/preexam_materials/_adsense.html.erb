@@ -1,0 +1,17 @@
+<% if Rails.env.production? %>
+  <aside class="preexam-ad" aria-label="広告">
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-3940443246012720"
+         data-ad-slot="3679369792"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+  </aside>
+<% elsif Rails.env.development? %>
+  <aside class="preexam-ad preexam-ad-preview" aria-label="広告配置確認用">
+    広告配置確認用（開発環境）
+  </aside>
+<% end %>
