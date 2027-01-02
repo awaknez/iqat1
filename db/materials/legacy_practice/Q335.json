@@ -1,0 +1,342 @@
+{
+  "question_id": 335,
+  "source": {
+    "question": {
+      "id": "335",
+      "text": "以下の文章を読んで、当てはまるものを選びなさい<br>\n\n生徒A: 「SNSに投稿するデータって、どうやって保存されているのかな？」<br>\n生徒B: 「それには（ア）が使われているよ。データは（イ）に整理されていて、各（イ）は複数の（ウ）で構成されているんだ。」<br>\n生徒A: 「（ウ）って、（イ）の列のこと？」<br>\n生徒B: 「そうそう。例えば、ユーザー情報の（イ）には名前やメールアドレスなどの（ウ）があるんだ。各行のデータのことを（エ）と言うんだよ。」<br>\n生徒A: 「なるほど。じゃあ、データベースを管理するソフトウェアは何て言うの？」<br>\n生徒B: 「それは（オ）、データベース管理システムのことだよ。（カ）という言語を使ってデータの操作をするんだ。」<br>\n生徒A: 「データを追加するにはどうやって？」<br>\n生徒B: 「（キ）文を使って新しい（エ）を（イ）に追加するんだ。例えば、（キ） INTO users (name, email) VALUES ('太郎', 'taro@example.com')みたいにね。」<br>\n生徒A: 「分かった！ありがとう。」",
+      "genre_id": "4",
+      "created_at": "2024-09-14 00:00:00",
+      "updated_at": "2024-09-14 00:00:00",
+      "image": "img/q335.jpg",
+      "priority_id": "3",
+      "level_id": "4",
+      "hint": "表形式のデータでは、「列」と「行」それぞれの呼び方に注目しましょう。また、データを追加するときに使うSQL文も手掛かりになります。",
+      "content_blocks": "",
+      "material_code": "",
+      "material_series": "",
+      "material_title": "",
+      "material_difficulty": "",
+      "published_at": "",
+      "response_spec": ""
+    },
+    "choices": [
+      {
+        "id": "1355",
+        "choice": "A",
+        "is_answer": "1",
+        "question_id": "335",
+        "created_at": "2024-09-14 00:00:00",
+        "updated_at": "2024-09-14 00:00:00",
+        "image": "a335.jpg",
+        "commentary": "<br>",
+        "content_blocks": "",
+        "commentary_blocks": "",
+        "answer_group_key": "",
+        "option_key": ""
+      },
+      {
+        "id": "1356",
+        "choice": "B",
+        "is_answer": "0",
+        "question_id": "335",
+        "created_at": "2024-09-14 00:00:00",
+        "updated_at": "2024-09-14 00:00:00",
+        "image": "",
+        "commentary": "正解の解説を参照",
+        "content_blocks": "",
+        "commentary_blocks": "",
+        "answer_group_key": "",
+        "option_key": ""
+      },
+      {
+        "id": "1357",
+        "choice": "C",
+        "is_answer": "0",
+        "question_id": "335",
+        "created_at": "2024-09-14 00:00:00",
+        "updated_at": "2024-09-14 00:00:00",
+        "image": "",
+        "commentary": "正解の解説を参照",
+        "content_blocks": "",
+        "commentary_blocks": "",
+        "answer_group_key": "",
+        "option_key": ""
+      },
+      {
+        "id": "1358",
+        "choice": "D",
+        "is_answer": "0",
+        "question_id": "335",
+        "created_at": "2024-09-14 00:00:00",
+        "updated_at": "2024-09-14 00:00:00",
+        "image": "",
+        "commentary": "正解の解説を参照",
+        "content_blocks": "",
+        "commentary_blocks": "",
+        "answer_group_key": "",
+        "option_key": ""
+      }
+    ],
+    "answer": {
+      "id": "335",
+      "answer": "A",
+      "created_at": "2024-09-14 00:00:00",
+      "updated_at": "2024-09-14 00:00:00",
+      "question_id": "335",
+      "content_blocks": "",
+      "correct_responses": ""
+    }
+  },
+  "updates": {
+    "question": {
+      "text": "次の会話文を読み、空欄に入る語句の適切な組み合わせを選びなさい。",
+      "hint": "表形式のデータでは、「列」と「行」それぞれの呼び方に注目しましょう。また、データを追加するときに使うSQL文も手掛かりになります。",
+      "image": null,
+      "content_blocks": {
+        "version": 1,
+        "blocks": [
+          {
+            "type": "text",
+            "content": "次の会話文を読み、空欄に入る語句の適切な組み合わせを選びなさい。"
+          },
+          {
+            "type": "text",
+            "content": "生徒A: 「SNSに投稿するデータって、どうやって保存されているのかな？」"
+          },
+          {
+            "type": "text",
+            "content": "生徒B: 「それには{{blank:A}}が使われているよ。データは{{blank:B}}に整理されていて、各{{blank:B}}は複数の{{blank:C}}で構成されているんだ。」",
+            "blanks": [
+              {
+                "id": "A",
+                "label": "ア",
+                "size": "medium"
+              },
+              {
+                "id": "B",
+                "label": "イ",
+                "size": "medium"
+              },
+              {
+                "id": "C",
+                "label": "ウ",
+                "size": "medium"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "content": "生徒A: 「{{blank:C}}って、{{blank:B}}の列のこと？」",
+            "blanks": [
+              {
+                "id": "C",
+                "label": "ウ",
+                "size": "medium"
+              },
+              {
+                "id": "B",
+                "label": "イ",
+                "size": "medium"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "content": "生徒B: 「そうそう。例えば、ユーザー情報の{{blank:B}}には名前やメールアドレスなどの{{blank:C}}があるんだ。各行のデータのことを{{blank:D}}と言うんだよ。」",
+            "blanks": [
+              {
+                "id": "B",
+                "label": "イ",
+                "size": "medium"
+              },
+              {
+                "id": "C",
+                "label": "ウ",
+                "size": "medium"
+              },
+              {
+                "id": "D",
+                "label": "エ",
+                "size": "medium"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "content": "生徒A: 「なるほど。じゃあ、データベースを管理するソフトウェアは何て言うの？」"
+          },
+          {
+            "type": "text",
+            "content": "生徒B: 「それは{{blank:E}}、データベース管理システムのことだよ。{{blank:F}}という言語を使ってデータの操作をするんだ。」",
+            "blanks": [
+              {
+                "id": "E",
+                "label": "オ",
+                "size": "medium"
+              },
+              {
+                "id": "F",
+                "label": "カ",
+                "size": "medium"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "content": "生徒A: 「データを追加するにはどうやって？」"
+          },
+          {
+            "type": "text",
+            "content": "生徒B: 「{{blank:G}}文を使って新しい{{blank:D}}を{{blank:B}}に追加するんだ。例えば、{{blank:G}} INTO users (name, email) VALUES ('太郎', 'taro@example.com')みたいにね。」",
+            "blanks": [
+              {
+                "id": "G",
+                "label": "キ",
+                "size": "medium"
+              },
+              {
+                "id": "D",
+                "label": "エ",
+                "size": "medium"
+              },
+              {
+                "id": "B",
+                "label": "イ",
+                "size": "medium"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "content": "生徒A: 「分かった！ありがとう。」"
+          },
+          {
+            "type": "table",
+            "style": "standard",
+            "headers": [
+              "選択肢",
+              "ア",
+              "イ",
+              "ウ",
+              "エ",
+              "オ",
+              "カ",
+              "キ"
+            ],
+            "rows": [
+              [
+                "A",
+                "リレーショナルデータベース",
+                "テーブル",
+                "カラム",
+                "レコード",
+                "DBMS",
+                "SQL",
+                "INSERT"
+              ],
+              [
+                "B",
+                "データベース",
+                "テーブル",
+                "カラム",
+                "レコード",
+                "DNS",
+                "クエリ",
+                "SELECT"
+              ],
+              [
+                "C",
+                "リレーショナルデータベース",
+                "テーブル",
+                "レコード",
+                "カラム",
+                "DBMS",
+                "SQL",
+                "SELECT"
+              ],
+              [
+                "D",
+                "リレーショナルデータベース",
+                "テーブル",
+                "レコード",
+                "カラム",
+                "DNS",
+                "クエリ",
+                "INSERT"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "choices": {
+      "1355": {
+        "image": null,
+        "commentary": "ア：リレーショナルデータベースはデータを表形式で管理する。\nイ：テーブルはデータを格納する表。\nウ：カラムは列。\nエ：レコードは1行分のデータ。\nオ：DBMSはデータベース管理システム。\nカ：SQLはデータベースの定義や操作に用いる言語。\nキ：INSERTはレコードを追加する命令。SELECTは取得、UPDATEは更新、DELETEは削除。",
+        "commentary_blocks": {
+          "version": 1,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "ア：リレーショナルデータベースはデータを表形式で管理する。\nイ：テーブルはデータを格納する表。\nウ：カラムは列。\nエ：レコードは1行分のデータ。\nオ：DBMSはデータベース管理システム。\nカ：SQLはデータベースの定義や操作に用いる言語。\nキ：INSERTはレコードを追加する命令。SELECTは取得、UPDATEは更新、DELETEは削除。"
+            }
+          ]
+        }
+      },
+      "1356": {
+        "image": null,
+        "commentary": "正解・重要ポイントを参照。",
+        "commentary_blocks": {
+          "version": 1,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "正解・重要ポイントを参照。"
+            }
+          ]
+        }
+      },
+      "1357": {
+        "image": null,
+        "commentary": "正解・重要ポイントを参照。",
+        "commentary_blocks": {
+          "version": 1,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "正解・重要ポイントを参照。"
+            }
+          ]
+        }
+      },
+      "1358": {
+        "image": null,
+        "commentary": "正解・重要ポイントを参照。",
+        "commentary_blocks": {
+          "version": 1,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "正解・重要ポイントを参照。"
+            }
+          ]
+        }
+      }
+    },
+    "answer": {
+      "content_blocks": {
+        "version": 1,
+        "blocks": [
+          {
+            "type": "text",
+            "content": "正解：A"
+          },
+          {
+            "type": "text",
+            "content": "ア：リレーショナルデータベースはデータを表形式で管理する。\nイ：テーブルはデータを格納する表。\nウ：カラムは列。\nエ：レコードは1行分のデータ。\nオ：DBMSはデータベース管理システム。\nカ：SQLはデータベースの定義や操作に用いる言語。\nキ：INSERTはレコードを追加する命令。SELECTは取得、UPDATEは更新、DELETEは削除。"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,297 @@
+{
+  "question_id": 324,
+  "source": {
+    "question": {
+      "id": "324",
+      "text": "適切な組み合わせを選んでください",
+      "genre_id": "4",
+      "created_at": "2024-09-09 00:00:00",
+      "updated_at": "2024-09-09 00:00:00",
+      "image": "img/q324.jpg",
+      "priority_id": "3",
+      "level_id": "4",
+      "hint": "それぞれの空欄について、「自宅内のネットワーク」「インターネット接続を提供する事業者」「インターネット上で使う住所」「Webでデータをやり取りするときの決まり」という役割に注目して、選択肢を比較してみましょう。",
+      "content_blocks": "",
+      "material_code": "",
+      "material_series": "",
+      "material_title": "",
+      "material_difficulty": "",
+      "published_at": "",
+      "response_spec": ""
+    },
+    "choices": [
+      {
+        "id": "1311",
+        "choice": "A",
+        "is_answer": "1",
+        "question_id": "324",
+        "created_at": "2024-09-09 00:00:00",
+        "updated_at": "2024-09-09 00:00:00",
+        "image": "",
+        "commentary": "ア）WANは広域ネットワークのことでインターネットのことを指しLANは限定的なエリアのネットワークを指します。<br>イ）インターネットへの接続を提供する事業者はISP（インターネットサービスプロバイダー）。ONUは光通信回線の光信号とLAN内の電気信号を変換する役割。<br>ウ）インターネットに接続する際にはグローバルIPアドレスを使用します。プライベートIPアドレスはLAN内でのみ割り当てることができるIPアドレスです。<br>エ）インターネットで使用されるプロトコルはTCP/IPプロトコルです。",
+        "content_blocks": "",
+        "commentary_blocks": "",
+        "answer_group_key": "",
+        "option_key": ""
+      },
+      {
+        "id": "1312",
+        "choice": "B",
+        "is_answer": "0",
+        "question_id": "324",
+        "created_at": "2024-09-09 00:00:00",
+        "updated_at": "2024-09-09 00:00:00",
+        "image": "",
+        "commentary": "正解の解説を参照",
+        "content_blocks": "",
+        "commentary_blocks": "",
+        "answer_group_key": "",
+        "option_key": ""
+      },
+      {
+        "id": "1313",
+        "choice": "C",
+        "is_answer": "0",
+        "question_id": "324",
+        "created_at": "2024-09-09 00:00:00",
+        "updated_at": "2024-09-09 00:00:00",
+        "image": "",
+        "commentary": "正解の解説を参照",
+        "content_blocks": "",
+        "commentary_blocks": "",
+        "answer_group_key": "",
+        "option_key": ""
+      },
+      {
+        "id": "1314",
+        "choice": "D",
+        "is_answer": "0",
+        "question_id": "324",
+        "created_at": "2024-09-09 00:00:00",
+        "updated_at": "2024-09-09 00:00:00",
+        "image": "",
+        "commentary": "正解の解説を参照",
+        "content_blocks": "",
+        "commentary_blocks": "",
+        "answer_group_key": "",
+        "option_key": ""
+      }
+    ],
+    "answer": {
+      "id": "324",
+      "answer": "A",
+      "created_at": "2024-09-09 00:00:00",
+      "updated_at": "2024-09-09 00:00:00",
+      "question_id": "324",
+      "content_blocks": "",
+      "correct_responses": ""
+    }
+  },
+  "updates": {
+    "question": {
+      "text": "次の会話文を読み、空欄に入る語句の適切な組み合わせを選びなさい。",
+      "hint": "広域ネットワーク、接続サービス提供事業者、インターネット上の住所、通信の基本となるプロトコル群に注目しよう。",
+      "image": null,
+      "content_blocks": {
+        "version": 1,
+        "blocks": [
+          {
+            "type": "text",
+            "content": "次の会話文を読み、空欄に入る語句の適切な組み合わせを選びなさい。"
+          },
+          {
+            "type": "text",
+            "content": "生徒A：「思ったんだけど、スマホからSNSに投稿するときってどういう仕組みなのかな？」"
+          },
+          {
+            "type": "text",
+            "content": "生徒B：「それなら前に情報の授業で聞いたよ。まずスマートフォンは自宅のWi-Fiやモバイルデータ通信を使って、インターネットのような広域ネットワーク{{blank:A}}に接続するんだ。このとき、接続サービスを提供する事業者が{{blank:B}}だよ。」",
+            "blanks": [
+              {
+                "id": "A",
+                "label": "ア",
+                "size": "medium"
+              },
+              {
+                "id": "B",
+                "label": "イ",
+                "size": "medium"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "content": "生徒A：「プロバイダとも言うんだっけ？」"
+          },
+          {
+            "type": "text",
+            "content": "生徒B：「そうだよ。そして、投稿するデータはサービスを提供しているサーバへ送信されるんだ。インターネット上で直接通信するサーバには{{blank:C}}が割り当てられているんだ。これはインターネット上の住所みたいなものだね。」",
+            "blanks": [
+              {
+                "id": "C",
+                "label": "ウ",
+                "size": "medium"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "content": "生徒A：「数字が並んだやつだね。ややこしいやつだ。」"
+          },
+          {
+            "type": "text",
+            "content": "生徒B：「そう、ユーザーはいちいち覚えていられないから、代わりにURLを使うんだよね。」"
+          },
+          {
+            "type": "text",
+            "content": "生徒A：「URLで住所がわかるの？」"
+          },
+          {
+            "type": "text",
+            "content": "生徒B：「DNSがURLに含まれるドメイン名に対応するIPアドレスを調べてくれるんだよ。」"
+          },
+          {
+            "type": "text",
+            "content": "生徒A：「そうなんだ。」"
+          },
+          {
+            "type": "text",
+            "content": "生徒B：「インターネットとの通信には{{blank:C}}が使われるよ。ただし、スマホ自体に直接割り当てられるとは限らないんだ。」",
+            "blanks": [
+              {
+                "id": "C",
+                "label": "ウ",
+                "size": "medium"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "content": "生徒A：「インターネット接続するための住所みたいなものだね。」"
+          },
+          {
+            "type": "text",
+            "content": "生徒B：「そうだね。そして投稿するデータを送るときは{{blank:D}}という約束事に則って送られるんだよ。」",
+            "blanks": [
+              {
+                "id": "D",
+                "label": "エ",
+                "size": "medium"
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "style": "standard",
+            "headers": [
+              "選択肢",
+              "ア",
+              "イ",
+              "ウ",
+              "エ"
+            ],
+            "rows": [
+              [
+                "A",
+                "WAN",
+                "ISP",
+                "グローバルIPアドレス",
+                "TCP/IPプロトコル"
+              ],
+              [
+                "B",
+                "WAN",
+                "ONU",
+                "プライベートIPアドレス",
+                "HTTPプロトコル"
+              ],
+              [
+                "C",
+                "LAN",
+                "ONU",
+                "プライベートIPアドレス",
+                "HTTPプロトコル"
+              ],
+              [
+                "D",
+                "LAN",
+                "ISP",
+                "グローバルIPアドレス",
+                "TCP/IPプロトコル"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "choices": {
+      "1311": {
+        "image": null,
+        "commentary": "ア：WANは広域ネットワーク。インターネットは代表例。LANは限られた範囲のネットワーク。\nイ：ISPは接続サービス提供事業者。ONUは光信号と電気信号を変換する装置。\nウ：グローバルIPアドレスはインターネット上で通信に使われる。\nエ：TCP/IPはインターネット通信の基本となるプロトコル群。HTTPはWeb通信に使うプロトコル。",
+        "commentary_blocks": {
+          "version": 1,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "ア：WANは広域ネットワーク。インターネットは代表例。LANは限られた範囲のネットワーク。\nイ：ISPは接続サービス提供事業者。ONUは光信号と電気信号を変換する装置。\nウ：グローバルIPアドレスはインターネット上で通信に使われる。\nエ：TCP/IPはインターネット通信の基本となるプロトコル群。HTTPはWeb通信に使うプロトコル。"
+            }
+          ]
+        }
+      },
+      "1312": {
+        "image": null,
+        "commentary": "正解・重要ポイントを参照。",
+        "commentary_blocks": {
+          "version": 1,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "正解・重要ポイントを参照。"
+            }
+          ]
+        }
+      },
+      "1313": {
+        "image": null,
+        "commentary": "正解・重要ポイントを参照。",
+        "commentary_blocks": {
+          "version": 1,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "正解・重要ポイントを参照。"
+            }
+          ]
+        }
+      },
+      "1314": {
+        "image": null,
+        "commentary": "正解・重要ポイントを参照。",
+        "commentary_blocks": {
+          "version": 1,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "正解・重要ポイントを参照。"
+            }
+          ]
+        }
+      }
+    },
+    "answer": {
+      "content_blocks": {
+        "version": 1,
+        "blocks": [
+          {
+            "type": "text",
+            "content": "正解：A"
+          },
+          {
+            "type": "text",
+            "content": "ア：WANは広域ネットワーク。インターネットは代表例。LANは限られた範囲のネットワーク。\nイ：ISPは接続サービス提供事業者。ONUは光信号と電気信号を変換する装置。\nウ：グローバルIPアドレスはインターネット上で通信に使われる。\nエ：TCP/IPはインターネット通信の基本となるプロトコル群。HTTPはWeb通信に使うプロトコル。"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,345 @@
+{
+  "question_id": 326,
+  "source": {
+    "question": {
+      "id": "326",
+      "text": "適切な組み合わせを選んでください",
+      "genre_id": "4",
+      "created_at": "2024-09-09 00:00:00",
+      "updated_at": "2024-09-09 00:00:00",
+      "image": "img/q326.jpg",
+      "priority_id": "3",
+      "level_id": "4",
+      "hint": "空欄の前後にある説明に注目しましょう。「細かく分割したデータの単位」「サービスを提供するコンピュータとのやり取り」「LAN内で使うIPアドレス」「インターネット側で使うIPアドレス」が、それぞれどの用語に対応するか整理してみましょう。",
+      "content_blocks": "",
+      "material_code": "",
+      "material_series": "",
+      "material_title": "",
+      "material_difficulty": "",
+      "published_at": "",
+      "response_spec": ""
+    },
+    "choices": [
+      {
+        "id": "1319",
+        "choice": "①",
+        "is_answer": "1",
+        "question_id": "326",
+        "created_at": "2024-09-09 00:00:00",
+        "updated_at": "2024-09-09 00:00:00",
+        "image": "",
+        "commentary": "ア）データを小さくした単位はパケットと言う<br>イ）サーバに対してサービスをリクエストし、それにサーバがレスポンスとして提供する仕組みはクライアントサーバシステムという。POPシステムは物販などで使用されるシステム<br>ウ）プライベートIPアドレスはLAN内でのみ自由に割り当てることができるIPアドレスです。<br>エ）インターネットに接続するときにはグローバルIPアドレスが使われます。",
+        "content_blocks": "",
+        "commentary_blocks": "",
+        "answer_group_key": "",
+        "option_key": ""
+      },
+      {
+        "id": "1320",
+        "choice": "②",
+        "is_answer": "0",
+        "question_id": "326",
+        "created_at": "2024-09-09 00:00:00",
+        "updated_at": "2024-09-09 00:00:00",
+        "image": "",
+        "commentary": "正解の解説を参照",
+        "content_blocks": "",
+        "commentary_blocks": "",
+        "answer_group_key": "",
+        "option_key": ""
+      },
+      {
+        "id": "1321",
+        "choice": "③",
+        "is_answer": "0",
+        "question_id": "326",
+        "created_at": "2024-09-09 00:00:00",
+        "updated_at": "2024-09-09 00:00:00",
+        "image": "",
+        "commentary": "正解の解説を参照",
+        "content_blocks": "",
+        "commentary_blocks": "",
+        "answer_group_key": "",
+        "option_key": ""
+      },
+      {
+        "id": "1322",
+        "choice": "④",
+        "is_answer": "0",
+        "question_id": "326",
+        "created_at": "2024-09-09 00:00:00",
+        "updated_at": "2024-09-09 00:00:00",
+        "image": "",
+        "commentary": "正解の解説を参照",
+        "content_blocks": "",
+        "commentary_blocks": "",
+        "answer_group_key": "",
+        "option_key": ""
+      }
+    ],
+    "answer": {
+      "id": "326",
+      "answer": "①",
+      "created_at": "2024-09-09 00:00:00",
+      "updated_at": "2024-09-09 00:00:00",
+      "question_id": "326",
+      "content_blocks": "",
+      "correct_responses": ""
+    }
+  },
+  "updates": {
+    "question": {
+      "text": "次の会話文を読み、空欄に入る語句の適切な組み合わせを選びなさい。 家庭用ルータにグローバルIPv4アドレスが割り当てられている場合を考える。",
+      "hint": "空欄の前後にある説明に注目しましょう。「細かく分割したデータの単位」「サービスを提供するコンピュータとのやり取り」「LAN内で使うIPアドレス」「インターネット側で使うIPアドレス」が、それぞれどの用語に対応するか整理してみましょう。",
+      "image": null,
+      "content_blocks": {
+        "version": 1,
+        "blocks": [
+          {
+            "type": "text",
+            "content": "次の会話文を読み、空欄に入る語句の適切な組み合わせを選びなさい。 家庭用ルータにグローバルIPv4アドレスが割り当てられている場合を考える。"
+          },
+          {
+            "type": "text",
+            "content": "生徒A：「思ったんだけど、スマホからSNSに投稿するときってどういう仕組みなのかな？」"
+          },
+          {
+            "type": "text",
+            "content": "生徒B：「それなら前に情報の授業で聞いたよ。まずスマートフォンは自宅のWi-Fiやモバイルデータ通信を使って、インターネット（WANの代表例）に接続するんだ。このとき、接続サービスを提供する事業者がISPだよ。」"
+          },
+          {
+            "type": "text",
+            "content": "生徒A：「プロバイダとも言うんだっけ？」"
+          },
+          {
+            "type": "text",
+            "content": "生徒B：「そうだよ。そして、投稿するデータはサービスを提供しているサーバへ送信されるんだ。インターネット上で直接通信するサーバにはグローバルIPアドレスが割り当てられているんだ。これはインターネット上の住所みたいなものだね。」"
+          },
+          {
+            "type": "text",
+            "content": "生徒A：「数字が並んだやつだね。ややこしいやつだ。」"
+          },
+          {
+            "type": "text",
+            "content": "生徒B：「そう、ユーザーはいちいち覚えていられないから、代わりにURLを使うんだよね。」"
+          },
+          {
+            "type": "text",
+            "content": "生徒A：「URLで住所がわかるの？」"
+          },
+          {
+            "type": "text",
+            "content": "生徒B：「DNSがURLに含まれるドメイン名に対応するIPアドレスを調べてくれるんだよ。」"
+          },
+          {
+            "type": "text",
+            "content": "生徒A：「そうなんだ。」"
+          },
+          {
+            "type": "text",
+            "content": "生徒B：「インターネットとの通信にはグローバルIPアドレスが使われるよ。ただし、スマホ自体に直接割り当てられるとは限らないんだ。」"
+          },
+          {
+            "type": "text",
+            "content": "生徒A：「インターネット接続するための住所みたいなものだね。」"
+          },
+          {
+            "type": "text",
+            "content": "生徒B：「そうだね。そして投稿するデータを送るときはTCP/IPプロトコルという約束事に則って送られるんだよ。」"
+          },
+          {
+            "type": "text",
+            "content": "生徒A：「何それ。難しそう。」"
+          },
+          {
+            "type": "text",
+            "content": "生徒B：「順番に説明するよ。このプロトコルでは、データをどのように届けるかなどの決まりがあるんだ。TCPを使う場合、トランスポート層でデータにTCPヘッダを付けるんだ。」"
+          },
+          {
+            "type": "text",
+            "content": "生徒A：「その、細かく分割されたデータの単位を{{blank:A}}って言うんだよね。」",
+            "blanks": [
+              {
+                "id": "A",
+                "label": "ア",
+                "size": "medium"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "content": "生徒B：「そう。ネットワーク層ではIPヘッダも付けて送信先へ送るんだ。受信側では各層でヘッダを処理して元のデータを復元するよ。」"
+          },
+          {
+            "type": "text",
+            "content": "生徒A：「そうなんだね。」"
+          },
+          {
+            "type": "text",
+            "content": "生徒B：「データはサーバのコンピュータに保存されるよ。そして、スマホは他のユーザーを含めた投稿一覧の画面に戻るよ。こういう風に、サービスを提供するコンピュータにリクエストを出して、サーバが応答するシステムを…」"
+          },
+          {
+            "type": "text",
+            "content": "生徒A：「知ってる！{{blank:B}}だ！」",
+            "blanks": [
+              {
+                "id": "B",
+                "label": "イ",
+                "size": "medium"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "content": "生徒B：「そうだよ。さすがだね。」"
+          },
+          {
+            "type": "text",
+            "content": "生徒A：「じゃあLANって何？」"
+          },
+          {
+            "type": "text",
+            "content": "生徒B：「LANは限られたエリアの中のネットワークを指すよ。家でWi-Fiに接続しているときはLANに接続していることになるね。家庭内のLANでは通常、{{blank:C}}が割り当てられるよ。」",
+            "blanks": [
+              {
+                "id": "C",
+                "label": "ウ",
+                "size": "medium"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "content": "生徒A：「でもインターネット側では{{blank:D}}が使われるよね？そのとき{{blank:C}}はどうなるの？」",
+            "blanks": [
+              {
+                "id": "D",
+                "label": "エ",
+                "size": "medium"
+              },
+              {
+                "id": "C",
+                "label": "ウ",
+                "size": "medium"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "content": "生徒B：「ルータがNAT（ネットワークアドレス変換）を使って、プライベートIPアドレスとグローバルIPアドレスを変換するんだ。だから、LAN内ではプライベートIPアドレスが使われて、外部のインターネットにアクセスする際にはルータのグローバルIPアドレスが使われるんだよ。」"
+          },
+          {
+            "type": "table",
+            "style": "standard",
+            "headers": [
+              "選択肢",
+              "ア",
+              "イ",
+              "ウ",
+              "エ"
+            ],
+            "rows": [
+              [
+                "①",
+                "パケット",
+                "クライアントサーバシステム",
+                "プライベートIPアドレス",
+                "グローバルIPアドレス"
+              ],
+              [
+                "②",
+                "パケット",
+                "クライアントサーバシステム",
+                "グローバルIPアドレス",
+                "プライベートIPアドレス"
+              ],
+              [
+                "③",
+                "TCP/IP",
+                "POPシステム",
+                "プライベートIPアドレス",
+                "グローバルIPアドレス"
+              ],
+              [
+                "④",
+                "TCP/IP",
+                "POPシステム",
+                "グローバルIPアドレス",
+                "プライベートIPアドレス"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "choices": {
+      "1319": {
+        "image": null,
+        "commentary": "ア：ネットワークで扱うデータの単位をパケットと呼ぶ。\nイ：クライアントが要求しサーバが応答する仕組み。\nウ：家庭内LANでは通常プライベートIPアドレスを使用する。\nエ：インターネット側ではグローバルIPアドレスを使用する。",
+        "commentary_blocks": {
+          "version": 1,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "ア：ネットワークで扱うデータの単位をパケットと呼ぶ。\nイ：クライアントが要求しサーバが応答する仕組み。\nウ：家庭内LANでは通常プライベートIPアドレスを使用する。\nエ：インターネット側ではグローバルIPアドレスを使用する。"
+            }
+          ]
+        }
+      },
+      "1320": {
+        "image": null,
+        "commentary": "正解・重要ポイントを参照。",
+        "commentary_blocks": {
+          "version": 1,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "正解・重要ポイントを参照。"
+            }
+          ]
+        }
+      },
+      "1321": {
+        "image": null,
+        "commentary": "正解・重要ポイントを参照。",
+        "commentary_blocks": {
+          "version": 1,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "正解・重要ポイントを参照。"
+            }
+          ]
+        }
+      },
+      "1322": {
+        "image": null,
+        "commentary": "正解・重要ポイントを参照。",
+        "commentary_blocks": {
+          "version": 1,
+          "blocks": [
+            {
+              "type": "text",
+              "content": "正解・重要ポイントを参照。"
+            }
+          ]
+        }
+      }
+    },
+    "answer": {
+      "content_blocks": {
+        "version": 1,
+        "blocks": [
+          {
+            "type": "text",
+            "content": "正解：①"
+          },
+          {
+            "type": "text",
+            "content": "ア：ネットワークで扱うデータの単位をパケットと呼ぶ。\nイ：クライアントが要求しサーバが応答する仕組み。\nウ：家庭内LANでは通常プライベートIPアドレスを使用する。\nエ：インターネット側ではグローバルIPアドレスを使用する。"
+          }
+        ]
+      }
+    }
+  }
+}
