@@ -337,11 +337,11 @@
                         <h4>問題の種類を選択してください</h4>
                         <div class="form-check">
                           <%= form.radio_button :mode, 'basic', id: 'mode_basic', checked: true %> <!-- デフォルトで基礎問題を選択 -->
-                          <%= form.label :mode_basic, '基礎問題' %>
+                          <%= form.label :mode_basic, '定期テスト対策' %>
                         </div>
                         <div class="form-check">
                           <%= form.radio_button :mode, 'practice', id: 'mode_practice' %> <!-- 実践問題を選択可能に -->
-                          <%= form.label :mode_practice, '実践問題（入試問題）' %>
+                          <%= form.label :mode_practice, '模擬試験対策（実践問題）' %>
                         </div>
                       </div>
 
