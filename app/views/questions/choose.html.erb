@@ -126,7 +126,70 @@
   }
   /* 共通テスト直前対策・公開予告 ここまで */
 
+  /* 新教材追加予定のお知らせ ここから */
+  .future-materials-announcement {
+    margin: 0.75rem 0.5rem;
+    padding: 1rem 0.85rem;
+    border: 1px solid #e5bb75;
+    border-radius: 6px;
+    background-color: #fffbeb;
+    color: #45331d;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .future-materials-announcement .future-label {
+    color: #92400e;
+    font-size: 0.75rem;
+    font-weight: bold;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.4rem;
+  }
+
+  .future-materials-announcement .future-title {
+    color: #92400e;
+    font-size: 1.2rem;
+    font-weight: bold;
+    line-height: 1.5;
+    margin: 0 0 0.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #e5bb75;
+  }
+
+  .future-materials-announcement p {
+    font-size: 0.9rem;
+    line-height: 1.75;
+    margin: 0 0 0.65rem;
+  }
+
+  .future-materials-announcement .future-footer {
+    color: #92400e;
+    font-weight: bold;
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 575.98px) {
+    .future-materials-announcement {
+      padding: 0.8rem 0.65rem;
+    }
+
+    .future-materials-announcement .future-title {
+      font-size: 1.05rem;
+    }
+
+    .future-materials-announcement p {
+      font-size: 0.85rem;
+    }
+  }
+  /* 新教材追加予定のお知らせ ここまで */
+
+
   
+    .gym-intro-heading { text-align: center; font-size: 1.25rem; font-weight: 700; margin: 1rem 0; }
+    .gym-intro-icons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 1rem 0; }
+    .gym-intro-icon { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 14px 4px; background: #f8f9fa; border-radius: 6px; text-align: center; font-size: .9rem; font-weight: 600; overflow-wrap: anywhere; }
+    .gym-intro-icon svg { width: 30px; height: 30px; flex-shrink: 0; }
+    @media (max-width: 480px) { .gym-intro-heading { font-size: 1.1rem; } .gym-intro-icon { font-size: .78rem; padding: 12px 3px; } }
   </style>
 </head>
 <script>
@@ -238,13 +301,34 @@
             </section>
             <%# 共通テスト直前対策・公開予告 ここまで %>
 
+            <%# 新教材追加予定のお知らせ ここから %>
+            <section class="future-materials-announcement" aria-labelledby="future-materials-title">
+              <div class="future-label" lang="en">COMING SOON</div>
+              <h2 class="future-title" id="future-materials-title">新しい問題・解説教材を続々追加予定！</h2>
+              <p><strong>「情報Ⅰ」は、まだまだ過去問が少ない科目。</strong></p>
+              <p>だからこそ、もっと多くの問題に取り組める環境を。</p>
+              <p>一問一答トレーニングGYMでは、基礎知識の確認問題から共通テストを意識した実践問題まで、新しい問題・解説教材を順次追加していきます。</p>
+              <p class="future-footer">これからの「情報Ⅰ」対策も、ぜひ一問一答トレーニングGYMで！</p>
+            </section>
+            <%# 新教材追加予定のお知らせ ここまで %>
+
+
 
             <div class="applicationOutline my-3">
               <div class="whatsApp mb-3 d-flex justify-content-center" id="whatsApp" style="text-align: start;">
                 <button class="btn  btn-light">▼一問一答トレーニングGYMとは▼</button>
               </div>
               <div id="applicationOutline" style="display: none;" class="card-body">
-                <p class="small">このアプリケーションは高校「情報I」の基礎語句を身につけるための一問一答アプリです。教科書に掲載されている基礎用語300語と擬似言語のプログラミング問題の中から解説付きでランダムに出題するWeb問題集です。スキマ時間を活用して基礎問題演習に取り組めて、無料・PC/スマホ/タブレット対応です。試験対策としてご活用ください。</p>
+                <h2 class="gym-intro-heading">高校「情報Ⅰ」の無料Web問題集</h2>
+                <p class="small">一問一答トレーニングGYMは、高校「情報Ⅰ」の定期テスト対策から大学入学共通テスト対策まで、幅広く活用できる無料のWeb問題集です。</p>
+                <p class="small">教科書に掲載されている基礎用語の一問一答問題をはじめ、知識を活用する実践問題や、疑似言語によるプログラミング問題など、さまざまな教材を用意しています。</p>
+                <div class="gym-intro-icons">
+                  <div class="gym-intro-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7C9 4 5 4 2 5v14c4-1 7 0 10 2 3-2 6-3 10-2V5c-3-1-7-1-10 2v14"/></svg><span>基礎知識</span></div>
+                  <div class="gym-intro-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M9 9h6M9 14h4"/></svg><span>実践問題</span></div>
+                  <div class="gym-intro-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-14-4 16"/></svg><span>プログラミング問題</span></div>
+                </div>
+                <p class="small">解説を通じて知識を身につけるだけでなく、問題の考え方や解き方への理解を深めることを目指しています。</p>
+                <p class="small">PC・スマートフォン・タブレットに対応しており、すべての教材を無料でご利用いただけます。スキマ時間を活用した日々の予習・復習から、試験直前の総仕上げまで、ぜひご活用ください。</p>
                 <p class="small">高等学校・学習塾など教育機関にてご利用いただく場合には、ご利用料金を頂戴することはございませんが、教育機関名・ご利用の旨をお問合せよりご一報いただけますと幸いです。</p>
               </div>
             </div>
