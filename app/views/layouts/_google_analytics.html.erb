@@ -1,0 +1,52 @@
+<%# GA4: 本番専用。管理画面の履歴変更による自動 page_view は OFF にする。 %>
+<% if Rails.env.production? %>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-NW96H3WP8L"></script>
+  <script>
+    (function () {
+      // Turbolinks が head を再評価しても、初期化・イベント登録は1回だけ。
+      if (window.iqatAnalyticsInitialized) return;
+      window.iqatAnalyticsInitialized = true;
+
+      var measurementId = "G-NW96H3WP8L";
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+      window.gtag("js", new Date());
+      window.gtag("config", measurementId, { send_page_view: false });
+
+      var lastBody = null;
+      var lastLocation = null;
+
+      function sendPageView() {
+        // キャッシュのプレビューや同じ body への複数イベントは計測しない。
+        if (!document.body ||
+            document.documentElement.hasAttribute("data-turbolinks-preview") ||
+            lastBody === document.body) return;
+
+        var pageLocation = window.location.href.split("#")[0];
+        var pageReferrer = lastLocation || document.referrer;
+        lastBody = document.body;
+        lastLocation = pageLocation;
+
+        window.gtag("event", "page_view", {
+          send_to: measurementId,
+          page_title: document.title,
+          page_location: pageLocation,
+          page_referrer: pageReferrer
+        });
+      }
+
+      // 通常の遷移（直前対策を含む）と Turbolinks の確定遷移を共通処理。
+      document.addEventListener("DOMContentLoaded", sendPageView);
+      document.addEventListener("turbolinks:load", sendPageView);
+      if (document.readyState !== "loading") sendPageView();
+
+      // ブラウザの back-forward cache からの復帰も1回だけ計測する。
+      window.addEventListener("pageshow", function (event) {
+        if (event.persisted) {
+          lastBody = null;
+          sendPageView();
+        }
+      });
+    })();
+  </script>
+<% end %>
